@@ -262,13 +262,35 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 .menubar{flex-wrap:wrap;row-gap:3px}
 .menubar .tab{white-space:nowrap}
 @media (min-width:761px) and (max-width:1060px){ .menubar .m{padding:0 7px;letter-spacing:.04em} .menubar .vsep{display:none} }
+/* event kinds and screen effects */
+#fxcv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#fxchip{top:50px;left:calc((100% - 252px) / 2);transform:translateX(-50%);max-width:calc(100% - 16px);height:24px;padding:0 12px;border-radius:12px;font-size:10.5px;background:rgba(27,21,39,.92);border-color:#54466a;color:#e9e4f6;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+#fxchip.off{color:var(--dim)}
+#pop .eh{grid-column:1 / -1;color:var(--dim);font-size:9.5px;letter-spacing:.1em;font-weight:600;padding:5px 2px 0}
+#pop .evc{flex-direction:column;align-items:stretch;gap:4px;padding:5px}
+#pop .evc.sel{outline:1px solid var(--accent);outline-offset:-1px}
+#pop .evp{flex-wrap:wrap;gap:4px 8px}
+#pop .pl{display:inline-flex;align-items:center;gap:4px;color:var(--dim);font-size:9.5px;letter-spacing:.06em}
+#pop input[type=color]{width:28px;height:24px;padding:1px;background:#181225;border:1px solid var(--line);border-radius:5px;cursor:pointer}
+#pop select{height:24px;min-width:0}
+#pop > *{flex-shrink:0}
+#pop.pev{width:min(356px,calc(100% - 12px))}
+#pop .evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pop .egrid button{min-width:0;padding:0 8px}
+#pop .egrid button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .egrid svg{flex:none}
+#hint{transition:top .15s}
+body.fxchip #hint{top:84px}
+@media (max-width:620px){ #fxchip{left:8px;top:100px;transform:none} }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
 <div id="app">
   <canvas id="gl" aria-label="3D viewport with the R6 rig"></canvas>
+  <canvas id="fxcv" aria-hidden="true"></canvas>
   <div id="nogl" hidden>WebGL isn't available in this view, so the 3D viewport can't draw. The timeline and exports still work.</div>
   <div id="hint"><b>Drag a part</b> to rotate it</div>
+  <button id="fxchip" class="panel" type="button" hidden></button>
 
   <aside id="inspector" class="panel" aria-label="Pose inspector">
     <div class="ih"><b id="selname">TORSO</b><span id="keybadge">NO KEY</span><button id="inspToggle" class="icon" title="Collapse inspector" aria-label="Collapse inspector">–</button></div>
@@ -438,6 +460,71 @@ function demoProject() {
   P.tracks['Left Leg'] = [k(0, -30, 0, 0), k(30, 30, 0, 0), k(60, -30, 0, 0)];
   return P;
 }
+/* ---------- event kinds: a plain marker, or a screen effect that previews in the viewport ---------- */
+function evNum(v, d, lo, hi) { v = (v === null || v === '' || typeof v === 'boolean') ? NaN : Number(v); if (!isFinite(v)) v = d; return Math.max(lo, Math.min(hi, v)); }
+function evHex(v, d) { return (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v.toLowerCase() : d; }
+/* label, default marker name, icon, tint on the timeline, default length in frames, strength (long label, short label, default), colors (default, long label, short label), one line of help */
+var EV_KINDS = {
+  marker:   { label: 'Marker', name: 'Event', icon: 'evmark', col: '#f0b64a', dur: 0, help: 'Just a named marker. Your game decides what it does.' },
+  impact:   { label: 'Impact frame', name: 'ImpactFrame', icon: 'evimpact', col: '#e8e4f0', dur: 4, c1: '#000000', c1L: 'Background', c1S: 'BACK', c2: '#ffffff', c2L: 'Everything else', c2S: 'FRONT',
+              help: 'The background turns one flat color and everything else turns another. Black and white by default.' },
+  flash:    { label: 'Flash', name: 'Flash', icon: 'spark', col: '#fff3b0', dur: 8, amt: 90, amtL: 'Strength', amtS: 'STR', c1: '#ffffff', c1L: 'Color', c1S: 'COLOR', help: 'The whole view flashes a color, then fades back.' },
+  hitflash: { label: 'Hit flash', name: 'HitFlash', icon: 'orb', col: '#ff9d9d', dur: 6, amt: 100, amtL: 'Strength', amtS: 'STR', c1: '#ffffff', c1L: 'Glow color', c1S: 'GLOW', help: 'The rig glows a color, then fades back.' },
+  wash:     { label: 'Color wash', name: 'ColorWash', icon: 'evwash', col: '#ff7a7a', dur: 20, amt: 40, amtL: 'Strength', amtS: 'STR', c1: '#ff3b3b', c1L: 'Color', c1S: 'COLOR', help: 'A tint over the whole view that eases in and out.' },
+  fadeout:  { label: 'Fade out', name: 'FadeOut', icon: 'evfade', col: '#9a8fb5', dur: 30, c1: '#000000', c1L: 'Fade to', c1S: 'TO', help: 'The view fades to a color and stays that way until a Fade in.' },
+  fadein:   { label: 'Fade in', name: 'FadeIn', icon: 'evfadein', col: '#9a8fb5', dur: 30, c1: '#000000', c1L: 'Fade from', c1S: 'FROM', help: 'The view starts as a flat color and fades away.' },
+  invert:   { label: 'Invert colors', name: 'Invert', icon: 'evinvert', col: '#b6a4ff', dur: 6, amt: 100, amtL: 'Strength', amtS: 'STR', help: 'Every color flips to its opposite.' },
+  bw:       { label: 'Black & white', name: 'BlackAndWhite', icon: 'evbw', col: '#b8b8c8', dur: 30, amt: 100, amtL: 'Strength', amtS: 'STR', help: 'Drains the color from the view.' },
+  blur:     { label: 'Blur', name: 'Blur', icon: 'evblur', col: '#8fc7ff', dur: 12, amt: 50, amtL: 'Strength', amtS: 'STR', help: 'The view softens, then clears.' },
+  vignette: { label: 'Vignette', name: 'Vignette', icon: 'evvig', col: '#7d6ba0', dur: 30, amt: 60, amtL: 'Strength', amtS: 'STR', c1: '#000000', c1L: 'Color', c1S: 'COLOR', help: 'The corners of the view darken, or take a color.' },
+  bars:     { label: 'Letterbox bars', name: 'Letterbox', icon: 'evbars', col: '#8f8aa3', dur: 60, amt: 12, amtMax: 40, amtL: 'Bar size', amtS: 'SIZE', c1: '#000000', c1L: 'Color', c1S: 'COLOR', help: 'Cinematic bars slide in at the top and bottom. Size is a share of the view height.' },
+  lines:    { label: 'Speed lines', name: 'SpeedLines', icon: 'evlines', col: '#f4f1ff', dur: 12, amt: 70, amtL: 'Strength', amtS: 'STR', c1: '#ffffff', c1L: 'Color', c1S: 'COLOR', help: 'Anime style lines rush in from the edges toward the rig.' },
+  shake:    { label: 'Screen shake', name: 'ScreenShake', icon: 'evshake', col: '#ffb067', dur: 14, amt: 50, amtL: 'Strength', amtS: 'STR', help: 'The camera jolts, then settles.' },
+  zoom:     { label: 'Zoom punch', name: 'ZoomPunch', icon: 'evzoom', col: '#7ee0c3', dur: 10, amt: 40, amtL: 'Strength', amtS: 'STR', help: 'The camera snaps in, then eases back out.' },
+  slowmo:   { label: 'Slow motion', name: 'SlowMotion', icon: 'evslow', col: '#7fb6ff', dur: 20, amt: 25, amtL: 'Speed', amtS: 'SPEED', help: 'Playback slows to a share of normal speed while it lasts. Preview only: in your game, slow the AnimationTrack when the marker fires.' },
+  freeze:   { label: 'Freeze frame', name: 'HitStop', icon: 'evfreeze', col: '#a8e6ff', dur: 8, help: 'Playback holds on this frame for the number of frames you set (a hit stop). Preview only: in your game, pause the AnimationTrack when the marker fires.' }
+};
+/* a kind name from a file is only good if it is one of ours (not something like "constructor") */
+function evOwn(k) { return typeof k === 'string' && Object.prototype.hasOwnProperty.call(EV_KINDS, k); }
+var EV_ORDER = ['marker', 'impact', 'flash', 'hitflash', 'wash', 'fadeout', 'fadein', 'invert', 'bw', 'blur', 'vignette', 'bars', 'lines', 'shake', 'zoom', 'slowmo', 'freeze'];
+/* what the picker offers. A preset is a kind with its own starting name and settings. */
+var EV_PRESETS = [
+  { h: 'BASIC' },
+  { id: 'marker', kind: 'marker' },
+  { h: 'LOOK' },
+  { id: 'impact', kind: 'impact', tip: 'Everything turns white on a black background' },
+  { id: 'impactInv', kind: 'impact', label: 'Inverted impact', name: 'ImpactInverted', set: { c1: '#ffffff', c2: '#000000' }, tip: 'Everything turns black on a white background' },
+  { id: 'impactRed', kind: 'impact', label: 'Red impact', name: 'ImpactRed', set: { c1: '#000000', c2: '#ff2b2b' }, tip: 'Everything turns red on a black background' },
+  { id: 'invert', kind: 'invert' }, { id: 'bw', kind: 'bw' }, { id: 'wash', kind: 'wash' }, { id: 'vignette', kind: 'vignette' }, { id: 'blur', kind: 'blur' },
+  { h: 'FLASH AND FADE' },
+  { id: 'flash', kind: 'flash' }, { id: 'hitflash', kind: 'hitflash' },
+  { id: 'fadeBlack', kind: 'fadeout', label: 'Fade to black', name: 'FadeToBlack' },
+  { id: 'fadeWhite', kind: 'fadeout', label: 'Fade to white', name: 'FadeToWhite', set: { c1: '#ffffff' } },
+  { id: 'fadeIn', kind: 'fadein', label: 'Fade in', name: 'FadeIn', tip: 'Starts on black, then fades in' },
+  { h: 'CAMERA' },
+  { id: 'shake', kind: 'shake' }, { id: 'zoom', kind: 'zoom' }, { id: 'lines', kind: 'lines' }, { id: 'bars', kind: 'bars' },
+  { h: 'TIME' },
+  { id: 'slowmo', kind: 'slowmo' }, { id: 'freeze', kind: 'freeze' }
+];
+/* a fresh event of a kind, with that kind's starting settings */
+function evMake(t, kind, set, name, value) {
+  var k = evOwn(kind) ? kind : 'marker', D = EV_KINDS[k], ev = { t: t, name: name || D.name, value: value || '', kind: k };
+  if (k !== 'marker') { ev.dur = D.dur; if (D.amt != null) ev.amt = D.amt; if (D.c1) ev.c1 = D.c1; if (D.c2) ev.c2 = D.c2; }
+  if (set) Object.keys(set).forEach(function (key) { ev[key] = set[key]; });
+  return ev;
+}
+/* anything from a file or from an older version: every field is checked and clamped */
+function normEvent(e, len) {
+  var k = evOwn(e.kind) ? e.kind : 'marker', D = EV_KINDS[k];
+  var ev = { t: Math.max(0, Math.min(len, Math.round(num(e.t, 0)))), name: String(e.name || D.name).slice(0, 40), value: String(e.value == null ? '' : e.value).slice(0, 40), kind: k };
+  if (k !== 'marker') {
+    ev.dur = Math.round(evNum(e.dur, D.dur, 1, 600));
+    if (D.amt != null) ev.amt = Math.round(evNum(e.amt, D.amt, 0, D.amtMax || 100));
+    if (D.c1) ev.c1 = evHex(e.c1, D.c1);
+    if (D.c2) ev.c2 = evHex(e.c2, D.c2);
+  }
+  return ev;
+}
 var PRIOS = ['Core', 'Idle', 'Movement', 'Action', 'Action2', 'Action3', 'Action4'];
 function num(v, d) { v = Number(v); return isFinite(v) ? v : d; }
 function normalizeProject(o) {
@@ -460,7 +547,7 @@ function normalizeProject(o) {
   });
   maxT = Math.max(maxT, normExtras(o, P));
   P.length = Math.max(P.length, maxT);
-  if (Array.isArray(o.events)) o.events.forEach(function (e) { if (e && typeof e === 'object') P.events.push({ t: Math.max(0, Math.min(P.length, Math.round(num(e.t, 0)))), name: String(e.name || 'Event').slice(0, 40), value: String(e.value == null ? '' : e.value).slice(0, 40) }); });
+  if (Array.isArray(o.events)) o.events.forEach(function (e) { if (e && typeof e === 'object' && !Array.isArray(e)) P.events.push(normEvent(e, P.length)); });
   P.events.sort(function (a, b) { return a.t - b.t; });
   P.priority = PRIOS.indexOf(o.priority) >= 0 ? o.priority : 'Action';
   P.rangeA = Math.max(0, Math.min(P.length - 1, Math.round(num(o.rangeA, 0))));
@@ -475,28 +562,33 @@ var selKeys = new Set(), clip = null, muted = {};
 var hist = [], redoStack = [], editing = false;
 var ui = { grid: true, joints: false };
 var needsRender = true, needTL = true, lastT = 0;
+/* screen effects and event kinds (see the events section) */
+var fxOn = true, fxcv = $('#fxcv'), fxx = null, fxDpr = 1, fxClean = true, fxFlt = '', fxHitOn = false, holdLeft = 0, evPick = null;
+try { fxx = fxcv.getContext('2d'); } catch (err) { fxx = null; }
+var FXS = { impact: null, filter: '', zoom: 1, shx: 0, shy: 0, layers: [], hit: null, names: [] };
+var camBase = { zoom: 1, ox: 0, oy: 0 }, camKey = '', impactMat = null, impactBg = null;
 
 /* ---------- three.js stage ---------- */
 var gl = $('#gl'), renderer = null;
 try {
   renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true });
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 } catch (err) { renderer = null; $('#nogl').hidden = false; }
 
 var scene = new THREE.Scene();
-scene.background = new THREE.Color(0x9cc2e8);
-scene.fog = new THREE.Fog(0x9cc2e8, 45, 140);
+scene.background = new THREE.Color(0x303449);
+scene.fog = new THREE.Fog(0x303449, 30, 120);
 var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
-scene.add(new THREE.HemisphereLight(0xe3eeff, 0x4d6d4d, 0.7));
+scene.add(new THREE.HemisphereLight(0xc9d0ea, 0x4a5068, 0.85));
 var sun = new THREE.DirectionalLight(0xffffff, 0.85);
-sun.position.set(-6, 14, -9); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+sun.position.set(-6, 14, -9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4;
 var sc = sun.shadow.camera; sc.left = -8; sc.right = 8; sc.top = 8; sc.bottom = -8; sc.near = 1; sc.far = 40;
 scene.add(sun);
 
-var floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x3f9a4c, roughness: 1 }));
+var floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x4b5069, roughness: 1, metalness: 0 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-var grid = new THREE.GridHelper(80, 80, 0x2f8240, 0x358f46); grid.position.y = 0.01; scene.add(grid);
+var grid = new THREE.GridHelper(80, 20, 0x444960, 0x474c64); grid.material.transparent = true; grid.material.opacity = 0.55; grid.position.y = 0.01; scene.add(grid);
 
 /* ---- look of the rig: soft rounded blocks, pale blue limbs, slate torso ---- */
 /* Rounded box with smooth normals. Face order is +x, -x, +y, -y, +z, -z; the -z face is the front. */
@@ -714,9 +806,7 @@ function resizeStage() {
       if (spanR - 8 >= 0.43 * stageH * zm) ox = -((8 + spanR) / 2 - stageW / 2);
     }
   }
-  camera.zoom = zm;
-  camera.setViewOffset(stageW, stageH, ox, oy, stageW, stageH);
-  camera.updateProjectionMatrix(); updateCamera(); needsRender = true;
+  camBase.zoom = zm; camBase.ox = ox; camBase.oy = oy; camKey = ''; applyCamFx(); fxSize(); updateCamera(); fxUpdate();
 }
 
 /* ---------- animation evaluation ---------- */
@@ -764,7 +854,7 @@ function applyPose() {
     P.g.quaternion.copy(_lq); P.g.position.copy(_lp);
   });
   applyExtras();
-  scene.updateMatrixWorld(true); updateGizmo(); needsRender = true;
+  scene.updateMatrixWorld(true); updateGizmo(); fxUpdate();
 }
 /* the P / W switch next to a track. Keys are converted so nothing jumps at the keyed frames. */
 function setWorld(id, on) {
@@ -1237,6 +1327,7 @@ function buildLuau() {
   L.push('-- ' + proj.name.replace(/[\r\n]/g, ' ') + ' (R6) generated by Umbra Animator');
   L.push('-- Run in the Studio command bar (View > Command Bar). It creates a KeyframeSequence in Workspace and selects it.');
   exLuauNotes().forEach(function (t) { L.push(t); });
+  evLuauNotes().forEach(function (t) { L.push(t); });
   L.push('local C0 = {');
   L.push('  ["HumanoidRootPart"] = CFrame.new(),');
   L.push('  ["Torso"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
@@ -1470,6 +1561,22 @@ IC.slash = ico('<path d="M2.6 12.8C3.2 6.4 8 2.8 13.6 3c-3.8 1.4-6.4 4.6-7.6 9.8
 IC.beam = ico('<path d="M2.6 13.4L13.4 2.6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>');
 IC.aura = ico('<ellipse cx="8" cy="8" rx="4.6" ry="6.4"' + S2 + '/><ellipse cx="8" cy="8" rx="1.9" ry="3" fill="currentColor"/>');
 IC.addpart = ico('<path d="M6.6 1.8l4.8 2.7v5.2l-4.8 2.7-4.8-2.7V4.5z"' + S2 + '/><path d="M1.8 4.5l4.8 2.7 4.8-2.7M6.6 7.2v5.2"' + S2 + '/><path d="M12.4 9.6v4.6M10.1 11.9h4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
+/* event kinds */
+IC.evmark = ico('<path d="M4 14.2V2.2M4 3h8.2l-1.9 2.9 1.9 2.9H4"' + S2 + '/>');
+IC.evimpact = ico('<circle cx="8" cy="8" r="5.8"' + S2 + '/><path d="M8 2.2a5.8 5.8 0 0 1 0 11.6z" fill="currentColor"/>');
+IC.evwash = ico('<path d="M8 1.8c2.6 3.2 4.6 5.4 4.6 7.7a4.6 4.6 0 0 1-9.2 0C3.4 7.2 5.4 5 8 1.8z" fill="currentColor"/>');
+IC.evfade = ico('<rect x="1.6" y="3" width="2.6" height="10" fill="currentColor"/><rect x="5" y="3" width="2.6" height="10" fill="currentColor" opacity=".7"/><rect x="8.4" y="3" width="2.6" height="10" fill="currentColor" opacity=".42"/><rect x="11.8" y="3" width="2.6" height="10" fill="currentColor" opacity=".18"/>');
+IC.evfadein = ico('<rect x="1.6" y="3" width="2.6" height="10" fill="currentColor" opacity=".18"/><rect x="5" y="3" width="2.6" height="10" fill="currentColor" opacity=".42"/><rect x="8.4" y="3" width="2.6" height="10" fill="currentColor" opacity=".7"/><rect x="11.8" y="3" width="2.6" height="10" fill="currentColor"/>');
+IC.evinvert = ico('<circle cx="6" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="8" r="4.2"' + S2 + '/>');
+IC.evbw = ico('<rect x="2.2" y="2.2" width="11.6" height="11.6" rx="1.8"' + S2 + '/><path d="M2.2 13.8L13.8 2.2v11.6z" fill="currentColor"/>');
+IC.evblur = ico('<circle cx="8" cy="8" r="2.4" fill="currentColor"/><circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="1.6 2.1"/>');
+IC.evvig = ico('<path fill-rule="evenodd" d="M1.8 4.2a1.4 1.4 0 0 1 1.4-1.4h9.6a1.4 1.4 0 0 1 1.4 1.4v7.6a1.4 1.4 0 0 1-1.4 1.4H3.2a1.4 1.4 0 0 1-1.4-1.4zM8 5a3.2 3 0 1 0 0 6 3.2 3 0 1 0 0-6z" fill="currentColor"/>');
+IC.evbars = ico('<rect x="1.8" y="2.6" width="12.4" height="10.8" rx="1.4"' + S2 + '/><rect x="1.8" y="2.6" width="12.4" height="2.8" fill="currentColor"/><rect x="1.8" y="10.6" width="12.4" height="2.8" fill="currentColor"/>');
+IC.evlines = ico('<path d="M8 1.6v3M8 11.4v3M1.6 8h3M11.4 8h3M3.5 3.5l2.1 2.1M10.4 10.4l2.1 2.1M12.5 3.5l-2.1 2.1M5.6 10.4l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>');
+IC.evshake = ico('<path d="M1.6 8l2.2-3.6 2.4 7.2 2.4-7.2 2.2 7.2 1.6-3.6"' + S2 + '/>');
+IC.evzoom = ico('<circle cx="7" cy="7" r="4.6"' + S2 + '/><path d="M10.4 10.4L14 14M7 5v4M5 7h4"' + S2 + '/>');
+IC.evslow = ico('<circle cx="8" cy="8" r="5.8"' + S2 + '/><path d="M8 4.6V8l2.4 1.6"' + S2 + '/>');
+IC.evfreeze = ico('<path d="M8 1.8v12.4M2.6 4.9l10.8 6.2M2.6 11.1l10.8-6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>');
 IC.addfx = ico('<path d="M6.2 1.8l1.2 3.7 3.7 1.2-3.7 1.2-1.2 3.7-1.2-3.7-3.7-1.2 3.7-1.2z" fill="currentColor"/><path d="M12.4 9.6v4.6M10.1 11.9h4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
 
 /* the add menus */
@@ -1806,7 +1913,7 @@ function updateReadouts() {
   refreshInspector();
 }
 function setCur(f) {
-  cur = Math.max(0, Math.min(proj.length, f));
+  cur = Math.max(0, Math.min(proj.length, f)); holdLeft = 0;
   if (scratchFrame >= 0 && Math.round(cur) !== scratchFrame) clearScratch();
   applyPose(); updateReadouts(); needTL = true;
 }
@@ -1814,11 +1921,11 @@ $('#frame').addEventListener('change', function () { var v = Math.round(Number(t
 
 function play() {
   if (playing) return;
-  var R = rangeBounds(); clearScratch();
+  var R = rangeBounds(); clearScratch(); holdLeft = 0;
   if (cur >= R.b || cur < R.a) setCur(R.a);
   playing = true; lastT = performance.now(); $('#bPlay').innerHTML = IC.pause; $('#bPlay').classList.add('on');
 }
-function pause() { playing = false; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
+function pause() { playing = false; holdLeft = 0; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
 function togglePlay() { playing ? pause() : play(); }
 function allKeyTimes() { var s = {}; TIDS().forEach(function (id) { proj.tracks[id].forEach(function (k) { s[k.t] = true; }); }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
 function stepKey(dir) {
@@ -2015,9 +2122,9 @@ function drawKeyShape(x, y, shape, selected, small, dim) {
   if (selected) { tx.lineWidth = 2; tx.strokeStyle = TC.head; tx.stroke(); }
   if (!small) { path(s - 3.4); tx.fillStyle = selected ? '#8f76e6' : '#9b98a6'; tx.fill(); }
 }
-function drawEventMark(x, y, selected) {
+function drawEventMark(x, y, selected, col) {
   tx.beginPath(); tx.moveTo(x, y - 8); tx.lineTo(x + 6, y); tx.lineTo(x, y + 8); tx.lineTo(x - 6, y); tx.closePath();
-  tx.fillStyle = TC.ev; tx.fill(); tx.lineWidth = selected ? 2 : 1; tx.strokeStyle = selected ? '#ffffff' : '#7a5a1c'; tx.stroke();
+  tx.fillStyle = col || TC.ev; tx.fill(); tx.lineWidth = selected ? 2 : 1; tx.strokeStyle = selected ? '#ffffff' : (col ? 'rgba(18,10,34,.85)' : '#7a5a1c'); tx.stroke();
 }
 function unionTimes(ids) { var s = {}; ids.forEach(function (id) { proj.tracks[id].forEach(function (k) { s[k.t] = true; }); }); return Object.keys(s).map(Number); }
 function drawTL() {
@@ -2056,9 +2163,11 @@ function drawTL() {
       var evs = proj.events.slice().sort(function (a, b) { return a.t - b.t; });
       evs.forEach(function (ev, n) {
         var x = X(ev.t); if (x < -10 || x > tlW + 40) return;
-        drawEventMark(x, cy, ev === selEvent);
+        var ED = EV_KINDS[ev.kind] || EV_KINDS.marker, isFx = !!ev.kind && ev.kind !== 'marker';
+        if (ev.dur && ev.kind !== 'freeze') { tx.globalAlpha = 0.85; tx.fillStyle = ED.col; tx.fillRect(x, cy + 7, Math.max(3, X(ev.t + ev.dur) - x), 3); tx.globalAlpha = 1; }
+        drawEventMark(x, cy, ev === selEvent || selEvs.has(ev), isFx ? ED.col : '');
         var nx = n + 1 < evs.length ? X(evs[n + 1].t) : tlW, room = Math.min(110, nx - x - 16);
-        if (room > 24) { tx.save(); tx.beginPath(); tx.rect(x + 10, cy - 10, room, 20); tx.clip(); tx.textAlign = 'left'; tx.fillStyle = '#e9c98a'; tx.font = '10px JetBrains Mono, ui-monospace, monospace'; tx.fillText(ev.name, x + 10, cy + 0.5); tx.restore(); }
+        if (room > 24) { tx.save(); tx.beginPath(); tx.rect(x + 10, cy - 10, room, 20); tx.clip(); tx.textAlign = 'left'; tx.fillStyle = isFx ? ED.col : '#e9c98a'; tx.font = '10px JetBrains Mono, ui-monospace, monospace'; tx.fillText(ev.name, x + 10, cy + 0.5); tx.restore(); }
       });
     }
     if (rw.t === 'group' && collapsed[rw.key]) unionTimes(exList(rw.key === 'fx' ? 'fx' : 'part').map(function (x) { return x.id; })).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
@@ -2104,7 +2213,7 @@ function eventHit(px, py) {
   var best = null, bd = 10; proj.events.forEach(function (ev) { var d = Math.abs(X(ev.t) - px); if (d <= bd) { bd = d; best = ev; } });
   return best;
 }
-var tdrag = null;
+var tdrag = null, selEvs = new Set();
 function tlPos(e) { var rc = tlc.getBoundingClientRect(); return { x: e.clientX - rc.left, y: e.clientY - rc.top }; }
 function endDotHit(p) { return Math.hypot(p.x - X(proj.length), p.y - 33) < 12; }
 tlc.addEventListener('pointerdown', function (e) {
@@ -2118,28 +2227,32 @@ tlc.addEventListener('pointerdown', function (e) {
   }
   var rr = rowAt(p.y), hit = keyHit(p.x, p.y);
   if (hit) {
-    selEvent = null;
+    selEvent = null; if (!e.shiftKey && !selKeys.has(hit.key)) selEvs.clear();
     if (e.shiftKey) { if (selKeys.has(hit.key)) selKeys.delete(hit.key); else selKeys.add(hit.key); }
     else if (!selKeys.has(hit.key)) { selKeys.clear(); selKeys.add(hit.key); }
     selectPart(hit.id); syncEase();
     var orig = []; TIDS().forEach(function (tid) { proj.tracks[tid].forEach(function (k) { if (selKeys.has(k)) orig.push({ k: k, t: k.t }); }); });
-    tdrag = { mode: 'move', x: p.x, orig: orig, moved: false }; needTL = true; return;
+    tdrag = { mode: 'move', x: p.x, orig: orig, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true; return;
   }
   var eh = eventHit(p.x, p.y);
-  if (eh) { selEvent = eh; selKeys.clear(); syncEase(); tdrag = { mode: 'evmove', ev: eh, x: p.x, t0: eh.t, moved: false }; needTL = true; return; }
+  if (eh && selEvs.has(eh) && selEvs.size + selKeys.size > 1) {
+    var orig2 = []; TIDS().forEach(function (tid) { proj.tracks[tid].forEach(function (k) { if (selKeys.has(k)) orig2.push({ k: k, t: k.t }); }); });
+    tdrag = { mode: 'move', x: p.x, orig: orig2, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true; return;
+  }
+  if (eh) { selEvent = eh; selKeys.clear(); selEvs.clear(); syncEase(); tdrag = { mode: 'evmove', ev: eh, x: p.x, t0: eh.t, moved: false }; needTL = true; return; }
   var base = new Set(); if (e.shiftKey) selKeys.forEach(function (k) { base.add(k); });
-  if (!e.shiftKey) { selKeys.clear(); syncEase(); }
+  if (!e.shiftKey) { selKeys.clear(); selEvs.clear(); syncEase(); }
   selEvent = null;
   if (rr && rr.rw.t === 'part') selectPart(rr.rw.id);
   needTL = true;
-  tdrag = { mode: 'pending', x0: p.x, y0: p.y, base: base, shift: e.shiftKey, rect: null };
+  tdrag = { mode: 'pending', x0: p.x, y0: p.y, ebase: Array.from(selEvs), base: base, shift: e.shiftKey, rect: null };
 });
 tlc.addEventListener('pointermove', function (e) {
   var p = tlPos(e);
   if (!tdrag) {
     var h = keyHit(p.x, p.y), ev = h ? null : eventHit(p.x, p.y);
     tlc.title = h ? h.id + ' · frame ' + h.key.t + ' · ' + (EASES[h.key.e] || EASES.linear).label + ' · rot ' + h.key.r.map(function (n) { return Math.round(n * 10) / 10; }).join(', ')
-      : ev ? 'Event “' + ev.name + '” at frame ' + ev.t : (endDotHit(p) ? 'Drag to change the animation length' : '');
+      : ev ? 'Event “' + ev.name + '” at frame ' + ev.t + (ev.kind && ev.kind !== 'marker' ? ' (' + EV_KINDS[ev.kind].label + ', ' + ev.dur + ' frame' + (ev.dur === 1 ? '' : 's') + ')' : '') : (endDotHit(p) ? 'Drag to change the animation length' : '');
     return;
   }
   if (tdrag.mode === 'pending' && Math.hypot(p.x - tdrag.x0, p.y - tdrag.y0) > 4) tdrag.mode = 'marquee';
@@ -2152,6 +2265,12 @@ tlc.addEventListener('pointermove', function (e) {
       var cy = rowCy(i); if (cy + 8 < y0 || cy - 8 > y1) return;
       proj.tracks[rw.id].forEach(function (k) { var kx = X(k.t); if (kx + 8 >= x0 && kx - 8 <= x1) selKeys.add(k); });
     });
+    selEvs.clear(); tdrag.ebase.forEach(function (v) { selEvs.add(v); });
+    rowsDef().forEach(function (rw, i) {
+      if (rw.t !== 'events' || !evShow) return;
+      var cy = rowCy(i); if (cy + 10 < y0 || cy - 10 > y1) return;
+      proj.events.forEach(function (v) { var vx = X(v.t); if (vx + 8 >= x0 && vx - 8 <= x1) selEvs.add(v); });
+    });
     syncEase(); needTL = true; return;
   }
   if (tdrag.mode === 'pending') return;
@@ -2160,15 +2279,15 @@ tlc.addEventListener('pointermove', function (e) {
     var v = Math.max(1, lastKeyT(), Math.min(3000, Math.round(frameAt(p.x)))); if (v !== proj.length) { beginEdit(); proj.length = v; syncHeader(); clampScroll(); needTL = true; if (cur > v) setCur(v); markDirty(); }
   } else if (tdrag.mode === 'move') {
     var d = Math.round((p.x - tdrag.x) / ppf); if (d === 0 && !tdrag.moved) return;
-    var minT = Infinity, maxT = -Infinity; tdrag.orig.forEach(function (o) { minT = Math.min(minT, o.t); maxT = Math.max(maxT, o.t); });
+    var minT = Infinity, maxT = -Infinity; tdrag.orig.concat(tdrag.eorig.map(function (o) { return { t: o.t }; })).forEach(function (o) { minT = Math.min(minT, o.t); maxT = Math.max(maxT, o.t); });
     d = Math.max(-minT, Math.min(proj.length - maxT, d));
     beginEdit(); tdrag.moved = true;
-    tdrag.orig.forEach(function (o) { o.k.t = o.t + d; });
+    tdrag.orig.forEach(function (o) { o.k.t = o.t + d; }); tdrag.eorig.forEach(function (o) { o.v.t = o.t + d; }); if (tdrag.eorig.length) fxUpdate();
     TIDS().forEach(function (id) { proj.tracks[id].sort(function (a, b) { return a.t - b.t; }); });
     applyPose(); needTL = true;
   } else if (tdrag.mode === 'evmove') {
     var dE = Math.round((p.x - tdrag.x) / ppf); if (dE === 0 && !tdrag.moved) return;
-    beginEdit(); tdrag.moved = true; tdrag.ev.t = Math.max(0, Math.min(proj.length, tdrag.t0 + dE)); needTL = true;
+    beginEdit(); tdrag.moved = true; tdrag.ev.t = Math.max(0, Math.min(proj.length, tdrag.t0 + dE)); needTL = true; fxUpdate();
   }
 });
 function tlUp(e) {
@@ -2176,6 +2295,7 @@ function tlUp(e) {
   if (tdrag && (tdrag.mode === 'marquee' || tdrag.mode === 'pending')) { tdrag = null; needTL = true; refreshInspector(); return; }
   if (tdrag && tdrag.mode === 'evmove' && tdrag.moved) { sortEvents(); markDirty(); if (popKey === 'events') refreshPop(); }
   if (tdrag && tdrag.mode === 'move' && tdrag.moved) {
+    if (tdrag.eorig.length) { sortEvents(); if (popKey === 'events') refreshPop(); }
     TIDS().forEach(function (id) {
       var out = [];
       proj.tracks[id].forEach(function (k) {
@@ -2196,7 +2316,7 @@ tlc.addEventListener('dblclick', function (e) {
   if (rr.rw.t === 'part') {
     var id = rr.rw.id; pushHist(); var v = evalTrack(id, f, true), k = setKey(id, f, v.r, v.p);
     selKeys.clear(); selKeys.add(k); selEvent = null; selectPart(id); setCur(f); markDirty();
-  } else if (rr.rw.t === 'events') { addEvent(f); }
+  } else if (rr.rw.t === 'events') { openEventPicker(f); }
 });
 tlc.addEventListener('contextmenu', function (e) {
   e.preventDefault();
@@ -2274,8 +2394,8 @@ var MENUS = {
   ]; },
   EDIT: function () { return [
     { l: 'Undo', k: 'undo', f: undo }, { l: 'Redo', k: 'redo', f: redo }, '-',
-    { l: 'Select all keys', k: 'selAll', f: selAll }, { l: 'Deselect', f: function () { selKeys.clear(); selEvent = null; syncEase(); needTL = true; } }, '-',
-    { l: 'Make loop seamless', k: 'loopFix', f: makeLoopSeamless }, { l: 'Add event at the playhead', k: 'addEvent', f: addEventAtPlayhead }, { l: 'Pose library…', k: 'poses', f: function () { $('#tPoses').click(); } }
+    { l: 'Select all keys', k: 'selAll', f: selAll }, { l: 'Deselect', f: function () { selKeys.clear(); selEvs.clear(); selEvent = null; syncEase(); needTL = true; } }, '-',
+    { l: 'Make loop seamless', k: 'loopFix', f: makeLoopSeamless }, { l: 'Add event at the playhead…', k: 'addEvent', f: addEventAtPlayhead }, { l: 'Pose library…', k: 'poses', f: function () { $('#tPoses').click(); } }
   ]; },
   RIG: function () {
     var a = [{ l: 'Rig: R6 (6 parts)', f: function () { toast('R6 is the only rig for now'); } }, { l: 'Show joint pivots', on: ui.joints, f: function () { ui.joints = !ui.joints; PARTS.forEach(function (P) { P.joint.visible = ui.joints; }); needsRender = true; } }, '-', { h: 'PINNED IN THE WORLD (W)' }];
@@ -2286,6 +2406,7 @@ var MENUS = {
   VIEW: function () { return [
     { l: 'Front view', f: function () { setCam('Front'); } }, { l: 'Side view', f: function () { setCam('Side'); } }, { l: 'Back view', f: function () { setCam('Back'); } }, { l: 'Top view', f: function () { setCam('Top'); } }, '-',
     { l: 'Studs grid', on: grid.visible, f: function () { grid.visible = !grid.visible; needsRender = true; } },
+    { l: 'Preview event effects', on: fxOn, f: function () { setFxOn(!fxOn); } },
     { l: gizmoOn ? 'Gizmo: ' + gizmoMode + ' (next press moves on)' : 'Gizmo: hidden', k: 'gizmo', f: toggleGizmo }, { l: 'Hide gizmo', f: function () { setGizmo(false); } },
     { l: 'Focus on selected part', k: 'focus', f: focusSelected }, { l: 'Reset camera', k: 'resetCam', f: resetCamera }, '-',
     { l: 'Fit timeline to length', f: fitTimeline }, { l: 'Pose inspector', on: !$('#inspector').hidden, k: 'inspector', f: toggleInspector },
@@ -2355,6 +2476,7 @@ document.querySelectorAll('.menubar .m').forEach(function (b) {
 
 var popEl = null, popKey = '', popAnchor = null, popBuild = null;
 function closePop() {
+  if (popKey === 'events') evPick = null;
   if (popEl) { var ae = document.activeElement; if (ae && ae !== document.body && popEl.contains(ae) && ae.blur) ae.blur(); /* blur first, so a half-typed value is kept */ popEl.remove(); popEl = null; }
   if (popAnchor) popAnchor.classList.remove('open'); popKey = ''; popAnchor = null; popBuild = null;
 }
@@ -2362,6 +2484,9 @@ function placePop() {
   if (!popEl) return;
   var ar = $('#app').getBoundingClientRect(), br = popAnchor.getBoundingClientRect(), w = popEl.offsetWidth, h = popEl.offsetHeight;
   var left = Math.max(6, Math.min(br.left - ar.left, ar.width - w - 6)), top = br.top - ar.top - h - 8;
+  if (popKey === 'events' && ar.width > 760) { /* sit over the track names, so the timeline and its EVENTS row stay in reach */
+    var dkr = $('#dock').getBoundingClientRect(); left = Math.max(6, Math.min(dkr.left - ar.left, ar.width - w - 6));
+  }
   if (top < 6) top = Math.min(Math.max(6, ar.height - h - 6), br.bottom - ar.top + 8);
   popEl.style.left = left + 'px'; popEl.style.top = top + 'px';
 }
@@ -2406,22 +2531,79 @@ function posePop(box) {
   });
   box.appendChild(list);
 }
-function eventPop(box) {
+function eventPop(box) { box.classList.add('pev'); if (evPick) evPicker(box); else evList(box); }
+/* the kind picker */
+function evPicker(box) {
+  popTitle(box, 'ADD AN EVENT');
+  box.appendChild(mk('div', 'note', 'Pick a kind. It goes at frame ' + evPick.t + '. Effects preview in the viewport as you scrub or play, and every event is also exported as a named marker.'));
+  var g = mk('div', 'egrid evgrid');
+  EV_PRESETS.forEach(function (P) {
+    if (P.h) { g.appendChild(mk('div', 'eh', P.h)); return; }
+    var D = EV_KINDS[P.kind], b = mk('button', ''); b.type = 'button'; b.id = 'evk-' + P.id; b.title = P.tip || D.help;
+    b.innerHTML = IC[D.icon] + '<span>' + (P.label || D.label) + '</span>';
+    b.addEventListener('click', function () { var t = evPick.t; evPick = null; addEvent(t, P.name, '', P.kind, P.set); });
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+  if (proj.events.length) {
+    var back = mk('button', 'pb', '‹ BACK TO THE LIST'); back.type = 'button'; back.id = 'evBack';
+    back.addEventListener('click', function () { evPick = null; refreshPop(); }); box.appendChild(back);
+  }
+}
+/* the settings under an event: how long it lasts, how strong it is, its colors */
+function evParams(ev, i) {
+  var D = EV_KINDS[ev.kind]; if (!D || ev.kind === 'marker') return null;
+  var r = mk('div', 'pr evp');
+  function field(id, lab, tip, lo, hi, get, set) {
+    var w = mk('label', 'pl'), n = document.createElement('input');
+    w.appendChild(mk('span', null, lab)); n.type = 'number'; n.id = id; n.min = lo; n.max = hi; n.step = 1; n.value = get(); n.title = tip; n.style.width = '50px';
+    n.addEventListener('change', function () {
+      var v = Math.round(Number(n.value)); if (!isFinite(v)) { n.value = get(); return; }
+      v = Math.max(lo, Math.min(hi, v)); n.value = v; pushHist(); set(v); fxUpdate(); needTL = true; markDirty();
+    });
+    w.appendChild(n); r.appendChild(w);
+  }
+  function color(id, lab, tip, key) {
+    var w = mk('label', 'pl'), c = document.createElement('input');
+    w.appendChild(mk('span', null, lab)); c.type = 'color'; c.id = id; c.title = tip; c.value = ev[key] || '#000000';
+    c.addEventListener('input', function () { beginEdit(); ev[key] = c.value; fxUpdate(); markDirty(); });
+    w.appendChild(c); r.appendChild(w);
+  }
+  field('ev-d-' + i, ev.kind === 'freeze' ? 'HOLD' : 'LEN', ev.kind === 'freeze' ? 'How many frames playback holds here' : 'How many frames the effect lasts', 1, 600, function () { return ev.dur; }, function (v) { ev.dur = v; });
+  if (D.amt != null) field('ev-a-' + i, D.amtS, D.amtL + ' (percent)', 0, D.amtMax || 100, function () { return ev.amt; }, function (v) { ev.amt = v; });
+  if (D.c1) color('ev-c1-' + i, D.c1S, D.c1L, 'c1');
+  if (D.c2) color('ev-c2-' + i, D.c2S, D.c2L, 'c2');
+  return r;
+}
+/* the list of events, each with its kind and settings */
+function evList(box) {
   popTitle(box, 'EVENTS');
-  var add = mk('button', 'pb', '+ ADD AT PLAYHEAD'); add.type = 'button'; add.id = 'evAddPop'; add.addEventListener('click', addEventAtPlayhead); box.appendChild(add);
-  box.appendChild(mk('div', 'note', 'An event fires in your game when the animation reaches its frame. Use the name with AnimationTrack:GetMarkerReachedSignal("Name"), and the value as its parameter.'));
+  var add = mk('button', 'pb', '+ ADD EVENT…'); add.type = 'button'; add.id = 'evAddPop'; add.addEventListener('click', addEventAtPlayhead); box.appendChild(add);
+  box.appendChild(mk('div', 'note', 'Fires in your game when the animation reaches its frame: AnimationTrack:GetMarkerReachedSignal("Name"), with the value as its parameter. Effects also preview in the viewport.'));
   var list = mk('div', 'list');
   if (!proj.events.length) list.appendChild(mk('div', 'note', 'No events yet. Double-click the EVENTS row to add one.'));
   proj.events.slice().sort(function (a, b) { return a.t - b.t; }).forEach(function (ev, i) {
-    var it = mk('div', 'item');
+    var D = EV_KINDS[ev.kind] || EV_KINDS.marker, it = mk('div', 'item evc' + (ev === selEvent ? ' sel' : '')), r1 = mk('div', 'pr'), r2 = mk('div', 'pr');
     var fr = document.createElement('input'); fr.type = 'number'; fr.min = 0; fr.max = proj.length; fr.value = ev.t; fr.style.width = '54px'; fr.id = 'ev-t-' + i; fr.title = 'Frame';
-    fr.addEventListener('change', function () { var v = Math.round(Number(fr.value)); if (!isFinite(v)) return; pushHist(); ev.t = Math.max(0, Math.min(proj.length, v)); sortEvents(); markDirty(); needTL = true; refreshPop(); });
+    fr.addEventListener('change', function () { var v = Math.round(Number(fr.value)); if (!isFinite(v)) return; pushHist(); ev.t = Math.max(0, Math.min(proj.length, v)); sortEvents(); markDirty(); needTL = true; fxUpdate(); refreshPop(); });
+    var ks = document.createElement('select'); ks.id = 'ev-k-' + i; ks.title = 'What kind of event this is'; ks.style.flex = '1'; ks.setAttribute('aria-label', 'Event kind');
+    EV_ORDER.forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = EV_KINDS[k].label; ks.appendChild(o); });
+    ks.value = ev.kind || 'marker';
+    ks.addEventListener('change', function () { evSetKind(ev, ks.value); });
+    var d = mk('button', 'pb'); d.type = 'button'; d.innerHTML = IC.close; d.style.width = '24px'; d.style.padding = '0'; d.id = 'ev-del-' + i; d.title = 'Delete this event'; d.addEventListener('click', function () { deleteEvent(ev); });
+    r1.appendChild(fr); r1.appendChild(ks); r1.appendChild(d);
     var nm = document.createElement('input'); nm.type = 'text'; nm.value = ev.name; nm.maxLength = 40; nm.style.flex = '1'; nm.id = 'ev-n-' + i; nm.title = 'Event name'; nm.placeholder = 'Name';
-    nm.addEventListener('change', function () { pushHist(); ev.name = nm.value.trim() || 'Event'; markDirty(); needTL = true; });
+    nm.addEventListener('change', function () { pushHist(); ev.name = nm.value.trim() || D.name; markDirty(); needTL = true; });
     var vl = document.createElement('input'); vl.type = 'text'; vl.value = ev.value || ''; vl.maxLength = 40; vl.style.width = '64px'; vl.id = 'ev-v-' + i; vl.title = 'Value (optional)'; vl.placeholder = 'Value';
     vl.addEventListener('change', function () { pushHist(); ev.value = vl.value; markDirty(); });
-    var d = mk('button', 'pb'); d.type = 'button'; d.innerHTML = IC.close; d.style.width = '24px'; d.style.padding = '0'; d.id = 'ev-del-' + i; d.title = 'Delete this event'; d.addEventListener('click', function () { deleteEvent(ev); });
-    it.appendChild(fr); it.appendChild(nm); it.appendChild(vl); it.appendChild(d); list.appendChild(it);
+    r2.appendChild(nm); r2.appendChild(vl);
+    it.appendChild(r1); it.appendChild(r2);
+    var pr = evParams(ev, i); if (pr) it.appendChild(pr);
+    it.addEventListener('focusin', function () {
+      if (selEvent !== ev) { selEvent = ev; needTL = true; }
+      list.querySelectorAll('.evc').forEach(function (e) { e.classList.toggle('sel', e === it); });
+    });
+    list.appendChild(it);
   });
   box.appendChild(list);
 }
@@ -2516,6 +2698,11 @@ function keyAll() {
   clearScratch(); applyPose(); refreshInspector(); needTL = true; markDirty(); toast('Keyed every part at frame ' + f);
 }
 function delKeys() {
+  if (selEvs.size) {
+    pushHist(); proj.events = proj.events.filter(function (v) { return !selEvs.has(v); }); selEvs.clear(); selEvent = null;
+    if (selKeys.size) TIDS().forEach(function (id) { proj.tracks[id] = proj.tracks[id].filter(function (k) { return !selKeys.has(k); }); });
+    selKeys.clear(); applyPose(); refreshInspector(); needTL = true; markDirty(); syncEase(); fxUpdate(); if (popKey === 'events') refreshPop(); return;
+  }
   if (!selKeys.size && selEvent) { deleteEvent(selEvent); return; }
   if (!selKeys.size) { var k = keyAtFrame(sel, Math.round(cur)); if (k) selKeys.add(k); }
   if (!selKeys.size) return;
@@ -2566,21 +2753,205 @@ function scaleKeys(factor) {
   toast(factor > 1 ? 'Stretched the selected keys' : 'Squashed the selected keys');
 }
 
-/* events: named markers that fire in the game when the animation reaches them */
+/* ---------- events: markers, and screen effects that preview in the viewport ---------- */
 function sortEvents() { proj.events.sort(function (a, b) { return a.t - b.t; }); }
-function addEvent(t, name, value) {
-  pushHist();
-  var ev = { t: Math.max(0, Math.min(proj.length, Math.round(t))), name: name || 'Event', value: value || '' };
-  proj.events.push(ev); sortEvents(); selEvent = ev; selKeys.clear(); needTL = true; markDirty();
+function addEvent(t, name, value, kind, set) {
+  pushHist(); evPick = null;
+  var ev = normEvent(evMake(t, kind, set, name, value), proj.length);
+  proj.events.push(ev); sortEvents(); selEvent = ev; selKeys.clear(); needTL = true; markDirty(); fxUpdate();
   if (popKey === 'events') refreshPop(); else togglePop('events', $('#tEvents'), eventPop);
   var inp = $('#ev-n-' + proj.events.indexOf(ev)); if (inp && inp.focus) { inp.focus(); if (inp.select) inp.select(); }
   return ev;
 }
-function addEventAtPlayhead() { addEvent(Math.round(cur)); }
+/* adding an event asks what kind it is first */
+function addEventAtPlayhead() { openEventPicker(Math.round(cur)); }
+function openEventPicker(t) {
+  if ($('#dock').classList.contains('min')) toggleDock();
+  evPick = { t: Math.max(0, Math.min(proj.length, Math.round(t))) };
+  if (popKey === 'events') refreshPop(); else togglePop('events', $('#tEvents'), eventPop);
+}
 function deleteEvent(ev) {
   pushHist(); proj.events = proj.events.filter(function (e) { return e !== ev; });
-  if (selEvent === ev) selEvent = null; needTL = true; markDirty(); if (popKey === 'events') refreshPop();
+  if (selEvent === ev) selEvent = null; needTL = true; markDirty(); fxUpdate(); if (popKey === 'events') refreshPop();
 }
+/* changing the kind of an event starts it over with that kind's own length, strength and colors */
+function evSetKind(ev, k) {
+  if (!evOwn(k) || k === ev.kind) return;
+  var old = EV_KINDS[ev.kind] || EV_KINDS.marker, D = EV_KINDS[k];
+  pushHist();
+  if (!ev.name || ev.name === old.name) ev.name = D.name;
+  ev.kind = k; delete ev.dur; delete ev.amt; delete ev.c1; delete ev.c2;
+  if (k !== 'marker') { ev.dur = D.dur; if (D.amt != null) ev.amt = D.amt; if (D.c1) ev.c1 = D.c1; if (D.c2) ev.c2 = D.c2; }
+  fxUpdate(); needTL = true; markDirty(); if (popKey === 'events') refreshPop();
+}
+function evSummary(ev) {
+  var D = EV_KINDS[ev.kind] || EV_KINDS.marker; if (ev.kind === 'marker') return 'marker';
+  var s = D.label + ', ' + ev.dur + ' frame' + (ev.dur === 1 ? '' : 's') + ' (' + fnum(ev.dur / proj.fps) + 's)';
+  if (D.amt != null) s += ', ' + D.amtL.toLowerCase() + ' ' + ev.amt + '%';
+  if (D.c1) s += ', ' + D.c1L.toLowerCase() + ' ' + ev.c1;
+  if (D.c2) s += ', ' + D.c2L.toLowerCase() + ' ' + ev.c2;
+  return s;
+}
+/* a note at the top of the Luau export: Roblox animations carry markers, not screen effects */
+function evLuauNotes() {
+  var out = [], list = proj.events.filter(function (e) { return e.kind && e.kind !== 'marker'; });
+  if (!list.length) return out;
+  out.push('-- Screen effects in this animation. Roblox animations can\'t carry them, so each one is exported as a plain marker.');
+  out.push('-- Build the effect in your game when the marker fires (AnimationTrack:GetMarkerReachedSignal):');
+  list.forEach(function (e) { out.push(('--   "' + e.name + '" at ' + fnum(e.t / proj.fps) + 's: ' + evSummary(e)).replace(/[\r\n\u2028\u2029]+/g, ' ')); });
+  return out;
+}
+
+/* ---- screen effects: everything is worked out from the frame number alone, so scrubbing, stepping and playing all show the same picture ---- */
+function fxRnd(s) { var x = Math.sin(s * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
+function fxEnv(p, a, b) { return Math.max(0, Math.min(1, p / a, (1 - p) / b)); }
+function fxSmooth(x) { return x * x * (3 - 2 * x); }
+function fxRgba(hex, a) { var n = parseInt(String(hex).slice(1), 16); if (!isFinite(n)) n = 0; return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+function fxCompute(f) {
+  var S = FXS, flt = [], fadeEv = null, i, ev, D, p, a, A, fl;
+  S.impact = null; S.zoom = 1; S.shx = 0; S.shy = 0; S.layers = []; S.hit = null; S.names = [];
+  for (i = 0; i < proj.events.length; i++) {
+    ev = proj.events[i]; D = EV_KINDS[ev.kind];
+    if (!D || ev.kind === 'marker' || ev.kind === 'freeze') continue;
+    /* a fade stays where it ends, until a later fade event takes over */
+    if (ev.kind === 'fadeout' || ev.kind === 'fadein') { if (f >= ev.t && (!fadeEv || ev.t >= fadeEv.t)) fadeEv = ev; continue; }
+    if (f < ev.t || f >= ev.t + ev.dur) continue;
+    S.names.push(D.label);
+    if (!fxOn) continue;
+    p = (f - ev.t) / ev.dur;
+    switch (ev.kind) {
+      case 'impact': S.impact = { bg: ev.c1, fg: ev.c2 }; break;
+      case 'flash': S.layers.push({ o: 3, k: 'fill', c: ev.c1, a: ev.amt / 100 * (1 - p) * (1 - p) }); break;
+      case 'hitflash': a = ev.amt / 100 * (1 - p) * (1 - p); if (!S.hit || a > S.hit.k) S.hit = { c: ev.c1, k: a }; break;
+      case 'wash': S.layers.push({ o: 0, k: 'fill', c: ev.c1, a: ev.amt / 100 * fxSmooth(fxEnv(p, 0.2, 0.3)) }); break;
+      case 'vignette': S.layers.push({ o: 1, k: 'vig', c: ev.c1, a: ev.amt / 100 * fxSmooth(fxEnv(p, 0.2, 0.3)) }); break;
+      case 'bars': S.layers.push({ o: 4, k: 'bars', c: ev.c1, h: ev.amt / 100 * fxSmooth(fxEnv(p, 0.15, 0.15)) }); break;
+      case 'lines': S.layers.push({ o: 2, k: 'lines', c: ev.c1, a: Math.min(1, 0.25 + ev.amt / 100 * 0.7) * fxEnv(p, 0.1, 0.25), n: Math.round(50 + ev.amt * 1.1), seed: Math.floor(f / 2) + 7 * i }); break;
+      case 'invert': flt.push('invert(' + (ev.amt / 100) + ')'); break;
+      case 'bw': flt.push('grayscale(' + (ev.amt / 100) + ')'); break;
+      case 'blur': flt.push('blur(' + (ev.amt / 100 * 10 * fxSmooth(fxEnv(p, 0.25, 0.35))).toFixed(2) + 'px)'); break;
+      case 'shake': A = ev.amt / 100 * 34 * Math.pow(1 - p, 1.5); fl = Math.floor(f); S.shx += A * (fxRnd(fl * 1.7 + 3.1 + i) * 2 - 1); S.shy += A * (fxRnd(fl * 2.3 + 9.7 + i) * 2 - 1); break;
+      case 'zoom': a = p < 0.2 ? 1 - Math.pow(1 - p / 0.2, 2) : Math.pow(1 - (p - 0.2) / 0.8, 2); S.zoom *= 1 + ev.amt / 100 * 0.6 * a; break;
+      default: break;
+    }
+  }
+  if (fadeEv) {
+    p = Math.min(1, (f - fadeEv.t) / fadeEv.dur); a = fadeEv.kind === 'fadeout' ? p : 1 - p;
+    if (a > 0.002) { S.names.push(EV_KINDS[fadeEv.kind].label); if (fxOn) S.layers.push({ o: 5, k: 'fill', c: fadeEv.c1, a: a }); }
+  }
+  S.layers.sort(function (x, y) { return x.o - y.o; });
+  S.filter = flt.join(' ');
+  return S;
+}
+/* shake and zoom move the camera's view window, so the stored camera never changes */
+function applyCamFx() {
+  var z = camBase.zoom * FXS.zoom, ox = camBase.ox - FXS.shx, oy = camBase.oy - FXS.shy, key = z.toFixed(4) + '|' + ox.toFixed(2) + '|' + oy.toFixed(2);
+  if (key === camKey) return; camKey = key;
+  camera.zoom = z; camera.setViewOffset(stageW, stageH, ox, oy, stageW, stageH); camera.updateProjectionMatrix(); needsRender = true;
+}
+/* the hit flash makes the rig glow, then lets go of the glow the pinned (W) limbs use */
+function fxApplyHit() {
+  var h = FXS.hit; if (!h && !fxHitOn) return;
+  PARTS.forEach(function (P) {
+    (Array.isArray(P.mesh.material) ? P.mesh.material : [P.mesh.material]).forEach(function (m) {
+      if (!m.emissive) return;
+      if (h) { m.emissive.set(h.c); m.emissiveIntensity = h.k; } else m.emissiveIntensity = 1;
+    });
+  });
+  if (!h) updateWorldTint();
+  fxHitOn = !!h; needsRender = true;
+}
+function fxChip() {
+  var chip = $('#fxchip'), nm = FXS.names, txt = '';
+  if (nm.length) txt = fxOn ? 'FX preview: ' + nm.join(', ') + ' · click to hide' : 'Effects hidden (' + nm.join(', ') + ') · click to show';
+  if (chip.dataset.t === txt) return;
+  chip.dataset.t = txt; chip.hidden = !txt; chip.textContent = txt; chip.classList.toggle('off', !fxOn);
+  document.body.classList.toggle('fxchip', !!txt); /* the camera hint steps down so the chip does not sit on it */
+}
+function fxUpdate() { fxCompute(cur); applyCamFx(); fxApplyHit(); fxChip(); needsRender = true; }
+function setFxOn(on) {
+  fxOn = !!on; holdLeft = 0; fxUpdate();
+  toast(fxOn ? 'Effect previews on' : 'Effect previews off. Events still export as markers.');
+}
+function fxSize() {
+  fxDpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = Math.max(1, Math.round(stageW * fxDpr)), h = Math.max(1, Math.round(stageH * fxDpr));
+  if (fxcv.width !== w || fxcv.height !== h) { fxcv.width = w; fxcv.height = h; fxClean = false; }
+}
+var _fp = new THREE.Vector3();
+function rigScreen() {
+  camera.updateMatrixWorld(); PART.Torso.g.getWorldPosition(_fp); _fp.project(camera);
+  var x = (_fp.x * 0.5 + 0.5) * stageW, y = (-_fp.y * 0.5 + 0.5) * stageH;
+  return (isFinite(x) && isFinite(y)) ? { x: x, y: y } : { x: stageW / 2, y: stageH / 2 };
+}
+function fxLines(L, W, H) {
+  var c = rigScreen(), cx = c.x, cy = c.y, rin0 = Math.min(W, H), s = L.seed * 31.7, i, ang, hw, rin;
+  var R = Math.max(Math.hypot(cx, cy), Math.hypot(W - cx, cy), Math.hypot(cx, H - cy), Math.hypot(W - cx, H - cy)) + 6;
+  fxx.fillStyle = L.c; fxx.globalAlpha = Math.max(0, Math.min(1, L.a)); fxx.beginPath();
+  for (i = 0; i < L.n; i++) {
+    ang = (i + fxRnd(s + i * 3.7)) / L.n * 6.2832; hw = 0.003 + fxRnd(s + i * 5.3 + 1) * 0.014; rin = rin0 * (0.2 + fxRnd(s + i * 7.1 + 2) * 0.32);
+    fxx.moveTo(cx + Math.cos(ang) * rin, cy + Math.sin(ang) * rin);
+    fxx.lineTo(cx + Math.cos(ang - hw) * R, cy + Math.sin(ang - hw) * R);
+    fxx.lineTo(cx + Math.cos(ang + hw) * R, cy + Math.sin(ang + hw) * R);
+    fxx.closePath();
+  }
+  fxx.fill();
+}
+/* paints the overlay layers and sets the filter on the 3D view */
+function fxDraw() {
+  var S = FXS, W = stageW, H = stageH, i, L, g, r1, bh;
+  if (S.filter !== fxFlt) { fxFlt = S.filter; gl.style.filter = fxFlt; }
+  if (!fxx) return;
+  if (!S.layers.length) { if (!fxClean) { fxx.setTransform(1, 0, 0, 1, 0, 0); fxx.clearRect(0, 0, fxcv.width, fxcv.height); fxClean = true; } return; }
+  fxClean = false; fxx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0); fxx.clearRect(0, 0, W, H);
+  for (i = 0; i < S.layers.length; i++) {
+    L = S.layers[i]; fxx.globalAlpha = 1;
+    if (L.k === 'fill') { fxx.globalAlpha = Math.max(0, Math.min(1, L.a)); fxx.fillStyle = L.c; fxx.fillRect(0, 0, W, H); }
+    else if (L.k === 'vig') {
+      r1 = Math.hypot(W, H) / 2; g = fxx.createRadialGradient(W / 2, H / 2, r1 * 0.32, W / 2, H / 2, r1);
+      g.addColorStop(0, fxRgba(L.c, 0)); g.addColorStop(1, fxRgba(L.c, 1));
+      fxx.globalAlpha = Math.max(0, Math.min(1, L.a)); fxx.fillStyle = g; fxx.fillRect(0, 0, W, H);
+    } else if (L.k === 'bars') { bh = Math.round(H * L.h); fxx.fillStyle = L.c; fxx.fillRect(0, 0, W, bh); fxx.fillRect(0, H - bh, W, bh); }
+    else if (L.k === 'lines') fxLines(L, W, H);
+  }
+  fxx.globalAlpha = 1;
+}
+/* the 3D draw. An impact frame swaps every material for one flat color, paints the background, and hides the floor, grid and editing aids. */
+function renderScene() {
+  var im = FXS.impact;
+  if (!im) { renderer.render(scene, camera); return; }
+  if (!impactMat) { impactMat = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, side: THREE.DoubleSide }); impactBg = new THREE.Color(0x000000); }
+  impactMat.color.set(im.fg); impactBg.set(im.bg);
+  var bg = scene.background, ov = scene.overrideMaterial, hid = [];
+  function hide(o) { if (o && o.visible) { o.visible = false; hid.push(o); } }
+  hide(floor); hide(grid); hide(gizmo);
+  PARTS.forEach(function (P) { hide(P.edges); hide(P.joint); });
+  (proj.extras || []).forEach(function (x) { var r = X3[x.id]; if (r) { hide(r.edges); hide(r.halo); } });
+  scene.background = impactBg; scene.overrideMaterial = impactMat;
+  try { renderer.render(scene, camera); }
+  finally { scene.background = bg; scene.overrideMaterial = ov; hid.forEach(function (o) { o.visible = true; }); }
+}
+/* slow motion and freeze frames bend playback time (preview only: markers can't change the animation itself) */
+function fxTimeScale(f) {
+  if (!fxOn) return 1; var s = 1;
+  proj.events.forEach(function (ev) { if (ev.kind === 'slowmo' && f >= ev.t && f < ev.t + ev.dur) s = Math.min(s, Math.max(0.02, ev.amt / 100)); });
+  return s;
+}
+function fxFreezeBetween(a, b) {
+  if (!fxOn) return null; var hit = null;
+  proj.events.forEach(function (ev) { if (ev.kind === 'freeze' && ev.t > a && ev.t <= b && (!hit || ev.t < hit.t)) hit = ev; });
+  return hit;
+}
+/* one step of playback, dt in real seconds */
+function advance(dt) {
+  if (holdLeft > 0) { holdLeft -= dt; return; }
+  var nf = cur + dt * proj.fps * speed * fxTimeScale(cur), R = rangeBounds();
+  var fz = nf < R.b ? fxFreezeBetween(cur, nf) : null;
+  if (fz) { nf = fz.t; holdLeft = fz.dur / proj.fps / speed; }
+  if (nf >= R.b) { if (proj.loop) nf = R.a + ((nf - R.a) % (R.b - R.a)); else { setCur(R.b); pause(); return; } }
+  cur = nf; applyPose(); updateReadouts(); needTL = true;
+}
+$('#fxchip').addEventListener('click', function (e) { e.stopPropagation(); setFxOn(!fxOn); });
 
 /* pose library: saved in this browser, not in the animation file */
 var POSES_KEY = 'umbra-poses-v1', userPoses = [];
@@ -2626,12 +2997,20 @@ function snapshotPNG() {
   var gz = gizmo.visible, ed = PARTS.map(function (P) { return P.edges.visible; });
   gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; });
   var exBack = extraEdgesOff();
-  renderer.render(scene, camera);
-  gl.toBlob(function (blob) {
+  fxDraw(); renderScene();
+  var done = function (blob) {
     gizmo.visible = gz; PARTS.forEach(function (P, i) { P.edges.visible = ed[i]; }); exBack(); needsRender = true;
     if (!blob) { toast('Could not capture the viewport'); return; }
     saveFile(safeName() + '.png', blob);
-  }, 'image/png');
+  };
+  if (FXS.layers.length || FXS.filter) {
+    /* the filter and the overlay sit on top of the 3D canvas, so paint them onto a copy */
+    var c2 = document.createElement('canvas'), q = c2.getContext('2d'); c2.width = gl.width; c2.height = gl.height;
+    try { if (FXS.filter) q.filter = FXS.filter.replace(/blur\(([\d.]+)px\)/, function (m, v) { return 'blur(' + (Number(v) * fxDpr) + 'px)'; }); } catch (err) { }
+    q.drawImage(gl, 0, 0); q.filter = 'none';
+    if (FXS.layers.length) q.drawImage(fxcv, 0, 0, c2.width, c2.height);
+    c2.toBlob(done, 'image/png');
+  } else gl.toBlob(done, 'image/png');
 }
 /* W parts glow a little so pinned limbs are easy to spot */
 function updateWorldTint() {
@@ -2770,7 +3149,7 @@ var ACTIONS = [
   { id: 'undo', group: 'KEYFRAMES AND HISTORY', label: 'Undo', def: ['Ctrl+KeyZ'], repeat: true, global: true, run: undo },
   { id: 'redo', group: 'KEYFRAMES AND HISTORY', label: 'Redo', def: ['Ctrl+KeyY', 'Ctrl+Shift+KeyZ'], repeat: true, global: true, run: redo },
   { id: 'save', group: 'KEYFRAMES AND HISTORY', label: 'Save in this browser', def: ['Ctrl+KeyS'], global: true, run: function () { saveLocal(false); } },
-  { id: 'addEvent', group: 'KEYFRAMES AND HISTORY', label: 'Add an event marker at the playhead', def: ['KeyN'], run: addEventAtPlayhead },
+  { id: 'addEvent', group: 'KEYFRAMES AND HISTORY', label: 'Add an event at the playhead (pick a kind)', def: ['KeyN'], run: addEventAtPlayhead },
   { id: 'loopFix', group: 'KEYFRAMES AND HISTORY', label: 'Make the loop seamless', def: [], run: makeLoopSeamless }
 ].concat(ORDER.map(function (id, i) {
   return { id: 'sel' + i, group: 'POSING', label: 'Select ' + id, def: ['Digit' + (i + 1)], run: function () { selectPart(id); } };
@@ -2840,7 +3219,7 @@ function updateBindUI() {
    ['#bGizmo', 'Toggle rotate and move gizmo', 'gizmo'], ['#bUndo', 'Undo', 'undo'], ['#bRedo', 'Redo', 'redo'],
    ['#tSelect', 'Select tool', 'toolSelect'], ['#tPin', 'Pin tool: click a part to pin it in the world (P and W)', 'toolPin'], ['#tMirror', 'Mirror mode: editing one side moves the other side too', 'symmetry'],
    ['#tSnap', 'Snapshot: save the viewport as a PNG', 'snapshot'], ['#tLoopFix', 'Make the loop seamless: copy the first pose to the end', 'loopFix'], ['#tPoses', 'Pose library', 'poses'],
-   ['#tEvents', 'Events: add one at the playhead', 'addEvent'], ['#tCurves', 'Curve editor', 'curves'],
+   ['#tEvents', 'Events: markers and screen effects like impact frames, flashes and shake', 'addEvent'], ['#tCurves', 'Curve editor', 'curves'],
    ['#tAddPart', 'Add a part: block, ball, cylinder or wedge', 'addPart'], ['#tAddFx', 'Add an effect: orb, ring, shockwave, slash, beam or aura', 'addFx'], ['#bInsp', 'Show or hide the pose inspector', 'inspector']].forEach(function (t) {
     var c = fmtBind(t[2]); $(t[0]).title = t[1] + (c ? ' (' + c + ')' : '');
   });
@@ -2937,17 +3316,12 @@ function moveCamera(dt) {
 
 /* ---------- main loop ---------- */
 function frameLoop(now) {
+  requestAnimationFrame(frameLoop); /* ask for the next frame first, so one bad frame never stops the loop */
   var dtf = Math.min(0.1, (now - prevFrame) / 1000); prevFrame = now;
   for (var kd in keysDown) { moveCamera(dtf); break; }
-  if (playing) {
-    var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
-    var nf = cur + dt * proj.fps * speed, R = rangeBounds();
-    if (nf >= R.b) { if (proj.loop) nf = R.a + ((nf - R.a) % (R.b - R.a)); else { setCur(R.b); pause(); nf = null; } }
-    if (nf !== null) { cur = nf; applyPose(); updateReadouts(); needTL = true; }
-  }
+  if (playing) { var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now; advance(dt); }
   if (needTL) { needTL = false; drawTL(); if (curvesOpen()) drawCV(); }
-  if (needsRender && renderer) { needsRender = false; renderer.render(scene, camera); }
-  requestAnimationFrame(frameLoop);
+  if (needsRender) { needsRender = false; fxDraw(); if (renderer) renderScene(); }
 }
 
 /* ---------- boot ---------- */
