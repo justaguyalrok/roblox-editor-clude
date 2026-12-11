@@ -99,7 +99,7 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 #tl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .tools{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);gap:4px}
 .tgroup{display:flex;align-items:center;gap:2px;padding:3px 4px;background:#181222;border:1px solid #4d4060;border-radius:8px;min-width:0}
-.tool{width:28px;height:30px;padding:0;flex:none;background:#2a2338;border:1px solid #3c3150;border-radius:5px;color:#ece6fa}
+.tool{width:26px;height:30px;padding:0;flex:none;background:#2a2338;border:1px solid #3c3150;border-radius:5px;color:#ece6fa}
 .tool:hover{background:#3a3050}
 .tool svg{width:18px;height:18px}
 .tool.on{background:#d3cbe3;border-color:#efe9f8;color:#1d1630}
@@ -115,7 +115,7 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 #dock.min .dbody,#dock.min .tools{display:none}
 
 /* floating transport */
-#transport{left:calc((100% - 252px) / 2);top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:4px 9px;border-radius:24px;background:rgba(27,21,39,.94);border-color:#54466a;max-width:calc(100% - 16px)}
+#transport{left:max(calc((100% - 252px) / 2), 333px);top:8px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:4px 9px;border-radius:24px;background:rgba(27,21,39,.94);border-color:#54466a;max-width:calc(100% - 16px)}
 #transport button.icon{width:28px;height:28px;border-radius:50%;background:transparent;border-color:transparent}
 #transport button.icon:hover{background:#352b52}
 #transport #bPlay{width:34px;height:30px;border-radius:15px;background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a}
@@ -144,6 +144,7 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 #pop .list{display:flex;flex-direction:column;gap:3px}
 #pop .item{display:flex;align-items:center;gap:5px;padding:3px 4px;border-radius:5px;background:#2a2140;min-width:0}
 #pop input[type=text],#pop input[type=number]{height:24px;min-width:0}
+#pop .rname{width:100%;box-sizing:border-box}
 #pop .egrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 #pop .egrid button{justify-content:flex-start;height:28px}
 #pop .egrid button.on{background:var(--accent);color:var(--accent-ink)}
@@ -183,15 +184,18 @@ input[type=range]{accent-color:var(--accent);min-width:0}
   .menubar .m{padding:0 8px}
   .tab,.logo{display:none}
   .tools{grid-template-columns:minmax(0,1fr)}
-  .tool{width:28px;height:28px}
+  .tool{width:26px;height:28px}
   .hbox{gap:3px;padding:0 4px}
   .sq{width:24px;height:24px}
   .sq svg{width:15px;height:15px}
   .hsub{gap:0}
   #fpslbl{display:none}
 }
-@media (max-width:620px){
+/* the playback bar drops under the MAPS button when the two no longer fit side by side */
+@media (max-width:819px){
   #transport{left:8px;top:56px;transform:none}
+}
+@media (max-width:760px){
   #transport select{display:none}
 }
 .tool.open{background:#4a3d66;border-color:#8b78bd}
@@ -264,7 +268,7 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 @media (min-width:761px) and (max-width:1060px){ .menubar .m{padding:0 7px;letter-spacing:.04em} .menubar .vsep{display:none} }
 /* event kinds and screen effects */
 #fxcv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#fxchip{top:50px;left:calc((100% - 252px) / 2);transform:translateX(-50%);max-width:calc(100% - 16px);height:24px;padding:0 12px;border-radius:12px;font-size:10.5px;background:rgba(27,21,39,.92);border-color:#54466a;color:#e9e4f6;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
+#fxchip{top:50px;left:max(calc((100% - 252px) / 2), 333px);transform:translateX(-50%);max-width:calc(100% - 16px);height:24px;padding:0 12px;border-radius:12px;font-size:10.5px;background:rgba(27,21,39,.92);border-color:#54466a;color:#e9e4f6;overflow:hidden;text-overflow:ellipsis;box-shadow:none}
 #fxchip.off{color:var(--dim)}
 #pop .eh{grid-column:1 / -1;color:var(--dim);font-size:9.5px;letter-spacing:.1em;font-weight:600;padding:5px 2px 0}
 #pop .evc{flex-direction:column;align-items:stretch;gap:4px;padding:5px}
@@ -281,7 +285,36 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 #pop .egrid svg{flex:none}
 #hint{transition:top .15s}
 body.fxchip #hint{top:84px}
-@media (max-width:620px){ #fxchip{left:8px;top:100px;transform:none} }
+@media (max-width:819px){ #fxchip{left:8px;top:100px;transform:none} #hint{top:104px} body.fxchip #hint{top:134px} }
+/* maps and lighting */
+#mapsbtn{left:8px;top:8px;height:40px;display:inline-flex;align-items:center;gap:7px;padding:0 15px 0 12px;border-radius:20px;background:rgba(27,21,39,.94);border-color:#54466a;color:#e9e4f6;font-size:10.5px;font-weight:600;letter-spacing:.09em;z-index:4}
+#mapsbtn:hover{background:#352b52}
+#mapsbtn.open{background:#4a3d66;border-color:#8b78bd}
+#mapsbtn .mi{display:inline-flex;width:18px;height:18px}
+#mapsbtn svg{width:18px;height:18px}
+@media (max-width:520px){ .tgroup{overflow-x:auto;scrollbar-width:none} .tgroup::-webkit-scrollbar{display:none} .tool{width:25px} }
+@media (max-width:360px){ #mapsbtn{width:40px;padding:0;justify-content:center} #mapsbtn .ml{display:none} }
+#pop.pmap{width:min(404px,calc(100% - 12px));max-width:calc(100% - 12px)}
+#pop .etabs{display:flex;gap:4px}
+#pop .etabs button{flex:1;height:26px;font-size:10.5px;letter-spacing:.1em}
+#pop .etabs button.on,#pop .pb.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#pop .mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#pop .mgrid .mcard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-width:0;padding:3px 3px 4px;gap:3px;border-radius:7px;white-space:normal}
+#pop .mcard canvas{display:block;width:100%;height:auto;aspect-ratio:5 / 2;border-radius:5px;background:#181225}
+#pop .mcard span{display:block;min-width:0;font-size:10px;letter-spacing:.02em;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .mcard.sel,#pop .lcard.sel{outline:2px solid var(--accent);outline-offset:-1px;background:#3a3052}
+#pop .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#pop .lgrid .lcard{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:auto;min-width:0;padding:4px 2px;gap:3px;border-radius:7px}
+#pop .lcard canvas{display:block;width:100%;max-width:50px;height:auto;aspect-ratio:1}
+#pop .lcard span{display:block;max-width:100%;font-size:9.5px;letter-spacing:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .lgrid .lcard.auto{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;gap:9px;padding:4px 9px}
+#pop .lgrid .lcard.auto canvas{width:30px;max-width:30px}
+#pop .lgrid .lcard.auto span{text-align:left;font-size:10.5px;letter-spacing:.04em}
+#pop .esl{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:8px;align-items:center}
+#pop .esl label{color:var(--dim);font-size:9.5px;letter-spacing:.08em}
+#pop .esl input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
+#pop .esl output{text-align:right;font-size:10.5px}
+#pop .erow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
@@ -291,6 +324,7 @@ body.fxchip #hint{top:84px}
   <div id="nogl" hidden>WebGL isn't available in this view, so the 3D viewport can't draw. The timeline and exports still work.</div>
   <div id="hint"><b>Drag a part</b> to rotate it</div>
   <button id="fxchip" class="panel" type="button" hidden></button>
+  <button id="mapsbtn" class="panel" type="button" aria-haspopup="dialog"><span class="mi" data-ic="map"></span><span class="ml">MAPS</span></button>
 
   <aside id="inspector" class="panel" aria-label="Pose inspector">
     <div class="ih"><b id="selname">TORSO</b><span id="keybadge">NO KEY</span><button id="inspToggle" class="icon" title="Collapse inspector" aria-label="Collapse inspector">–</button></div>
@@ -362,6 +396,7 @@ body.fxchip #hint{top:84px}
         <button id="tEvents" class="tool" title="Events" aria-label="Events" data-ic="cast"></button>
         <button id="tCurves" class="tool" title="Curve editor" aria-label="Curve editor" data-ic="curve"></button>
         <span class="tsep"></span>
+        <button id="tAddRig" class="tool" title="Add a rig: R6 or R15, with a name" aria-label="Add a rig" data-ic="addrig"></button>
         <button id="tAddPart" class="tool" title="Add a part: block, ball, cylinder or wedge" aria-label="Add a part" data-ic="addpart"></button>
         <button id="tAddFx" class="tool" title="Add an effect: orb, ring, shockwave, slash, beam or aura" aria-label="Add an effect" data-ic="addfx"></button>
       </div>
@@ -410,6 +445,503 @@ body.fxchip #hint{top:84px}
 'use strict';
 var $ = function (s) { return document.querySelector(s); };
 var R2D = 180 / Math.PI, D2R = Math.PI / 180;
+/* ---------- maps and lighting: the sky painter ----------
+   A sky is one picture that wraps all the way round the viewer. Angles are in degrees: `a` is how far right of the
+   starting camera heading (0 = straight ahead, 180 = behind), `e` is the height above the horizon. */
+var ENV_HEAD = 28.648, ENV_E0 = -25, ENV_E1 = 65;
+function envRng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function envRGB(h) { h = String(h).replace('#', ''); if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; var n = parseInt(h, 16) || 0; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function envHx(v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }
+function envRgba(h, a) { var c = envRGB(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (Math.round(a * 1000) / 1000) + ')'; }
+function envMix(a, b, t) { var x = envRGB(a), y = envRGB(b); return '#' + envHx(x[0] + (y[0] - x[0]) * t) + envHx(x[1] + (y[1] - x[1]) * t) + envHx(x[2] + (y[2] - x[2]) * t); }
+function envMul(a, b) { var x = envRGB(a), y = envRGB(b); return '#' + envHx(x[0] * y[0] / 255) + envHx(x[1] * y[1] / 255) + envHx(x[2] * y[2] / 255); }
+/* smooth noise that repeats every 360 degrees, so a ridge line joins up behind the viewer */
+function envFbm(seed, cells, oct) {
+  var tabs = [];
+  for (var o = 0; o < oct; o++) { var n = cells * Math.pow(2, o), r = envRng(seed + o * 17), t = []; for (var i = 0; i < n; i++) t.push(r()); tabs.push(t); }
+  return function (a) {
+    var s = 0, amp = 1, tot = 0;
+    for (var o = 0; o < oct; o++) {
+      var t = tabs[o], n = t.length, x = (a / 360 + 0.5) * n; x = ((x % n) + n) % n; var i = Math.floor(x), f = x - i; f = f * f * (3 - 2 * f);
+      s += (t[i] + (t[(i + 1) % n] - t[i]) * f) * amp; tot += amp; amp *= 0.5;
+    }
+    return s / tot;
+  };
+}
+function envKit(k) {
+  var W = Math.round(360 * k), H = Math.round(90 * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var c = cv.getContext('2d'), g = { cv: cv, c: c, W: W, H: H, k: k };
+  g.X = function (a) { return (0.5 + a / 360) * W; };
+  g.Y = function (e) { return (ENV_E1 - e) * k; };
+  function wrap(x, r, fn) { fn(0); if (x - r < 0) fn(W); if (x + r > W) fn(-W); }
+  g.sky = function (stops) {
+    var gr = c.createLinearGradient(0, 0, 0, H);
+    stops.forEach(function (s) { gr.addColorStop(Math.max(0, Math.min(1, (ENV_E1 - s[0]) / 90)), s[1]); });
+    c.fillStyle = gr; c.fillRect(0, 0, W, H);
+  };
+  g.below = function (color, e) { var y = g.Y(e || 0); c.fillStyle = color; c.fillRect(0, y, W, H - y + 1); };
+  g.haze = function (e, h, color, alpha, mode) {
+    var y0 = g.Y(e), y1 = g.Y(e + h), gr = c.createLinearGradient(0, y0, 0, y1);
+    gr.addColorStop(0, envRgba(color, alpha)); gr.addColorStop(1, envRgba(color, 0));
+    c.save(); if (mode) c.globalCompositeOperation = mode; c.fillStyle = gr; c.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0) + 1); c.restore();
+  };
+  g.glow = function (a, e, r, stops, mode, sy) {
+    var x = g.X(a), y = g.Y(e), R = r * k; sy = sy || 1;
+    wrap(x, R, function (dx) {
+      c.save(); if (mode) c.globalCompositeOperation = mode; c.translate(x + dx, y); c.scale(1, sy);
+      var gr = c.createRadialGradient(0, 0, 0, 0, 0, R); for (var i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
+      c.fillStyle = gr; c.fillRect(-R, -R, 2 * R, 2 * R); c.restore();
+    });
+  };
+  g.halo = function (a, e, r, color, alpha, mode, sy) {
+    g.glow(a, e, r, [[0, envRgba(color, alpha)], [0.2, envRgba(color, alpha * 0.55)], [0.5, envRgba(color, alpha * 0.18)], [1, envRgba(color, 0)]], mode || 'lighter', sy);
+  };
+  g.disc = function (a, e, r, color, soft) {
+    soft = soft == null ? 0.15 : soft;
+    g.glow(a, e, r, [[0, color], [Math.max(0, 1 - soft), color], [1, envRgba(color, 0)]]);
+  };
+  g.stars = function (n, e0, e1, o) {
+    o = o || {}; var rnd = envRng(o.seed || 3), cols = o.cols || ['#ffffff'], smin = o.min || 0.05, smax = o.max || 0.16, bright = o.bright == null ? 0.05 : o.bright, amin = o.amin == null ? 0.35 : o.amin, q = o.q || 1;
+    for (var i = 0; i < n; i++) {
+      var a = (rnd() - 0.5) * 360, e = e0 + (e1 - e0) * Math.pow(rnd(), q), sz = smin + (smax - smin) * Math.pow(rnd(), 3), col = cols[Math.floor(rnd() * cols.length)], al = amin + (1 - amin) * rnd();
+      if (e < e0 + 6) al *= Math.max(0, (e - e0) / 6);
+      if (al <= 0.02) continue;
+      c.fillStyle = envRgba(col, al); c.beginPath(); c.arc(g.X(a), g.Y(e), Math.max(0.55, sz * k), 0, 6.2832); c.fill();
+      if (rnd() < bright) g.glow(a, e, sz * 6, [[0, envRgba(col, 0.5 * al)], [0.3, envRgba(col, 0.16 * al)], [1, envRgba(col, 0)]], 'lighter');
+    }
+  };
+  /* soft painted clouds: fractal noise shaped into a cloud layer, shaded from the side the light comes from.
+     e0..e1 = the band they fill, sa / se = how wide / tall one lump is (degrees), th = how much of the band is cloud (higher = less) */
+  g.clouds = function (o) {
+    var s = o.res || 0.5, e0 = o.e0, e1 = o.e1, w = Math.max(2, Math.round(W * s)), h = Math.max(2, Math.round((e1 - e0) * k * s));
+    var tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
+    var tc = tmp.getContext('2d'), im = tc.createImageData(w, h), d = im.data, oct = o.oct || 5, nx = Math.max(2, Math.round(360 / o.sa)), ny = Math.max(1, Math.round((e1 - e0) / o.se)), L = [], rnd = envRng(o.seed || 7), q, n;
+    for (q = 0; q < oct; q++) { var cx = nx * Math.pow(2, q), cy = Math.ceil(ny * Math.pow(2, q)) + 2, t = new Float32Array(cx * cy); for (n = 0; n < t.length; n++) t[n] = rnd(); L.push({ cx: cx, cy: cy, t: t }); }
+    var pg = o.gain || 0.5;
+    function fb(u, v) {
+      var sum = 0, amp = 1, tot = 0;
+      for (var q = 0; q < oct; q++) {
+        var T = L[q], x = u * T.cx, y = v * (T.cy - 2), ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+        fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+        var x0 = ((ix % T.cx) + T.cx) % T.cx, x1 = (x0 + 1) % T.cx, r0 = iy * T.cx, r1 = r0 + T.cx;
+        var a = T.t[r0 + x0], b = T.t[r0 + x1], c0 = T.t[r1 + x0], c1 = T.t[r1 + x1], lo = a + (b - a) * fx;
+        sum += (lo + ((c0 + (c1 - c0) * fx) - lo) * fy) * amp; tot += amp; amp *= pg;
+      }
+      return sum / tot;
+    }
+    function ss(a, b, x) { x = (x - a) / (b - a); x = x < 0 ? 0 : x > 1 ? 1 : x; return x * x * (3 - 2 * x); }
+    var th = o.th == null ? 0.5 : o.th, soft = o.soft == null ? 0.16 : o.soft, fade = o.fade == null ? 0.22 : o.fade, mf = o.mf == null ? 0.35 : o.mf, lg = o.lg == null ? 9 : o.lg, core = o.core == null ? 0.9 : o.core, vb = o.vb == null ? 0.3 : o.vb;
+    var lu = (o.lx == null ? -1 : o.lx) * 0.006, lv = (o.ly == null ? 1 : o.ly) * 0.02, aa = o.alpha == null ? 0.95 : o.alpha;
+    var cl = envRGB(o.lit || '#ffffff'), cm = envRGB(o.mid || '#d9dfe8'), cs = envRGB(o.shade || '#8a94a8');
+    for (var y = 0; y < h; y++) {
+      var v = 1 - (y + 0.5) / h, m = ss(0, fade, v) * ss(0, o.topfade == null ? fade : o.topfade, 1 - v);
+      for (var x = 0; x < w; x++) {
+        var u = (x + 0.5) / w, f = fb(u, v) - (1 - m) * mf, p = (y * w + x) * 4;
+        var dn = ss(th, th + soft, f);
+        if (dn <= 0.003) continue;
+        var f2 = fb(u + lu, Math.min(1, Math.max(0, v + lv))) - (1 - m) * mf, d2 = ss(th, th + soft, f2);
+        var tt = 0.5 + (dn - d2) * lg * 0.12 + (v - 0.5) * vb - core * Math.max(0, f - th - soft) * 2.2;
+        tt = tt < 0 ? 0 : tt > 1 ? 1 : tt;
+        var r, gg, bb;
+        if (tt < 0.5) { var k2 = tt * 2; r = cs[0] + (cm[0] - cs[0]) * k2; gg = cs[1] + (cm[1] - cs[1]) * k2; bb = cs[2] + (cm[2] - cs[2]) * k2; }
+        else { var k3 = (tt - 0.5) * 2; r = cm[0] + (cl[0] - cm[0]) * k3; gg = cm[1] + (cl[1] - cm[1]) * k3; bb = cm[2] + (cl[2] - cm[2]) * k3; }
+        d[p] = r; d[p + 1] = gg; d[p + 2] = bb; d[p + 3] = Math.round(255 * dn * aa);
+      }
+    }
+    tc.putImageData(im, 0, 0);
+    c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(tmp, 0, g.Y(e1), W, (e1 - e0) * k); c.restore();
+  };
+  /* a ridge of hills or dunes */
+  g.ridge = function (o) {
+    var f = envFbm(o.seed || 11, o.cells || 10, o.oct || 4), pw = o.pow || 1, step = Math.max(1, Math.round(k * 0.3));
+    c.save(); c.beginPath(); c.moveTo(0, H);
+    for (var x = 0; x <= W + step; x += step) { var xx = Math.min(x, W), a = (xx / W - 0.5) * 360; c.lineTo(xx, g.Y(o.e + o.amp * Math.pow(f(a), pw))); }
+    c.lineTo(W, H); c.closePath();
+    var fill = o.color;
+    if (o.top) { var gr = c.createLinearGradient(0, g.Y(o.e + o.amp), 0, g.Y(o.e - (o.depth || 6))); gr.addColorStop(0, o.top); gr.addColorStop(1, o.bot || o.top); fill = gr; }
+    c.globalAlpha = o.alpha == null ? 1 : o.alpha; c.fillStyle = fill; c.fill(); c.restore();
+  };
+  g.pines = function (o) {
+    var rnd = envRng(o.seed || 21), f = envFbm(o.seed || 21, 9, 3);
+    c.save(); c.fillStyle = o.color; c.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    for (var a = -180; a < 180; a += (o.step || 1.1) * (0.6 + rnd() * 0.8)) {
+      var base = o.e + (o.amp || 3) * f(a), ht = o.h * (0.6 + 0.4 * rnd()), wd = ht * (0.26 + 0.1 * rnd()), x = g.X(a), yb = g.Y(base), th = ht * k, tw = wd * k;
+      c.beginPath(); c.moveTo(x, yb - th);
+      var rs = [], i;
+      for (i = 0; i < 4; i++) { var yy = yb - th * (1 - (i + 1) * 0.25), ww = tw * (0.42 + 0.2 * i); rs.push([ww, yy]); c.lineTo(x + ww, yy); c.lineTo(x + ww * 0.55, yy); }
+      c.lineTo(x - rs[3][0] * 0.55, rs[3][1]);
+      for (i = 3; i >= 0; i--) { c.lineTo(x - rs[i][0], rs[i][1]); if (i > 0) c.lineTo(x - rs[i - 1][0] * 0.55, rs[i - 1][1]); }
+      c.closePath(); c.fill();
+    }
+    c.restore();
+  };
+  g.skyline = function (o) {
+    var rnd = envRng(o.seed || 31), cw = 0.24, ch = 0.4;
+    c.save();
+    for (var a = -180; a < 180;) {
+      var w = o.wmin + (o.wmax - o.wmin) * rnd(), h = o.hmin + (o.hmax - o.hmin) * Math.pow(rnd(), o.pw || 1.6), x0 = g.X(a), x1 = g.X(a + w), yb = g.Y(o.e - 2), yt = g.Y(o.e + h);
+      c.fillStyle = o.color; c.fillRect(x0, yt, x1 - x0 + 0.6, yb - yt);
+      if (rnd() < 0.3) { var ax = x0 + (x1 - x0) * (0.3 + rnd() * 0.4); c.fillRect(ax, yt - h * 0.28 * k, Math.max(0.8, 0.08 * k), h * 0.28 * k + 1); }
+      if (o.win && o.lit) {
+        for (var yy = o.e + 0.5; yy < o.e + h - 0.5; yy += ch) for (var xx = a + 0.25; xx < a + w - 0.4; xx += cw) {
+          if (rnd() < o.lit) { c.fillStyle = envRgba(o.win[Math.floor(rnd() * o.win.length)], 0.45 + rnd() * 0.5); c.fillRect(g.X(xx), g.Y(yy + ch * 0.62), Math.max(0.7, cw * 0.55 * k), Math.max(0.7, ch * 0.5 * k)); }
+        }
+      }
+      if (o.neon && rnd() < (o.neonP || 0.16)) {
+        var col = o.neon[Math.floor(rnd() * o.neon.length)], sy = o.e + h * (0.35 + rnd() * 0.5), sw = Math.min(w * 0.7, 0.9), sa = a + w * 0.15;
+        g.halo(sa + sw / 2, sy, 3.2, col, 0.6, 'lighter', 0.8);
+        c.fillStyle = col; c.fillRect(g.X(sa), g.Y(sy), Math.max(1, sw * k), Math.max(1.2, 0.28 * k));
+      }
+      a += w + (o.gap || 0) * rnd();
+    }
+    c.restore();
+  };
+  g.rays = function (a, e, n, len, color, alpha, seed) {
+    var rnd = envRng(seed || 41), x = g.X(a), y = g.Y(e), L = len * k;
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < n; i++) {
+      var ang = rnd() * 6.2832, wd = (0.004 + rnd() * 0.012) * (0.6 + rnd()), l = L * (0.35 + 0.65 * rnd()), gr = c.createLinearGradient(x, y, x + Math.cos(ang) * l, y + Math.sin(ang) * l);
+      gr.addColorStop(0, envRgba(color, alpha * (0.4 + 0.6 * rnd()))); gr.addColorStop(1, envRgba(color, 0));
+      c.fillStyle = gr; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ang - wd) * l, y + Math.sin(ang - wd) * l); c.lineTo(x + Math.cos(ang + wd) * l, y + Math.sin(ang + wd) * l); c.closePath(); c.fill();
+    }
+    c.restore();
+  };
+  /* slanting shafts of light that fade as they fall */
+  g.shafts = function (n, color, alpha, seed) {
+    var rnd = envRng(seed || 51); c.save(); c.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < n; i++) {
+      var a = (rnd() - 0.5) * 360, w0 = 1 + rnd() * 3.5, skew = 14 + rnd() * 8, x0 = g.X(a), yTop = g.Y(ENV_E1), yBot = g.Y(-3), gr = c.createLinearGradient(0, yTop, 0, yBot);
+      gr.addColorStop(0, envRgba(color, alpha * (0.5 + rnd() * 0.5))); gr.addColorStop(1, envRgba(color, 0));
+      c.fillStyle = gr; c.beginPath(); c.moveTo(x0 - w0 * k, yTop); c.lineTo(x0 + w0 * k, yTop); c.lineTo(x0 + (w0 * 0.4 + skew) * k * 0.5 + w0 * 0.3 * k, yBot); c.lineTo(x0 + skew * k * 0.5 - w0 * 0.3 * k, yBot); c.closePath(); c.fill();
+    }
+    c.restore();
+  };
+  g.planet = function (a, e, r, o) {
+    var x = g.X(a), y = g.Y(e), R = r * k;
+    g.glow(a, e, r * 1.22, [[0.78, envRgba(o.atm, 0)], [0.84, envRgba(o.atm, 0.5)], [0.92, envRgba(o.atm, 0.16)], [1, envRgba(o.atm, 0)]], 'lighter');
+    c.save(); c.beginPath(); c.arc(x, y, R, 0, 6.2832); c.clip();
+    var gr = c.createRadialGradient(x + o.lx * R, y + o.ly * R, R * 0.1, x + o.lx * R * 0.3, y + o.ly * R * 0.3, R * 1.5);
+    gr.addColorStop(0, o.lit); gr.addColorStop(0.45, o.mid); gr.addColorStop(1, o.dark); c.fillStyle = gr; c.fillRect(x - R, y - R, 2 * R, 2 * R);
+    var rnd = envRng(o.seed || 9);
+    for (var i = 0; i < (o.bands || 14); i++) {
+      var bx = x + (rnd() - 0.5) * R * 1.6, by = y + (rnd() - 0.5) * R * 1.6, br = R * (0.1 + rnd() * 0.3);
+      var bg = c.createRadialGradient(bx, by, 0, bx, by, br); bg.addColorStop(0, envRgba(o.cloud, 0.5)); bg.addColorStop(1, envRgba(o.cloud, 0));
+      c.save(); c.translate(bx, by); c.scale(1.9, 0.55); c.translate(-bx, -by); c.fillStyle = bg; c.fillRect(bx - br, by - br, 2 * br, 2 * br); c.restore();
+    }
+    var sh = c.createRadialGradient(x + o.lx * R * 1.4, y + o.ly * R * 1.4, R * 0.6, x + o.lx * R * 1.4, y + o.ly * R * 1.4, R * 2.1);
+    sh.addColorStop(0, 'rgba(0,0,12,0)'); sh.addColorStop(1, 'rgba(0,0,12,.82)'); c.fillStyle = sh; c.fillRect(x - R, y - R, 2 * R, 2 * R);
+    c.restore();
+  };
+  g.dust = function (n, e0, e1, color, alpha, seed) {
+    var rnd = envRng(seed || 61);
+    for (var i = 0; i < n; i++) { var a = (rnd() - 0.5) * 360, e = e0 + (e1 - e0) * rnd(); c.fillStyle = envRgba(color, alpha * rnd()); c.beginPath(); c.arc(g.X(a), g.Y(e), Math.max(0.6, (0.04 + rnd() * 0.1) * k), 0, 6.2832); c.fill(); }
+  };
+  return g;
+}
+
+/* ---------- the maps ----------
+   hz: the haze color at the horizon (fog and background match it), fog: [near, far], lit: the lighting a map starts with,
+   sun: where the key light comes from (the sun or moon is painted there), gnd: the floor, grid: the studs grid. */
+var ENV_SKY = {
+  slate: function (g) { g.sky([[65, '#303449'], [0, '#303449']]); g.below('#303449'); },
+  grass: function (g) {
+    g.sky([[65, '#4a83cc'], [38, '#6a9ddb'], [14, '#98c0ec'], [0, '#bcd8f2']]);
+    g.halo(120, 50, 40, '#fff6d0', 0.5); g.disc(120, 50, 2.4, '#fffbe6', 0.3);
+    g.clouds({ e0: 1, e1: 36, sa: 26, se: 9, th: 0.55, soft: 0.13, lit: '#ffffff', mid: '#e9eff8', shade: '#a6bad6', alpha: 0.96, seed: 3, ly: 1, lx: -0.5 });
+    g.haze(0, 7, '#e6f1fb', 0.75); g.below('#bcd8f2');
+  },
+  cyc: function (g) { g.sky([[65, '#f6f7fa'], [10, '#eceef3'], [0, '#e9ebf1']]); g.below('#e9ebf1'); },
+  void: function (g) { g.sky([[65, '#040408'], [20, '#07070d'], [0, '#0b0b14']]); g.halo(0, 4, 60, '#3a2a7a', 0.18); g.below('#0b0b14'); },
+  chroma: function (g) { g.sky([[65, '#00b140'], [0, '#00b140']]); },
+  sunset: function (g) {
+    g.sky([[65, '#26100a'], [40, '#5e260c'], [22, '#b8500e'], [11, '#f27a12'], [4, '#ff9f2a'], [0, '#d98a34']]);
+    var A = 14, E = 5.5;
+    g.halo(A, E, 90, '#ff7a1a', 0.42); g.halo(A, E, 34, '#ffb23a', 0.5); g.halo(A, E, 12, '#ffe08a', 0.7); g.halo(A, E, 4.6, '#fffbe0', 0.95);
+    g.rays(A, E, 52, 74, '#ffc060', 0.06); g.disc(A, E, 2.1, '#fffdf0', 0.4);
+    g.clouds({ e0: 7, e1: 38, sa: 46, se: 3.4, th: 0.5, soft: 0.2, lit: '#ffd896', mid: '#ee8a2a', shade: '#6a2a10', alpha: 0.72, seed: 5, lx: 0.4, ly: -1, vb: -0.25, fade: 0.3 });
+    g.haze(0, 12, '#ff9a2a', 0.5, 'lighter');
+    g.ridge({ e: -1, amp: 11, cells: 6, oct: 4, seed: 5, pow: 1.3, top: '#c0701e', bot: '#a05a18', alpha: 0.85 });
+    g.ridge({ e: -2, amp: 7, cells: 9, oct: 4, seed: 9, pow: 1.2, top: '#6e3510', bot: '#522810', alpha: 0.97 });
+    g.ridge({ e: -2.5, amp: 3.6, cells: 14, oct: 3, seed: 13, color: '#2a1408' });
+    g.below('#2a1408');
+  },
+  dream: function (g) {
+    g.sky([[65, '#090733'], [34, '#201070'], [16, '#5a2494'], [7, '#a83c9c'], [0, '#ee86b6']]);
+    var rnd = envRng(77), cols = ['#6a3cff', '#c43cff', '#2a7cff', '#ff4ca8', '#8a5cff'];
+    for (var i = 0; i < 90; i++) { var t = i / 89; g.halo(-170 + t * 340 + (rnd() - 0.5) * 12, 30 - t * 18 + Math.sin(t * 9) * 8 + (rnd() - 0.5) * 6, 8 + rnd() * 16, cols[i % cols.length], 0.05 + rnd() * 0.08); }
+    g.stars(4200, 1, 65, { cols: ['#ffffff', '#cfd8ff', '#ffd0f0', '#b8a0ff'], min: 0.05, max: 0.17, bright: 0.06, q: 0.7, seed: 4 });
+    g.halo(-6, 12, 30, '#ff9ccc', 0.3);
+    g.clouds({ e0: -1, e1: 42, sa: 17, se: 10, th: 0.47, soft: 0.16, lit: '#ffeadc', mid: '#ff9cc4', shade: '#52247e', alpha: 0.95, seed: 9, lx: -1, ly: 1, vb: 0.22, core: 0.7 });
+    g.haze(0, 8, '#ffa6c8', 0.3);
+  },
+  neon: function (g) {
+    g.sky([[65, '#060616'], [34, '#10093a'], [16, '#2c0f60'], [6, '#7a1f86'], [0, '#c0348e']]);
+    g.stars(700, 10, 65, { cols: ['#ffffff', '#cfe0ff', '#ffc8f0'], min: 0.04, max: 0.12, bright: 0.04, seed: 8, q: 1.2 });
+    g.halo(-30, 2, 60, '#ff3ea8', 0.42); g.halo(40, 3, 55, '#22d8ff', 0.3); g.halo(110, 2, 60, '#8a3cff', 0.3); g.halo(-130, 2, 60, '#ff7a3c', 0.22);
+    var wn = ['#ffd27a', '#7ee8ff', '#ff7ad0', '#fff2c0'], nn = ['#ff2fd0', '#22e5ff', '#ffe14a'];
+    g.skyline({ e: 0, wmin: 2, wmax: 5.5, hmin: 3, hmax: 11, color: '#3a1670', win: ['#c89aff', '#ff9ad8'], lit: 0.05, seed: 31, pw: 1.4 });
+    g.haze(0, 8, '#c0348e', 0.4, 'lighter');
+    g.skyline({ e: -0.5, wmin: 1.6, wmax: 4.6, hmin: 4, hmax: 15, color: '#1a0c3a', win: wn, lit: 0.12, neon: nn, neonP: 0.14, seed: 33, pw: 1.7, gap: 0.4 });
+    g.skyline({ e: -1, wmin: 1.4, wmax: 3.8, hmin: 2.5, hmax: 9, color: '#0b0620', win: wn, lit: 0.16, neon: nn, neonP: 0.2, seed: 35, pw: 1.8, gap: 0.8 });
+    g.below('#2a0f4a', -0.5);
+  },
+  moon: function (g) {
+    g.sky([[65, '#050a1c'], [34, '#0b1a3c'], [14, '#1a3764'], [5, '#2c4e7c'], [0, '#3a5c88']]);
+    g.stars(3200, 2, 65, { cols: ['#ffffff', '#d6e2ff', '#fff2d8'], min: 0.05, max: 0.15, bright: 0.04, seed: 6, q: 0.8 });
+    var A = -20, E = 17;
+    g.halo(A, E, 46, '#6a8cd8', 0.28); g.halo(A, E, 16, '#b8ccff', 0.4); g.disc(A, E, 2.7, '#f6f9ff', 0.1);
+    g.clouds({ e0: 5, e1: 40, sa: 42, se: 4, th: 0.58, soft: 0.2, lit: '#a9bfe6', mid: '#4a6490', shade: '#1e2c4c', alpha: 0.6, seed: 11, lx: -1, ly: 1, fade: 0.3 });
+    g.haze(0, 8, '#6a8cc0', 0.35); g.ridge({ e: -1, amp: 4, cells: 8, oct: 3, seed: 17, color: '#14243e', alpha: 0.9 }); g.below('#1a3050');
+  },
+  storm: function (g) {
+    g.sky([[65, '#20242e'], [38, '#363c48'], [16, '#59606c'], [4, '#7a808c'], [0, '#868c96']]);
+    g.clouds({ e0: 0, e1: 56, sa: 30, se: 14, th: 0.4, soft: 0.24, lit: '#a2aab8', mid: '#575e6c', shade: '#242832', alpha: 0.96, seed: 13, mf: 0.15, fade: 0.1, lx: -0.6, ly: 1, vb: 0.15 });
+    g.haze(0, 14, '#9096a0', 0.6); g.ridge({ e: -1, amp: 3, cells: 9, oct: 3, seed: 23, color: '#40464f', alpha: 0.7 }); g.below('#868c96');
+  },
+  desert: function (g) {
+    g.sky([[65, '#23265a'], [38, '#6a4890'], [18, '#d8806a'], [8, '#ffae72'], [2, '#ffd29a'], [0, '#f2c08c']]);
+    var A = -8, E = 3.5;
+    g.halo(A, E, 70, '#ff9a5a', 0.45); g.halo(A, E, 22, '#ffd08a', 0.6); g.halo(A, E, 8, '#fff0c8', 0.9); g.disc(A, E, 2, '#fffaea', 0.4); g.rays(A, E, 30, 50, '#ffd9a0', 0.05);
+    g.stars(260, 36, 65, { cols: ['#ffffff'], min: 0.04, max: 0.1, seed: 12 });
+    g.clouds({ e0: 7, e1: 36, sa: 46, se: 3.6, th: 0.54, soft: 0.2, lit: '#ffd8a8', mid: '#e8885a', shade: '#7a3a5a', alpha: 0.62, seed: 15, lx: 0.4, ly: -1, vb: -0.2, fade: 0.3 });
+    g.haze(0, 9, '#ffc890', 0.55, 'lighter');
+    g.ridge({ e: -1, amp: 4.2, cells: 3, oct: 2, seed: 41, top: '#d6906a', bot: '#c0785a', alpha: 0.85 });
+    g.ridge({ e: -2, amp: 3.2, cells: 4, oct: 2, seed: 43, top: '#a85c46', bot: '#8a4a3a', alpha: 0.95 });
+    g.ridge({ e: -2.5, amp: 2.2, cells: 5, oct: 2, seed: 47, color: '#5a3028' }); g.below('#a46a4a', -1);
+  },
+  snow: function (g) {
+    g.sky([[65, '#4a7ec2'], [34, '#7ea6d8'], [12, '#bcd4ec'], [0, '#e2ecf7']]);
+    g.halo(22, 13, 50, '#ffffff', 0.42); g.disc(22, 13, 2.1, '#ffffff', 0.5);
+    g.clouds({ e0: 5, e1: 42, sa: 40, se: 5, th: 0.56, soft: 0.2, lit: '#ffffff', mid: '#e3ebf6', shade: '#a9bad4', alpha: 0.75, seed: 17, lx: 0.5, ly: 1, fade: 0.3 });
+    g.haze(0, 8, '#eef4fa', 0.6);
+    g.ridge({ e: -1, amp: 12, cells: 6, oct: 4, seed: 51, pow: 1.6, top: '#f6f9fd', bot: '#7f9cc4', alpha: 0.95 });
+    g.ridge({ e: -2, amp: 6.5, cells: 9, oct: 4, seed: 53, pow: 1.5, top: '#fbfdff', bot: '#9ab2d4', alpha: 0.95 });
+    g.haze(0, 5, '#e2ecf7', 0.5);
+  },
+  forest: function (g) {
+    g.sky([[65, '#6a8696'], [30, '#93abb6'], [10, '#c0d0d4'], [0, '#d6e0e2']]);
+    g.halo(26, 38, 46, '#fff6dc', 0.5); g.rays(26, 38, 40, 70, '#fff0c8', 0.05);
+    g.clouds({ e0: 8, e1: 46, sa: 46, se: 6, th: 0.58, soft: 0.2, lit: '#f4f8f8', mid: '#cfdcdf', shade: '#9db0b8', alpha: 0.55, seed: 19, fade: 0.3 });
+    g.haze(0, 12, '#e4ecec', 0.8);
+    g.pines({ e: 0, amp: 2, h: 7, color: '#a9bec2', alpha: 0.8, seed: 21, step: 0.8 });
+    g.haze(0, 8, '#dbe4e5', 0.5);
+    g.pines({ e: -0.5, amp: 2.4, h: 9, color: '#7c9498', alpha: 0.9, seed: 23, step: 0.9 });
+    g.haze(0, 6, '#cfdcdc', 0.35);
+    g.pines({ e: -1, amp: 2.8, h: 11.5, color: '#4c6468', alpha: 0.95, seed: 25, step: 1.0 });
+    g.pines({ e: -1.8, amp: 3, h: 15, color: '#1f2e2e', seed: 27, step: 1.3 });
+    g.below('#a9bcc0', -3);
+  },
+  inferno: function (g) {
+    g.sky([[65, '#0e0303'], [40, '#2e0a08'], [20, '#721c08'], [8, '#d8480c'], [2, '#ff8a22'], [0, '#ff7a1a']]);
+    g.halo(0, 3, 70, '#ff6a14', 0.5); g.halo(-30, 2, 40, '#ffb040', 0.45); g.halo(70, 2, 46, '#ff5a10', 0.4);
+    g.clouds({ e0: 3, e1: 46, sa: 26, se: 10, th: 0.44, soft: 0.22, lit: '#9a4220', mid: '#2e0e0a', shade: '#0c0303', alpha: 0.96, seed: 21, lx: 0, ly: -1, vb: -0.3, fade: 0.2 });
+    g.stars(120, 8, 40, { cols: ['#ffb060', '#ff7a30'], min: 0.04, max: 0.1, seed: 9, amin: 0.5 });
+    g.ridge({ e: -1, amp: 11, cells: 6, oct: 5, seed: 61, pow: 1.5, top: '#2a0c08', bot: '#160604', alpha: 0.95 });
+    g.haze(0, 4, '#ff6a14', 0.5, 'lighter');
+    g.ridge({ e: -2, amp: 5, cells: 10, oct: 4, seed: 63, color: '#0a0303' });
+    g.below('#3a0f08', -0.5);
+  },
+  space: function (g) {
+    g.sky([[65, '#02020a'], [20, '#04040e'], [0, '#05050c']]);
+    var rnd = envRng(91), cols = ['#6a2cc8', '#2a6ae0', '#c02a8a', '#3a4cff'];
+    for (var i = 0; i < 70; i++) { var t = i / 69; g.halo(-170 + t * 340 + (rnd() - 0.5) * 20, 22 - t * 12 + Math.sin(t * 7) * 8, 10 + rnd() * 18, cols[i % cols.length], 0.05 + rnd() * 0.08); }
+    g.stars(4600, -4, 65, { cols: ['#ffffff', '#cfdcff', '#ffe6c8', '#c0b0ff'], min: 0.05, max: 0.18, bright: 0.05, q: 0.8, seed: 14 });
+    g.planet(-24, 15, 15, { atm: '#7ad0ff', lit: '#4a8fd8', mid: '#1f4a8c', dark: '#071634', cloud: '#e8f4ff', lx: 0.5, ly: -0.35, seed: 5 });
+    g.halo(52, 10, 24, '#fff4d8', 0.5); g.halo(52, 10, 7, '#ffffff', 0.95); g.disc(52, 10, 1.2, '#ffffff', 0.5); g.rays(52, 10, 24, 30, '#fff0d0', 0.08);
+    g.below('#05050c', -1);
+  },
+  deep: function (g) {
+    g.sky([[65, '#0a4676'], [30, '#0d6a98'], [10, '#1388a8'], [0, '#1e9ab0']]);
+    g.shafts(34, '#9fe8ff', 0.1, 5); g.halo(0, 62, 60, '#b8f2ff', 0.3);
+    g.dust(900, -2, 62, '#bfefff', 0.5, 7);
+    g.haze(0, 12, '#2aa8b8', 0.5); g.below('#1e9ab0');
+  }
+};
+/* gnd: floor color c, roughness, tex = grain dots (t2 darker, t3 lighter, n dots, sz px), size = studs per texture, shadowOnly = see-through floor that still catches shadows */
+var ENV_MAPS = [
+  { id: 'slate', name: 'Baseplate', grp: 'Classic', open: 1, hz: '#303449', fog: [30, 120], lit: 'classic', sun: { a: 120, e: 52 }, gnd: { c: '#4b5069', rough: 1 }, grid: { c: '#474c64', o: 0.55 } },
+  { id: 'grass', name: 'Grassland', grp: 'Classic', open: 1, hz: '#bcd8f2', fog: [45, 140], lit: 'day', sun: { a: 120, e: 50 }, gnd: { c: '#3f9a4c', rough: 1, tex: { t2: '#358a42', t3: '#58b560', n: 5000, sz: 3, size: 6 } }, grid: { c: '#2f8240', o: 0.45 } },
+  { id: 'cyc', name: 'White studio', grp: 'Classic', open: 1, hz: '#e9ebf1', fog: [34, 90], lit: 'studio', sun: { a: 215, e: 42 }, gnd: { c: '#dfe2ea', rough: 0.9 }, grid: { on: false } },
+  { id: 'void', name: 'Black void', grp: 'Classic', open: 1, hz: '#0b0b14', fog: [30, 90], lit: 'spot', sun: { a: 180, e: 80 }, gnd: { c: '#12121c', rough: 0.5 }, grid: { c: '#4a4a7a', o: 0.5 } },
+  { id: 'chroma', name: 'Green screen', grp: 'Classic', pure: 1, hz: '#00b140', fog: [300, 600], lit: 'flat', sun: { a: 120, e: 55 }, gnd: { c: '#00b140', shadowOnly: true }, grid: { on: false } },
+  { id: 'sunset', name: 'Golden sunset', grp: 'Cinematic', hz: '#2a1408', fog: [18, 100], lit: 'golden', sun: { a: 14, e: 5.5 }, gnd: { c: '#2a190c', rough: 0.9, tex: { t2: '#1c1008', t3: '#4a2c14', n: 4200, sz: 3, size: 6 } }, grid: { on: false } },
+  { id: 'dream', name: 'Pink galaxy', grp: 'Cinematic', open: 1, hz: '#ee86b6', fog: [22, 105], lit: 'pastel', sun: { a: -22, e: 20 }, gnd: { c: '#b58bd6', rough: 0.8 }, grid: { c: '#ffd9f2', o: 0.22 } },
+  { id: 'neon', name: 'Neon city', grp: 'Cinematic', hz: '#2a0f4a', fog: [20, 95], lit: 'neon', sun: { a: 300, e: 22 }, gnd: { c: '#14101f', rough: 0.3, tex: { t2: '#0c0a14', t3: '#2a2440', n: 3000, sz: 3, size: 6 } }, grid: { c: '#c040ff', o: 0.5 } },
+  { id: 'moon', name: 'Moonlit night', grp: 'Cinematic', hz: '#1a3050', fog: [20, 100], lit: 'moon', sun: { a: -20, e: 17 }, gnd: { c: '#27364a', rough: 0.85, tex: { t2: '#1f2c3d', t3: '#3a4c64', n: 4200, sz: 3, size: 6 } }, grid: { c: '#4a6a9a', o: 0.28 } },
+  { id: 'storm', name: 'Stormy', grp: 'Cinematic', open: 1, hz: '#868c96', fog: [14, 85], lit: 'overcast', sun: { a: 120, e: 62 }, gnd: { c: '#2d3138', rough: 0.35, tex: { t2: '#22262c', t3: '#3c424c', n: 3600, sz: 3, size: 6 } }, grid: { on: false } },
+  { id: 'desert', name: 'Desert dusk', grp: 'Cinematic', hz: '#a46a4a', fog: [26, 115], lit: 'sunset', sun: { a: -8, e: 9 }, gnd: { c: '#c79a62', rough: 1, tex: { t2: '#b88a52', t3: '#dcb27a', n: 5200, sz: 3, size: 6 } }, grid: { on: false } },
+  { id: 'snow', name: 'Snowfield', grp: 'Cinematic', open: 1, hz: '#e2ecf7', fog: [26, 105], lit: 'winter', sun: { a: 22, e: 13 }, gnd: { c: '#eef3fa', rough: 1, tex: { t2: '#dbe5f2', t3: '#ffffff', n: 4600, sz: 3, size: 6 } }, grid: { on: false } },
+  { id: 'forest', name: 'Misty pines', grp: 'Cinematic', hz: '#a9bcc0', fog: [10, 72], lit: 'overcast', sun: { a: 26, e: 38 }, gnd: { c: '#2c3a30', rough: 1, tex: { t2: '#222f28', t3: '#415446', n: 5000, sz: 3, size: 6 } }, grid: { on: false } },
+  { id: 'inferno', name: 'Volcanic', grp: 'Cinematic', hz: '#3a0f08', fog: [12, 85], lit: 'fire', sun: { a: 0, e: 12 }, gnd: { c: '#1c100d', rough: 0.85, tex: { t2: '#120a08', t3: '#ff5a1a', n: 3400, sz: 2, size: 6, p3: 0.035 } }, grid: { on: false } },
+  { id: 'space', name: 'Deep space', grp: 'Cinematic', open: 1, hz: '#05050c', fog: [150, 400], lit: 'scifi', sun: { a: 52, e: 20 }, gnd: { c: '#000000', shadowOnly: true }, grid: { c: '#3a8fd0', o: 0.3 } },
+  { id: 'deep', name: 'Deep blue', grp: 'Cinematic', open: 1, hz: '#1e9ab0', fog: [6, 58], lit: 'deepsea', sun: { a: 20, e: 80 }, gnd: { c: '#a99d72', rough: 1, tex: { t2: '#968a60', t3: '#c0b488', n: 5000, sz: 3, size: 6 } }, grid: { on: false } }
+];
+/* the lighting presets: hemi = [sky, ground, strength], amb = [color, strength], key / fill / rim = [color, strength, direction, height, follow the map's sun],
+   spot = [color, strength, cone, softness], tint = what the sky and haze are multiplied by when you pick this over a map's own lighting, shadow = 0 turns shadows off */
+var ENV_LIGHTS = [
+  { id: 'classic', name: 'Classic', grp: 'Natural', hemi: ['#c9d0ea', '#4a5068', 0.85], key: ['#ffffff', 0.85, 117.65, 52.31, 0], tint: '#ffffff' },
+  { id: 'day', name: 'Daylight', grp: 'Natural', hemi: ['#e3eeff', '#6d7a68', 0.7], key: ['#fff4e2', 0.9, 120, 52, 1], fill: ['#bcd0ff', 0.12, 300, 15], tint: '#ffffff' },
+  { id: 'overcast', name: 'Overcast', grp: 'Natural', hemi: ['#dfe5ee', '#8c929c', 1.0], key: ['#f2f5fa', 0.28, 120, 70, 1], fill: ['#ffffff', 0.1, 300, 20], tint: '#e4e8ee' },
+  { id: 'noon', name: 'Hard noon', grp: 'Natural', hemi: ['#eaf2ff', '#7a8068', 0.5], key: ['#ffffff', 1.25, 120, 84, 0], tint: '#ffffff' },
+  { id: 'golden', name: 'Golden hour', grp: 'Natural', hemi: ['#ffe2bd', '#6a4a32', 0.55], key: ['#ffb766', 1.15, 14, 12, 1], fill: ['#ff9c5a', 0.3, 190, 10], rim: ['#ffd9a0', 0.55, 10, 18, 1], tint: '#ffd8b4' },
+  { id: 'sunset', name: 'Sunset', grp: 'Natural', hemi: ['#ff9a6a', '#3a2030', 0.45], key: ['#ff7436', 1.2, 10, 9, 1], fill: ['#ff8a5a', 0.25, 190, 8], rim: ['#ff5a2a', 0.6, 0, 10, 1], tint: '#ff9a70' },
+  { id: 'sunrise', name: 'Sunrise', grp: 'Natural', hemi: ['#ffd6e4', '#5a5070', 0.6], key: ['#ffc3a0', 0.95, 330, 10, 0], fill: ['#a8c0ff', 0.2, 150, 12], tint: '#ffd2d8' },
+  { id: 'winter', name: 'Cold winter', grp: 'Natural', hemi: ['#e0ecff', '#a9bcd2', 0.85], key: ['#d0e4ff', 0.8, 140, 32, 1], tint: '#e6f0ff' },
+  { id: 'moon', name: 'Moonlight', grp: 'Mood', hemi: ['#27346a', '#0a0e1e', 0.6], key: ['#a8c0ff', 0.62, 240, 38, 1], rim: ['#7a9aff', 0.5, 350, 22], tint: '#4a5a8a' },
+  { id: 'dusk', name: 'Dusk', grp: 'Mood', hemi: ['#6a58a8', '#1c1632', 0.5], key: ['#c49aff', 0.7, 40, 12, 0], rim: ['#ff7ab0', 0.55, 350, 10], tint: '#8a70c0' },
+  { id: 'noir', name: 'Noir', grp: 'Mood', hemi: ['#202020', '#050505', 0.14], key: ['#ffffff', 1.5, 150, 28, 0], rim: ['#ffffff', 0.7, 10, 20], tint: '#303030' },
+  { id: 'horror', name: 'Horror', grp: 'Mood', hemi: ['#1f3a2a', '#050a07', 0.35], key: ['#8dffb0', 0.55, 185, -22, 0], rim: ['#3aff7a', 0.3, 0, 10], tint: '#2a4a38' },
+  { id: 'under', name: 'Under-light', grp: 'Mood', hemi: ['#201830', '#080410', 0.15], key: ['#ffcf90', 1.1, 180, -35, 0], tint: '#3a2a40' },
+  { id: 'bloodmoon', name: 'Blood moon', grp: 'Mood', hemi: ['#3a0a14', '#100208', 0.4], key: ['#ff2a2a', 0.85, 240, 28, 0], rim: ['#ff6a6a', 0.5, 350, 18], tint: '#6a1a24' },
+  { id: 'studio', name: 'Studio', grp: 'Studio', hemi: ['#ffffff', '#5a5a66', 0.35], key: ['#ffffff', 0.95, 215, 42, 0], fill: ['#c7d6ff', 0.4, 125, 12], rim: ['#ffffff', 0.85, 15, 30], tint: '#ffffff' },
+  { id: 'soft', name: 'Soft box', grp: 'Studio', hemi: ['#ffffff', '#9aa0b4', 0.6], key: ['#fff8ee', 0.6, 200, 60, 0], fill: ['#e8eeff', 0.3, 100, 30], tint: '#ffffff' },
+  { id: 'flat', name: 'Flat', grp: 'Studio', hemi: ['#ffffff', '#ffffff', 0.9], amb: ['#ffffff', 0.35], tint: '#ffffff', shadow: 0 },
+  { id: 'rim', name: 'Rim light', grp: 'Studio', hemi: ['#1a1e30', '#06060c', 0.2], fill: ['#ffd1a0', 1.1, 40, 22], rim: ['#bcd8ff', 1.5, 320, 24], tint: '#6a7088', shadow: 0 },
+  { id: 'spot', name: 'Spotlight', grp: 'Studio', hemi: ['#1a1a2a', '#05050a', 0.12], key: ['#ffffff', 0.35, 180, 85, 0], spot: ['#fff4dc', 1.5, 0.42, 0.55], tint: '#34343e' },
+  { id: 'neon', name: 'Neon', grp: 'Stylized', hemi: ['#1a1040', '#070312', 0.35], key: ['#ff2fd0', 0.95, 300, 22, 0], fill: ['#22e5ff', 0.95, 60, 16], rim: ['#7a3cff', 0.6, 350, 30], tint: '#6a40a0' },
+  { id: 'scifi', name: 'Sci-fi', grp: 'Stylized', hemi: ['#1a2c48', '#080e1a', 0.4], key: ['#7ee8ff', 0.9, 330, 32, 0], fill: ['#ff9a3c', 0.5, 95, 10], rim: ['#ffffff', 0.5, 5, 22], tint: '#4a6a8a' },
+  { id: 'fire', name: 'Firelight', grp: 'Stylized', hemi: ['#3a1408', '#120604', 0.4], key: ['#ff5a1a', 1.1, 190, 18, 0], fill: ['#ffb347', 0.4, 120, 5], rim: ['#ff3a00', 0.6, 0, 12], tint: '#6a2a14' },
+  { id: 'toxic', name: 'Toxic', grp: 'Stylized', hemi: ['#1a3a1a', '#050a05', 0.4], key: ['#5aff5a', 0.9, 200, 25, 0], rim: ['#c8ff00', 0.55, 350, 18], tint: '#3a6a2a' },
+  { id: 'deepsea', name: 'Underwater', grp: 'Stylized', hemi: ['#3a8fb0', '#0a3a50', 0.75], key: ['#8fe4ff', 0.9, 120, 80, 0], rim: ['#aaffee', 0.35, 0, 20], tint: '#2a8aaa' },
+  { id: 'pastel', name: 'Pastel dream', grp: 'Stylized', hemi: ['#ffc9ea', '#8a72c8', 0.8], key: ['#ffd9ee', 0.85, 330, 30, 1], fill: ['#ffe1b0', 0.2, 150, 15], rim: ['#b6a4ff', 0.7, 350, 20], tint: '#ffb0d8' },
+  { id: 'heaven', name: 'Heavenly', grp: 'Stylized', hemi: ['#ffffff', '#cfd8ff', 0.75], key: ['#fff2c8', 1.25, 350, 58, 0], rim: ['#ffffff', 0.9, 0, 40], tint: '#fff2e0' }
+];
+function envMapById(id) { for (var i = 0; i < ENV_MAPS.length; i++) if (ENV_MAPS[i].id === id) return ENV_MAPS[i]; return null; }
+function envLightById(id) { for (var i = 0; i < ENV_LIGHTS.length; i++) if (ENV_LIGHTS[i].id === id) return ENV_LIGHTS[i]; return null; }
+function envPaintSky(map, k) { var g = envKit(k); ENV_SKY[map.id](g); if (map.open) g.haze(0, 4, map.hz, 1); g.below(map.hz, 0); return g.cv; }
+
+/* ---------- little previews for the picker ---------- */
+var ENV_THUMB = { w: 300, h: 120, a0: -50, a1: 50, e0: -16, e1: 24 };
+function envThumbMap(map) {
+  var T = ENV_THUMB, k = 3, g = envKit(k);
+  ENV_SKY[map.id](g); if (map.open) g.haze(0, 4, map.hz, 1); g.below(map.hz, 0);
+  var cv = document.createElement('canvas'); cv.width = T.w; cv.height = T.h;
+  var c = cv.getContext('2d'), hy = T.e1 / (T.e1 - T.e0) * T.h;
+  c.drawImage(g.cv, g.X(T.a0), g.Y(T.e1), g.X(T.a1) - g.X(T.a0), (T.e1 - T.e0) * k, 0, 0, T.w, T.h);
+  var gc = map.gnd.shadowOnly ? '#04040a' : map.gnd.c, gr = c.createLinearGradient(0, hy, 0, T.h);
+  gr.addColorStop(0, map.hz); gr.addColorStop(0.5, envMix(map.hz, gc, 0.72)); gr.addColorStop(1, gc);
+  c.fillStyle = gr; c.fillRect(0, hy, T.w, T.h - hy);
+  if (!map.grid || map.grid.on !== false) {
+    var gcol = (map.grid && map.grid.c) || '#ffffff', go = Math.min(0.5, ((map.grid && map.grid.o) || 0.3) * 0.9);
+    c.strokeStyle = envRgba(gcol, go); c.lineWidth = 1; c.beginPath();
+    for (var i = -8; i <= 8; i++) { c.moveTo(T.w / 2 + i * 6, hy); c.lineTo(T.w / 2 + i * 62, T.h); }
+    [0.1, 0.24, 0.46, 0.78].forEach(function (f) { var y = hy + (T.h - hy) * f; c.moveTo(0, y); c.lineTo(T.w, y); });
+    c.stroke();
+  }
+  return cv;
+}
+/* a lit ball: shows what a lighting preset does (colors and where the light comes from) */
+function envSphere(pre, size, sun) {
+  var cv = document.createElement('canvas'); cv.width = cv.height = size;
+  var c = cv.getContext('2d'), im = c.createImageData(size, size), d = im.data, R = size / 2 - 1, Ls = [];
+  function dir(a, e) { var A = a * Math.PI / 180, E = e * Math.PI / 180, ce = Math.cos(E); return [Math.sin(A) * ce, Math.sin(E), -Math.cos(A) * ce]; }
+  ['key', 'fill', 'rim'].forEach(function (n) {
+    var L = pre[n]; if (!L || !(L[1] > 0)) return;
+    var a = L[2], e = L[3]; if (L[4] && sun) { a = sun.a; e = sun.e; }
+    Ls.push({ c: envRGB(L[0]), i: L[1], d: dir(a, e) });
+  });
+  if (pre.spot) Ls.push({ c: envRGB(pre.spot[0]), i: pre.spot[1] * 0.9, d: [0, 1, 0] });
+  var hs = envRGB(pre.hemi[0]), hg = envRGB(pre.hemi[1]), hi = pre.hemi[2], am = pre.amb ? envRGB(pre.amb[0]) : [0, 0, 0], ai = pre.amb ? pre.amb[1] : 0;
+  for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
+    var nx = (x + 0.5 - size / 2) / R, ny = -(y + 0.5 - size / 2) / R, r2 = nx * nx + ny * ny, p = (y * size + x) * 4;
+    if (r2 >= 1.04) continue;
+    var nz = Math.sqrt(Math.max(0, 1 - r2)), t = 0.5 + 0.5 * ny, col = [0, 0, 0], ch, li;
+    for (ch = 0; ch < 3; ch++) col[ch] = (hg[ch] + (hs[ch] - hg[ch]) * t) / 255 * hi + am[ch] / 255 * ai;
+    for (li = 0; li < Ls.length; li++) { var L = Ls[li], dp = nx * L.d[0] + ny * L.d[1] + nz * L.d[2]; if (dp > 0) for (ch = 0; ch < 3; ch++) col[ch] += L.c[ch] / 255 * L.i * dp; }
+    for (ch = 0; ch < 3; ch++) d[p + ch] = Math.min(255, Math.round(255 * Math.pow(Math.min(1, col[ch] * 0.85), 0.78)));
+    d[p + 3] = Math.round(255 * Math.max(0, Math.min(1, (1.02 - Math.sqrt(r2)) * R)));
+  }
+  c.putImageData(im, 0, 0); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1; c.beginPath(); c.arc(size / 2, size / 2, R, 0, 6.2832); c.stroke();
+  return cv;
+}
+
+
+/* ---------- the chosen map and lighting ---------- */
+/* One object, shared with the project (proj.env), so it is saved and exported with it. Undo does not touch it. */
+var envState = { map: 'slate', light: 'auto', bright: 1, rot: 0, shadow: true, grid: 'auto' };
+function envNorm(e) {
+  e = (e && typeof e === 'object' && !Array.isArray(e)) ? e : {};
+  return {
+    map: (typeof e.map === 'string' && envMapById(e.map)) ? e.map : 'slate',
+    light: (typeof e.light === 'string' && (e.light === 'auto' || envLightById(e.light))) ? e.light : 'auto',
+    bright: Math.round(evNum(e.bright, 1, 0.3, 2) * 100) / 100,
+    rot: Math.round(evNum(e.rot, 0, -180, 180)),
+    shadow: !(e.shadow === false || e.shadow === 0),
+    grid: (e.grid === 'on' || e.grid === 'off') ? e.grid : 'auto'
+  };
+}
+function envGrey(x) { var h = envHx(x * 255); return '#' + h + h + h; }
+/* the direction a light comes FROM, as a unit vector in the scene. a = degrees to the right of where the editor camera starts out looking, e = height. */
+function envDir(a, e, rot) {
+  var psi = (ENV_HEAD + a + rot) * Math.PI / 180, er = e * Math.PI / 180, ce = Math.cos(er);
+  return [-Math.sin(psi) * ce, Math.sin(er), Math.cos(psi) * ce];
+}
+/* everything the scene needs, worked out from the state alone (so it can be checked without a GPU) */
+function envCompute(S) {
+  S = envNorm(S || envState);
+  var M = envMapById(S.map), L = envLightById(S.light === 'auto' ? M.lit : S.light) || envLightById(M.lit);
+  var custom = L.id !== M.lit, b = S.bright, expo = b < 1 ? Math.pow(b, 0.7) : 1;
+  /* a lighting the map was not made for dims and tints its sky and haze to match; a green screen never changes color */
+  var sky = M.pure ? '#ffffff' : envMul(custom ? L.tint : '#ffffff', envGrey(expo));
+  function r3(v) { return Math.round(v * 1000) / 1000; }
+  function rig(T, minE) {
+    if (!T) return { c: '#ffffff', i: 0, d: envDir(0, 60, S.rot), on: false };
+    var a = T[2], e = T[3];
+    if (T[4] && M.sun) { a = M.sun.a; e = M.sun.e; }
+    if (minE != null && e >= 0 && e < minE) e = minE;   /* a sun on the horizon would throw shadows longer than the shadow map */
+    return { c: T[0], i: r3(T[1] * b), d: envDir(a, e, S.rot), on: true };
+  }
+  var G = M.gnd || {}, Gd = M.grid || {}, key = rig(L.key, 8);
+  return {
+    map: M, light: L, custom: custom, rot: S.rot,
+    sky: sky, bg: envMul(M.hz, sky), fog: [M.fog[0], M.fog[1]],
+    hemi: { sky: L.hemi[0], ground: L.hemi[1], i: r3(L.hemi[2] * b) },
+    amb: L.amb ? { c: L.amb[0], i: r3(L.amb[1] * b) } : { c: '#ffffff', i: 0 },
+    key: key, fill: rig(L.fill), rim: rig(L.rim),
+    spot: L.spot ? { c: L.spot[0], i: r3(L.spot[1] * b), angle: L.spot[2], pen: L.spot[3] } : { c: '#ffffff', i: 0, angle: 0.42, pen: 0.55 },
+    shadow: !!(S.shadow && L.shadow !== 0 && key.on && key.i > 0),
+    floor: { c: G.c || '#4b5069', rough: G.rough == null ? 1 : G.rough, tex: G.tex || null, shadowOnly: !!G.shadowOnly },
+    grid: { visible: S.grid === 'on' || (S.grid === 'auto' && Gd.on !== false), color: Gd.c || '#474c64', opacity: Gd.o != null ? Gd.o : 0.55 }
+  };
+}
+/* a tile of ground grain; dots wrap around the edges so the tiles join up */
+function envGroundCanvas(base, T) {
+  var S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
+  var c = cv.getContext('2d'), rnd = envRng(23), i, dx, dy;
+  c.fillStyle = base; c.fillRect(0, 0, S, S);
+  function put(x, y, w, fn) {
+    for (dx = -S; dx <= S; dx += S) {
+      if (x + dx + w < 0 || x + dx - w > S) continue;
+      for (dy = -S; dy <= S; dy += S) { if (y + dy + w < 0 || y + dy - w > S) continue; fn(x + dx, y + dy); }
+    }
+  }
+  var t2 = T.t2 || base, t3 = T.t3 || base;
+  for (i = 0; i < 46; i++) {   /* soft patches, so the ground is not one flat tone */
+    var px = rnd() * S, py = rnd() * S, pr = 38 + rnd() * 90, pc = rnd() < 0.5 ? t2 : t3, pa = 0.05 + rnd() * 0.07;
+    put(px, py, pr, function (x, y) {
+      var gr = c.createRadialGradient(x, y, 0, x, y, pr); gr.addColorStop(0, envRgba(pc, pa)); gr.addColorStop(1, envRgba(pc, 0));
+      c.fillStyle = gr; c.fillRect(x - pr, y - pr, pr * 2, pr * 2);
+    });
+  }
+  var n = T.n || 4000, sz = T.sz || 3, p3 = T.p3 == null ? 0.5 : T.p3;
+  for (i = 0; i < n; i++) {
+    var x = rnd() * S, y = rnd() * S, s = sz * (0.5 + rnd() * 0.8), col = rnd() < p3 ? t3 : t2;
+    c.globalAlpha = 0.45 + rnd() * 0.55; c.fillStyle = col;
+    put(x, y, s, function (X, Y) { c.fillRect(X - s / 2, Y - s / 2, s, s); });
+  }
+  c.globalAlpha = 1;
+  return cv;
+}
+/* The sky texture stops at 65 degrees up. Above that the dome repeats its top row, so make that row one flat color first. */
+function envCapSmooth(cv, k) {
+  var c = cv.getContext('2d'), W = cv.width, n = Math.max(3, Math.round(k * 3)), d = c.getImageData(0, n, W, 1).data, r = 0, g = 0, b = 0, i;
+  for (i = 0; i < W; i++) { r += d[i * 4]; g += d[i * 4 + 1]; b += d[i * 4 + 2]; }
+  /* the gradient starts two rows down, so the top two rows are exactly one flat color (the zenith cap repeats them) */
+  var col = [Math.round(r / W), Math.round(g / W), Math.round(b / W)], gr = c.createLinearGradient(0, 2, 0, n);
+  gr.addColorStop(0, 'rgba(' + col.join(',') + ',1)'); gr.addColorStop(1, 'rgba(' + col.join(',') + ',0)');
+  c.fillStyle = gr; c.fillRect(0, 0, W, n);
+}
+
 
 /* ---------- rig definition (Roblox R6, studs) ---------- */
 var ORDER = ['Torso', 'Right Arm', 'Right Leg', 'Head', 'Left Arm', 'Left Leg'];
@@ -553,6 +1085,7 @@ function normalizeProject(o) {
   P.rangeA = Math.max(0, Math.min(P.length - 1, Math.round(num(o.rangeA, 0))));
   P.rangeB = o.rangeB == null ? null : Math.max(P.rangeA + 1, Math.min(P.length, Math.round(num(o.rangeB, P.length))));
   if (P.rangeB !== null && P.rangeB >= P.length) P.rangeB = null;
+  if (o.env && typeof o.env === 'object' && !Array.isArray(o.env)) P.env = envNorm(o.env);
   return P;
 }
 
@@ -568,6 +1101,257 @@ try { fxx = fxcv.getContext('2d'); } catch (err) { fxx = null; }
 var FXS = { impact: null, filter: '', zoom: 1, shx: 0, shy: 0, layers: [], hit: null, names: [] };
 var camBase = { zoom: 1, ox: 0, oy: 0 }, camKey = '', impactMat = null, impactBg = null;
 
+
+/* ---------- maps and lighting: the scene and the pop-up ---------- */
+var envDome = null, envTex = null, envSkyKey = '', envLast = null, envFloorTex = null, envFloorKey = '', envTab = 'maps', envPopDown = false;
+var ENV_THUMBS = {}, ENV_SPHERES = {}, envThumbQ = [], envThumbBusy = false;
+
+/* the sky is painted at 10 pixels a degree; a small graphics card gets a smaller picture */
+function envSkyK() {
+  var k = 10;
+  try { var mt = renderer && renderer.capabilities && renderer.capabilities.maxTextureSize; if (mt && mt < 3600) k = Math.max(4, Math.floor(mt / 360)); } catch (err) { }
+  return k;
+}
+/* a big sphere, drawn first and always centered on the camera, so the painted sky never gets closer */
+function envMakeDome() {
+  var NA = 120, RAD = 240, rows = [-90, -60], pos = [], uv = [], idx = [], e, i, j;
+  for (e = ENV_E0; e <= ENV_E1 + 0.01; e += 2.5) rows.push(e);
+  rows.push(77, 90);
+  for (j = 0; j < rows.length; j++) {
+    var lat = rows[j] * D2R, ce = Math.cos(lat), se = Math.sin(lat), v = Math.max(0, Math.min(1, (rows[j] - ENV_E0) / (ENV_E1 - ENV_E0)));
+    for (i = 0; i <= NA; i++) {
+      var psi = (ENV_HEAD - 180 + 360 * i / NA) * D2R;
+      pos.push(-Math.sin(psi) * ce * RAD, se * RAD, Math.cos(psi) * ce * RAD); uv.push(i / NA, v);
+    }
+  }
+  for (j = 0; j < rows.length - 1; j++) for (i = 0; i < NA; i++) {
+    var a0 = j * (NA + 1) + i, b0 = a0 + NA + 1;
+    idx.push(a0, b0, a0 + 1, a0 + 1, b0, b0 + 1);
+  }
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(uv), 2));
+  geo.setIndex(idx);
+  var m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, depthTest: false, depthWrite: false, fog: false }));
+  m.renderOrder = -100; m.frustumCulled = false; m.name = 'sky';
+  return m;
+}
+function envFollow() { if (envDome) envDome.position.copy(camera.position); }
+
+function envApplyScene(R) {
+  var M = R.map, F = R.floor;
+  /* the painted sky: only repainted when the map changes */
+  var k = envSkyK(), skyKey = M.id + '|' + k;
+  if (skyKey !== envSkyKey || !envTex) {
+    var cv = envPaintSky(M, k); envCapSmooth(cv, k);
+    var old = envTex, tex = new THREE.CanvasTexture(cv);
+    tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    tex.wrapS = THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
+    envDome.material.map = tex; envDome.material.needsUpdate = true;
+    envTex = tex; envSkyKey = skyKey; if (old && old.dispose) old.dispose();
+  }
+  envDome.material.color.set(R.sky); envDome.rotation.y = -R.rot * D2R;
+  /* haze: the far ground fades into the color the sky has at the horizon */
+  if (scene.background && scene.background.set) scene.background.set(R.bg);
+  scene.fog.color.set(R.bg); scene.fog.near = R.fog[0]; scene.fog.far = R.fog[1];
+  /* ground */
+  floor.material = F.shadowOnly ? envFloorShadow : envFloorStd;
+  if (!F.shadowOnly) {
+    var fk = F.tex ? [F.c, F.tex.t2, F.tex.t3, F.tex.n, F.tex.sz, F.tex.size, F.tex.p3].join('|') : '';
+    if (fk !== envFloorKey) {
+      var ot = envFloorTex; envFloorTex = null;
+      if (F.tex) {
+        envFloorTex = new THREE.CanvasTexture(envGroundCanvas(F.c, F.tex));
+        envFloorTex.wrapS = THREE.RepeatWrapping; envFloorTex.wrapT = THREE.RepeatWrapping;
+        var rp = 1200 / (F.tex.size || 6); envFloorTex.repeat.set(rp, rp);
+        try { envFloorTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); } catch (err) { }
+      }
+      envFloorStd.map = envFloorTex; envFloorStd.needsUpdate = true; envFloorKey = fk;
+      if (ot && ot.dispose) ot.dispose();
+    }
+    envFloorStd.color.set(F.tex ? '#ffffff' : F.c); envFloorStd.roughness = F.rough;
+  }
+  grid.visible = R.grid.visible; grid.material.color.set(R.grid.color); grid.material.opacity = R.grid.opacity;
+  /* lights: the same set every time, only their colors, strengths and directions change, so nothing recompiles */
+  envHemi.color.set(R.hemi.sky); envHemi.groundColor.set(R.hemi.ground); envHemi.intensity = R.hemi.i;
+  envAmb.color.set(R.amb.c); envAmb.intensity = R.amb.i;
+  [[sun, R.key], [envFill, R.fill], [envRim, R.rim]].forEach(function (p) {
+    var o = p[1]; p[0].color.set(o.c); p[0].intensity = o.i; p[0].position.set(o.d[0] * 26, o.d[1] * 26, o.d[2] * 26);
+  });
+  sun.castShadow = R.shadow;
+  envSpot.color.set(R.spot.c); envSpot.intensity = R.spot.i; envSpot.angle = R.spot.angle; envSpot.penumbra = R.spot.pen;
+}
+function envApply() {
+  var R = envCompute(envState); envLast = R;
+  try { envApplyScene(R); } catch (err) { if (window.console && console.error) console.error('Maps and lighting', err); }
+  envSyncButton(); needsRender = true;
+}
+function envSyncButton() {
+  var b = $('#mapsbtn'); if (!b || !envLast) return;
+  var kk = fmtBind('maps');
+  b.title = 'Maps and lighting' + (kk ? ' (' + kk + ')' : '') + ': ' + envLast.map.name + ', ' + envLast.light.name;
+  b.setAttribute('aria-label', 'Maps and lighting. Now: ' + envLast.map.name + ', ' + envLast.light.name);
+}
+/* a project that came with its own map brings it; one without keeps what is on screen */
+function envAdopt() {
+  var prev = envState.map;
+  if (proj.env && typeof proj.env === 'object') { var n = envNorm(proj.env); Object.keys(n).forEach(function (k) { envState[k] = n[k]; }); }
+  proj.env = envState; envApply();
+  if (envState.map !== prev) envTiltForSky(prev);
+  envRefreshPop();
+}
+function envSet(p) {
+  var prev = envState.map, m = {}, tilted = false;
+  Object.keys(envState).forEach(function (k) { m[k] = envState[k]; });
+  Object.keys(p).forEach(function (k) { m[k] = p[k]; });
+  var n = envNorm(m); Object.keys(n).forEach(function (k) { envState[k] = n[k]; });
+  proj.env = envState; envApply(); markDirty();
+  if (envState.map !== prev) { tilted = envTiltForSky(prev); envRefreshPop(); } else envMarkCards();
+  return tilted;
+}
+/* The sky sits above the horizon and the starting camera looks down at the ground. Entering a cinematic map with the camera
+   still where it starts, tilt it up from near the ground so the sky fills the view. */
+function envLowCam() {
+  el = Math.max(-0.14, Math.asin(Math.max(-1, Math.min(1, (0.4 - target.y) / radius))));
+  placeFromTarget(); updateCamera();
+}
+function envTiltForSky(prevId) {
+  var M = envMapById(envState.map), P = envMapById(prevId);
+  if (!M || M.grp !== 'Cinematic' || (P && P.grp === 'Cinematic') || Math.abs(el - 0.16) > 0.02) return false;
+  envLowCam(); return true;
+}
+function envPickMap(id) {
+  var tilted = envSet({ map: id });
+  toast(envMapById(id).name + (tilted ? ' · camera lowered to show the sky (' + (fmtBind('resetCam') || 'Reset camera') + ' puts it back)' : ''));
+}
+function envPickLight(id) {
+  envSet({ light: id });
+  toast('Lighting: ' + (id === 'auto' ? 'Auto, ' : '') + envLast.light.name);
+}
+function envStep(kind, d) {
+  var list = kind === 'map' ? ENV_MAPS : ENV_LIGHTS, curId = kind === 'map' ? envState.map : envLast.light.id, i = 0, n = list.length, q;
+  for (q = 0; q < n; q++) if (list[q].id === curId) { i = q; break; }
+  var j = (i + d + n) % n, nx = list[j], t = false;
+  if (kind === 'map') t = envSet({ map: nx.id }); else envSet({ light: nx.id });
+  toast((kind === 'map' ? 'Map: ' : 'Lighting: ') + nx.name + '  (' + (j + 1) + '/' + n + ')' + (t ? ' · camera lowered' : ''));
+}
+
+/* ---- the pop-up ---- */
+function envNowText() { var R = envLast || envCompute(envState); return R.map.name + ' · ' + (envState.light === 'auto' ? 'Auto lighting (' + R.light.name + ')' : R.light.name); }
+function envMarkCards() {
+  if (!popEl || popKey !== 'maps') return;
+  popEl.querySelectorAll('.mcard').forEach(function (b) { b.classList.toggle('sel', b.dataset.id === envState.map); });
+  popEl.querySelectorAll('.lcard').forEach(function (b) { b.classList.toggle('sel', b.dataset.id === envState.light); });
+  var now = popEl.querySelector('#envnow'); if (now) now.textContent = envNowText();
+  var gs = popEl.querySelector('#envGrid'); if (gs) gs.value = envState.grid;
+}
+function envRefreshPop() { if (popEl && popKey === 'maps') { var st = popEl.scrollTop; refreshPop(); popEl.scrollTop = st; } }
+function envThumbDraw(cv, m) {
+  var c = cv.getContext('2d');
+  if (ENV_THUMBS[m.id]) { c.drawImage(ENV_THUMBS[m.id], 0, 0); return; }
+  c.fillStyle = m.hz; c.fillRect(0, 0, cv.width, cv.height);
+  var job = { cv: cv, m: m };
+  if (m.id === envState.map) envThumbQ.unshift(job); else envThumbQ.push(job);
+  envThumbPump();
+}
+/* the previews are painted one at a time, so opening the pop-up never freezes the editor */
+function envThumbPump() {
+  if (envThumbBusy) return; envThumbBusy = true;
+  (function step() {
+    var job = envThumbQ.shift();
+    if (!job) { envThumbBusy = false; return; }
+    try {
+      if (!ENV_THUMBS[job.m.id]) ENV_THUMBS[job.m.id] = envThumbMap(job.m);
+      if (job.cv.isConnected) job.cv.getContext('2d').drawImage(ENV_THUMBS[job.m.id], 0, 0);
+    } catch (err) { }
+    setTimeout(step, 0);
+  })();
+}
+function envSphereFor(pre, M) {
+  var key = pre.id + '|' + (M.sun ? M.sun.a + ',' + M.sun.e : '');
+  if (!ENV_SPHERES[key]) ENV_SPHERES[key] = envSphere(pre, 44, M.sun);
+  return ENV_SPHERES[key];
+}
+function envLightCard(pre, M, id, label, cls) {
+  var b = mk('button', 'lcard' + (cls ? ' ' + cls : '') + (id === envState.light ? ' sel' : '')), cv = document.createElement('canvas'), src = envSphereFor(pre, M);
+  cv.width = cv.height = src.width; cv.getContext('2d').drawImage(src, 0, 0);
+  b.type = 'button'; b.id = 'lit-' + id; b.dataset.id = id; b.title = label; b.setAttribute('aria-label', label);
+  b.appendChild(cv); b.appendChild(mk('span', null, label));
+  b.addEventListener('click', function () { envPickLight(id); });
+  return b;
+}
+function envSlider(box, id, label, lo, hi, step, get, set, fmt) {
+  var r = mk('div', 'esl'), l = mk('label', null, label), s = document.createElement('input'), o = mk('output', null, fmt(get()));
+  s.type = 'range'; s.id = id; s.min = lo; s.max = hi; s.step = step; s.value = get(); l.htmlFor = id; o.id = id + 'v';
+  s.addEventListener('input', function () { var v = Number(s.value); set(v); o.textContent = fmt(v); });
+  s.addEventListener('pointerup', function () { setTimeout(function () { s.blur(); }, 0); });
+  r.appendChild(l); r.appendChild(s); r.appendChild(o); box.appendChild(r);
+}
+function envMapsTab(box) {
+  ['Classic', 'Cinematic'].forEach(function (gn) {
+    box.appendChild(mk('div', 'eh', gn.toUpperCase()));
+    var g = mk('div', 'mgrid');
+    ENV_MAPS.forEach(function (m) {
+      if (m.grp !== gn) return;
+      var b = mk('button', 'mcard' + (m.id === envState.map ? ' sel' : '')), cv = document.createElement('canvas');
+      b.type = 'button'; b.id = 'map-' + m.id; b.dataset.id = m.id; b.title = m.name; b.setAttribute('aria-label', m.name);
+      cv.width = ENV_THUMB.w; cv.height = ENV_THUMB.h; b.appendChild(cv); b.appendChild(mk('span', null, m.name));
+      b.addEventListener('click', function () { envPickMap(m.id); });
+      g.appendChild(b); envThumbDraw(cv, m);
+    });
+    box.appendChild(g);
+  });
+  box.appendChild(mk('div', 'eh', 'VIEW'));
+  var r = mk('div', 'erow'), low = mk('button', 'pb', 'LOW ANGLE'), rs = mk('button', 'pb', 'RESET VIEW'), gl = mk('span', 'pl', 'GRID'), gs = document.createElement('select');
+  low.type = 'button'; low.id = 'envLow'; low.title = 'Tilt the camera up from near the ground, so the sky fills the view'; low.addEventListener('click', envLowCam);
+  rs.type = 'button'; rs.id = 'envResetView'; rs.title = 'Put the camera back where it starts'; rs.addEventListener('click', resetCamera);
+  gs.id = 'envGrid'; gs.setAttribute('aria-label', 'Studs grid'); gs.title = 'Studs grid: each map picks its own, or force it on or off';
+  [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; gs.appendChild(op); });
+  gs.value = envState.grid; gs.addEventListener('change', function () { envSet({ grid: gs.value }); });
+  r.appendChild(low); r.appendChild(rs); r.appendChild(gl); r.appendChild(gs); box.appendChild(r);
+  box.appendChild(mk('div', 'note', 'The sky sits above the horizon. The starting camera looks down at the ground, so LOW ANGLE lowers it to show more sky. Cinematic maps do that for you.'));
+}
+function envLightTab(box) {
+  var M = envMapById(envState.map), own = envLightById(M.lit);
+  /* the sliders come first: they work with any lighting, and they should not hide below 26 cards */
+  box.appendChild(mk('div', 'eh', 'ADJUST'));
+  envSlider(box, 'envBright', 'BRIGHTNESS', 30, 200, 5, function () { return Math.round(envState.bright * 100); }, function (v) { envSet({ bright: v / 100 }); }, function (v) { return v + '%'; });
+  envSlider(box, 'envRot', 'TURN SKY', -180, 180, 5, function () { return envState.rot; }, function (v) { envSet({ rot: v }); }, function (v) { return v + '°'; });
+  var r = mk('div', 'erow'), sh = mk('button', 'pb' + (envState.shadow ? ' on' : ''), 'SHADOWS'), rs = mk('button', 'pb', 'RESET LIGHTING');
+  sh.type = 'button'; sh.id = 'envShadow'; sh.title = 'Shadows from the main light'; sh.setAttribute('aria-pressed', String(envState.shadow));
+  sh.addEventListener('click', function () { envSet({ shadow: !envState.shadow }); sh.classList.toggle('on', envState.shadow); sh.setAttribute('aria-pressed', String(envState.shadow)); });
+  rs.type = 'button'; rs.id = 'envResetLight'; rs.title = 'Auto lighting, normal brightness, sky turned back to the start, shadows on';
+  rs.addEventListener('click', function () { envSet({ light: 'auto', bright: 1, rot: 0, shadow: true }); envRefreshPop(); toast('Lighting reset'); });
+  r.appendChild(sh); r.appendChild(rs); box.appendChild(r);
+  box.appendChild(mk('div', 'note', 'Auto is the lighting this map was made for. Any other one also tints the sky and haze to match.'));
+  var g0 = mk('div', 'lgrid'); g0.appendChild(envLightCard(own, M, 'auto', 'AUTO · ' + own.name, 'auto')); box.appendChild(g0);
+  ['Natural', 'Mood', 'Studio', 'Stylized'].forEach(function (gn) {
+    box.appendChild(mk('div', 'eh', gn.toUpperCase()));
+    var g = mk('div', 'lgrid');
+    ENV_LIGHTS.forEach(function (p) { if (p.grp === gn) g.appendChild(envLightCard(p, M, p.id, p.name)); });
+    box.appendChild(g);
+  });
+}
+function envPop(box) {
+  box.classList.add('pmap');
+  /* tall enough to browse, but the bottom row of tools stays in view */
+  var ar = $('#app').getBoundingClientRect(), br = popAnchor.getBoundingClientRect();
+  box.style.maxHeight = Math.max(260, Math.min(ar.height - (br.bottom - ar.top) - 16, 540)) + 'px';
+  popTitle(box, 'MAPS AND LIGHTING');
+  var tabs = mk('div', 'etabs');
+  [['maps', 'MAPS'], ['light', 'LIGHTING']].forEach(function (t) {
+    var b = mk('button', envTab === t[0] ? 'on' : '', t[1]); b.type = 'button'; b.id = 'etab-' + t[0]; b.setAttribute('aria-pressed', String(envTab === t[0]));
+    b.addEventListener('click', function () { envTab = t[0]; refreshPop(); }); tabs.appendChild(b);
+  });
+  box.appendChild(tabs);
+  var now = mk('div', 'note', envNowText()); now.id = 'envnow'; box.appendChild(now);
+  if (envTab === 'maps') envMapsTab(box); else envLightTab(box);
+}
+function openMapsPanel() { togglePop('maps', $('#mapsbtn'), envPop); }
+$('#mapsbtn').addEventListener('click', function (e) { e.stopPropagation(); openMapsPanel(); });
+/* dragging a slider and letting go outside the pop-up must not close it */
+document.addEventListener('pointerdown', function (e) { envPopDown = !!(popEl && popEl.contains(e.target)); }, true);
+
 /* ---------- three.js stage ---------- */
 var gl = $('#gl'), renderer = null;
 try {
@@ -580,15 +1364,25 @@ var scene = new THREE.Scene();
 scene.background = new THREE.Color(0x303449);
 scene.fog = new THREE.Fog(0x303449, 30, 120);
 var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
-scene.add(new THREE.HemisphereLight(0xc9d0ea, 0x4a5068, 0.85));
+/* The lights are always the same set, so switching the lighting never recompiles anything: envApply() only recolors and re-aims them. */
+var envHemi = new THREE.HemisphereLight(0xc9d0ea, 0x4a5068, 0.85); scene.add(envHemi);
+var envAmb = new THREE.AmbientLight(0xffffff, 0); scene.add(envAmb);
 var sun = new THREE.DirectionalLight(0xffffff, 0.85);
 sun.position.set(-6, 14, -9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4;
-var sc = sun.shadow.camera; sc.left = -8; sc.right = 8; sc.top = 8; sc.bottom = -8; sc.near = 1; sc.far = 40;
+sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.02; /* keeps a low sun from striping the character with its own shadow */
+var sc = sun.shadow.camera; sc.left = -10; sc.right = 10; sc.top = 10; sc.bottom = -10; sc.near = 1; sc.far = 90;
 scene.add(sun);
+var envFill = new THREE.DirectionalLight(0xffffff, 0); scene.add(envFill);
+var envRim = new THREE.DirectionalLight(0xffffff, 0); scene.add(envRim);
+var envSpot = new THREE.SpotLight(0xffffff, 0, 0, 0.42, 0.55, 1); envSpot.position.set(0, 24, 0); scene.add(envSpot);
 
-var floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x4b5069, roughness: 1, metalness: 0 }));
+/* The ground is pushed back a hair in depth so the studs grid never flickers against it. */
+var envFloorStd = new THREE.MeshStandardMaterial({ color: 0x4b5069, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+var envFloorShadow = new THREE.ShadowMaterial({ opacity: 0.4, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+var floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200), envFloorStd);
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-var grid = new THREE.GridHelper(80, 20, 0x444960, 0x474c64); grid.material.transparent = true; grid.material.opacity = 0.55; grid.position.y = 0.01; scene.add(grid);
+var grid = new THREE.GridHelper(240, 60, 0xffffff, 0xffffff); grid.material.transparent = true; grid.material.color.set('#474c64'); grid.material.opacity = 0.55; grid.position.y = 0.02; scene.add(grid);
+envDome = envMakeDome(); scene.add(envDome);
 
 /* ---- look of the rig: soft rounded blocks, pale blue limbs, slate torso ---- */
 /* Rounded box with smooth normals. Face order is +x, -x, +y, -y, +z, -z; the -z face is the front. */
@@ -725,8 +1519,8 @@ function setGizmo(on) {
 function toggleGizmo() {
   var key = fmtBind('gizmo') || 'the gizmo key';
   if (!gizmoOn) { gizmoMode = 'rot'; setGizmo(true); toast(attachLabel(sel) + ': rotate gizmo. Press ' + key + ' for move.'); return; }
-  if (gizmoMode === 'rot') { gizmoMode = 'move'; updateGizmo(); updateGizmoButton(); needsRender = true; toast(attachLabel(sel) + ': move gizmo. Press ' + key + (isExtra(sel) ? ' for scale.' : ' to hide.')); return; }
-  if (gizmoMode === 'move' && isExtra(sel)) { gizmoMode = 'scale'; updateGizmo(); updateGizmoButton(); needsRender = true; toast(attachLabel(sel) + ': scale gizmo. Drag an arm to stretch one side, or the middle block to grow it all. Press ' + key + ' to hide.'); return; }
+  if (gizmoMode === 'rot') { gizmoMode = 'move'; updateGizmo(); updateGizmoButton(); needsRender = true; toast(attachLabel(sel) + ': move gizmo. Press ' + key + (canScale(sel) ? ' for scale.' : ' to hide.')); return; }
+  if (gizmoMode === 'move' && canScale(sel)) { gizmoMode = 'scale'; updateGizmo(); updateGizmoButton(); needsRender = true; toast(attachLabel(sel) + ': scale gizmo. Drag an arm to stretch one side, or the middle block to grow it all. Press ' + key + ' to hide.'); return; }
   setGizmo(false); gizmoMode = 'rot'; updateGizmoButton(); toast('Gizmo hidden');
 }
 function pickGizmo(e) {
@@ -774,14 +1568,14 @@ function fwdFromAngles() { var ce = Math.cos(el); camFwd.set(-Math.sin(az) * ce,
 function placeFromTarget() { fwdFromAngles(); camPos.copy(target).addScaledVector(camFwd, -radius); }
 function updateCamera() {
   fwdFromAngles(); camera.position.copy(camPos);
-  camera.lookAt(camPos.x + camFwd.x, camPos.y + camFwd.y, camPos.z + camFwd.z);
+  camera.lookAt(camPos.x + camFwd.x, camPos.y + camFwd.y, camPos.z + camFwd.z); envFollow();
   target.copy(camPos).addScaledVector(camFwd, radius);
   updateGizmo(); needsRender = true;
 }
 function resetCamera() { target.set(0, 3, 0); radius = 13; az = 0.5; el = 0.16; placeFromTarget(); updateCamera(); }
 function focusSelected() {
   var P = PART[sel]; scene.updateMatrixWorld(true); P.mesh.getWorldPosition(target);
-  radius = isExtra(sel) ? Math.max(4, Math.min(40, Math.max.apply(null, poseAtCursor(sel, true).s) * 2.6)) : (sel === 'Torso' ? 8 : 5.5); placeFromTarget(); updateCamera(); toast('Focused on ' + sel);
+  radius = isExtra(sel) ? Math.max(4, Math.min(40, Math.max.apply(null, poseAtCursor(sel, true).s) * 2.6)) : (sel === 'Torso' ? 8 : 5.5); placeFromTarget(); updateCamera(); toast('Focused on ' + attachLabel(sel));
 }
 placeFromTarget();
 var stageW = 1, stageH = 1;
@@ -898,9 +1692,9 @@ function lastKeyT() { var m = 0; TIDS().forEach(function (id) { var ks = proj.tr
 
 /* ---------- props and effects: parts you add yourself. They move, turn, resize and fade over time, with keys like any other track. ---------- */
 var UNIFORM = { ball: true };
-var EX_SHAPES = { block: 1, ball: 1, cyl: 1, wedge: 1, ring: 1, disc: 1, slash: 1, beam: 1 };
+var EX_SHAPES = { rpart: 1, block: 1, ball: 1, cyl: 1, wedge: 1, ring: 1, disc: 1, slash: 1, beam: 1 };
 var EX_MATS = { plastic: 'Plastic', neon: 'Neon', glass: 'Glass' };
-var SHAPE_NAMES = { block: 'Block', ball: 'Ball', cyl: 'Cylinder', wedge: 'Wedge', ring: 'Ring', disc: 'Flat disc', slash: 'Slash', beam: 'Beam' };
+var SHAPE_NAMES = { rpart: 'Rig part', block: 'Block', ball: 'Ball', cyl: 'Cylinder', wedge: 'Wedge', ring: 'Ring', disc: 'Flat disc', slash: 'Slash', beam: 'Beam' };
 var PART_SHAPE_KEYS = ['block', 'ball', 'cyl', 'wedge'], FX_SHAPE_KEYS = ['ball', 'ring', 'disc', 'slash', 'beam'];
 var X3 = {}, GEO = {};
 
@@ -947,7 +1741,7 @@ function exAttachOptions(x) {
 }
 var ATTACH_SHORT = { World: 'WORLD', Torso: 'TORSO', Head: 'HEAD', 'Right Arm': 'R.ARM', 'Left Arm': 'L.ARM', 'Right Leg': 'R.LEG', 'Left Leg': 'L.LEG' };
 function attachShort(t) { var x = exOf(t); return x ? x.name.slice(0, 7).toUpperCase() : (ATTACH_SHORT[t] || String(t).toUpperCase()); }
-function attachLabel(t) { var x = exOf(t); return x ? x.name : t; }
+function attachLabel(t) { var x = exOf(t); return x ? (x.kind === 'rig' ? rigLabel(x) : x.name) : t; }
 function nextExId() { var n = 1; while (exOf('x' + n)) n++; return 'x' + n; }
 function uniqueExName(base) {
   base = String(base || 'Part').replace(/\s+\d+$/, '').slice(0, 20) || 'Part';
@@ -1002,8 +1796,9 @@ function exMaterial(x) {
   if (x.mat === 'glass') return new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.5, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false });
   return new THREE.MeshStandardMaterial({ color: col, roughness: 0.78, metalness: 0, side: (x.shape === 'disc' || x.shape === 'slash') ? THREE.DoubleSide : THREE.FrontSide });
 }
-function exSig(x) { return [x.shape, x.mat].join('|'); }
+function exSig(x) { return x.kind === 'rig' ? ['rig', x.name, x.rest.s.join(','), x.off.join(',')].join('|') : [x.shape, x.mat].join('|'); }
 function makeExtraObject(x) {
+  if (x.kind === 'rig') return makeRigObject(x);
   var g = new THREE.Group(), mesh = new THREE.Mesh(geoFor(x.shape), exMaterial(x)), solid = x.mat === 'plastic';
   mesh.castShadow = solid; mesh.receiveShadow = solid; mesh.userData.part = x.id; g.add(mesh);
   var edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0xb9a4ff, depthTest: false }));
@@ -1019,7 +1814,8 @@ function makeExtraObject(x) {
 function disposeExtra(id) {
   var rec = X3[id]; if (!rec) return;
   if (rec.g.parent) rec.g.parent.remove(rec.g);
-  [rec.mesh.material, rec.halo && rec.halo.material, rec.edges.material, rec.edges.geometry].forEach(function (r) { if (r && r.dispose) r.dispose(); });
+  (Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material]).concat([rec.halo && rec.halo.material, rec.edges.material, rec.edges.geometry]).forEach(function (r) { if (r && r.map && r.map.dispose) r.map.dispose(); if (r && r.dispose) r.dispose(); });
+  if (rec.rig && rec.mesh.geometry && rec.mesh.geometry.dispose) rec.mesh.geometry.dispose();
   delete X3[id]; delete PART[id];
 }
 function attachParent(x) {
@@ -1047,25 +1843,27 @@ function applyExtras() {
   var list = proj.extras; if (!list || !list.length) return;
   list.forEach(function (x) {
     var rec = X3[x.id]; if (!rec) return;
-    var v = poseAtCursor(x.id, true), a = v.a == null ? 0 : v.a, s = v.s || x.rest.s, mat = rec.mesh.material;
+    var v = poseAtCursor(x.id, true), a = v.a == null ? 0 : v.a, s = v.s || x.rest.s, mats = Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material];
     rec.g.visible = !muted[x.id];
     rec.g.quaternion.copy(v.q); rec.g.position.set(v.p[0], v.p[1], v.p[2]);
-    rec.mesh.scale.set(s[0], s[1], s[2]);
+    if (rec.rig) rec.mesh.scale.set(1, 1, 1); else rec.mesh.scale.set(s[0], s[1], s[2]);
     rec.mesh.visible = a < 0.999;
     if (rec.col !== x.color) {
-      rec.col = x.color; if (mat.color && mat.color.set) mat.color.set(x.color);
+      rec.col = x.color; mats.forEach(function (m) { if (!(m.userData && m.userData.face === true) && m.color && m.color.set) m.color.set(x.color); });
       if (rec.halo && rec.halo.material.color && rec.halo.material.color.set) rec.halo.material.color.set(x.color);
     }
     var op = 1 - a;
-    if (x.mat === 'plastic') { mat.opacity = op; mat.transparent = a > 0.001; }
-    else if (x.mat === 'glass') mat.opacity = 0.5 * op;
-    else mat.opacity = op;
+    mats.forEach(function (mat) {
+      if (x.mat === 'plastic') { mat.opacity = op; mat.transparent = a > 0.001; }
+      else if (x.mat === 'glass') mat.opacity = 0.5 * op;
+      else mat.opacity = op;
+    });
     if (rec.halo) { rec.halo.visible = a < 0.999; rec.halo.material.opacity = 0.25 * op; }
   });
 }
 function pickMeshes() {
   var a = PARTS.map(function (p) { return p.mesh; });
-  (proj.extras || []).forEach(function (x) { var r = X3[x.id]; if (r && r.g.visible && r.mesh.visible) a.push(r.mesh); });
+  (proj.extras || []).forEach(function (x) { var r = X3[x.id]; if (r && r.g.visible && r.mesh.visible && !exHidden(x.id)) a.push(r.mesh); });
   return a;
 }
 function extraEdgesOff() {
@@ -1144,6 +1942,7 @@ function addExtra(kind, key) {
 }
 function duplicateExtra(id) {
   var x = exOf(id); if (!x) return;
+  if (x.kind === 'rig') { duplicateRig(x.rig); return; }
   if (playing) pause(); pushHist();
   var nid = nextExId(), c = JSON.parse(JSON.stringify(x)), d = x.attach === 'World' ? [-1.5, 0, 0] : [0.6, 0, 0];
   c.id = nid; c.name = uniqueExName(x.name);
@@ -1154,6 +1953,7 @@ function duplicateExtra(id) {
 }
 function deleteExtra(id) {
   var x = exOf(id); if (!x) return;
+  if (x.kind === 'rig') { deleteRig(x.rig); return; }
   if (playing) pause(); pushHist();
   proj.extras.slice().forEach(function (c) { if (c.attach === id) reattachExtra(c, x.attach); });
   (proj.tracks[id] || []).forEach(function (k) { selKeys.delete(k); });
@@ -1165,6 +1965,7 @@ function deleteExtra(id) {
 /* the pin tool and the P/W switch: a part with a W lets go of what it follows and stays in the world */
 function setExtraWorld(id, on) {
   var x = exOf(id); if (!x) return;
+  if (x.kind === 'rig') { toast('Parts of a rig stay joined to their rig. Pin things you added instead.'); return; }
   if (on && x.attach === 'World') return;
   if (!on && x.attach !== 'World') return;
   if (playing) pause(); pushHist();
@@ -1174,7 +1975,7 @@ function setExtraWorld(id, on) {
   toast(x.name + (on ? ': in the world. It stays put when the rig moves.' : ': now follows ' + attachLabel(x.attach)));
 }
 function setExtraAttach(id, target) {
-  var x = exOf(id); if (!x || x.attach === target || target === id || exIsUnder(target, id)) return;
+  var x = exOf(id); if (x && x.kind === 'rig') return; if (!x || x.attach === target || target === id || exIsUnder(target, id)) return;
   if (playing) pause(); pushHist();
   reattachExtra(x, target);
   syncExtras(); buildTracks(); applyPose(); refreshInspector(); needTL = true; markDirty();
@@ -1199,6 +2000,134 @@ function scaleByDrag(d, dx, dy) {
   });
 }
 
+
+/* ---------- more rigs: R6 or R15 characters you add next to the first one.
+   Every part is an extra with kind 'rig': it has its own track, keys and gizmo, and follows its parent joint. ---------- */
+var RIG_MAX = 12, RIG_BODY = '#5f7089', RIG_SKIN = '#bccde0';
+/* part: [name, parent index (-1 = root), joint inside the parent's joint frame, mesh centre from its own joint, size] */
+var RIG_TYPES = {
+  R6: { y: 3, note: 'The classic blocky rig: torso, head, two arms, two legs.', parts: [
+    ['Torso', -1, [0, 0, 0], [0, 0, 0], [2, 2, 1]],
+    ['Right Arm', 0, [1, 0.5, 0], [0.5, -0.5, 0], [1, 2, 1]],
+    ['Right Leg', 0, [1, -1, 0], [-0.5, -1, 0], [1, 2, 1]],
+    ['Head', 0, [0, 1, 0], [0, 0.625, 0], [1.25, 1.25, 1.25]],
+    ['Left Arm', 0, [-1, 0.5, 0], [-0.5, -0.5, 0], [1, 2, 1]],
+    ['Left Leg', 0, [-1, -1, 0], [0.5, -1, 0], [1, 2, 1]]] },
+  R15: { y: 2.9, note: 'The jointed rig: elbows, wrists, knees and ankles bend on their own.', parts: [
+    ['LowerTorso', -1, [0, 0, 0], [0, 0, 0], [2, 0.4, 1]],
+    ['UpperTorso', 0, [0, 0.2, 0], [0, 0.8, 0], [2, 1.6, 1]],
+    ['Head', 1, [0, 1.6, 0], [0, 0.6, 0], [1.2, 1.2, 1.2]],
+    ['RightUpperArm', 1, [1.5, 1.4, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['RightLowerArm', 3, [0, -1.2, 0], [0, -0.55, 0], [1, 1.1, 1]],
+    ['RightHand', 4, [0, -1.1, 0], [0, -0.15, 0], [1, 0.3, 1]],
+    ['LeftUpperArm', 1, [-1.5, 1.4, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['LeftLowerArm', 6, [0, -1.2, 0], [0, -0.55, 0], [1, 1.1, 1]],
+    ['LeftHand', 7, [0, -1.1, 0], [0, -0.15, 0], [1, 0.3, 1]],
+    ['RightUpperLeg', 0, [0.5, -0.2, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['RightLowerLeg', 9, [0, -1.2, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['RightFoot', 10, [0, -1.2, 0], [0, -0.15, 0], [1, 0.3, 1]],
+    ['LeftUpperLeg', 0, [-0.5, -0.2, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['LeftLowerLeg', 12, [0, -1.2, 0], [0, -0.6, 0], [1, 1.2, 1]],
+    ['LeftFoot', 13, [0, -1.2, 0], [0, -0.15, 0], [1, 0.3, 1]]] }
+};
+function rigRoot(rid) { var a = proj.extras || []; for (var i = 0; i < a.length; i++) if (a[i].rig === rid && a[i].root) return a[i]; return null; }
+function rigIds() { return (proj.extras || []).filter(function (x) { return x.kind === 'rig' && x.root; }).map(function (x) { return x.rig; }); }
+function rigParts(rid) { return (proj.extras || []).filter(function (x) { return x.kind === 'rig' && x.rig === rid; }); }
+function rigLabel(x) { var r = rigRoot(x.rig); return (r ? r.rigName : 'Rig') + ' · ' + x.name; }
+function ownerRig(x) { var n = 0; while (x && n++ < 80) { if (x.kind === 'rig') return x.rig; x = exOf(x.attach); } return null; }
+function exHidden(id) { var n = 0; while (id && n++ < 80) { if (muted[id]) return true; var e = exOf(id); if (!e) return false; id = e.attach; } return false; }
+function nextRigId() { var n = 1; while (rigRoot('r' + n) || exOf('r' + n + '_0')) n++; return 'r' + n; }
+function freeRigName(v, selfRid) {
+  v = String(v || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 20);
+  if (!v) v = 'Rig';
+  var taken = rigIds().filter(function (r) { return r !== selfRid; }).map(function (r) { return rigRoot(r).rigName.toLowerCase(); });
+  if (taken.indexOf(v.toLowerCase()) < 0) return v;
+  var base = v.replace(/\s+\d+$/, '').slice(0, 17) || 'Rig', n = 2;
+  while (taken.indexOf((base + ' ' + n).toLowerCase()) >= 0) n++;
+  return base + ' ' + n;
+}
+function rigSpot() {
+  var xs = [0]; rigIds().forEach(function (r) { xs.push(rigRoot(r).rest.p[0]); });
+  var c = [5, 10, 15, 20, 25, 30, -5.5, -11, -16.5, -22, -27.5, -33, 36, 41];
+  for (var i = 0; i < c.length; i++) if (xs.every(function (t) { return Math.abs(t - c[i]) > 3; })) return [c[i], 0];
+  return [45 + rigIds().length, 0];
+}
+function makeRigObject(x) {
+  var s = x.rest.s, head = x.name === 'Head', g = new THREE.Group(), mats = [], f;
+  for (f = 0; f < 6; f++) mats.push(new THREE.MeshStandardMaterial({ color: new THREE.Color(x.color), roughness: 0.78, metalness: 0 }));
+  if (head) { mats[5] = new THREE.MeshStandardMaterial({ map: faceCanvasTex(), roughness: 0.78, metalness: 0 }); mats[5].userData.face = true; }
+  var rad = Math.min(head ? 0.3 : 0.12, Math.min(s[0], s[1], s[2]) / 2 - 0.02);
+  var mesh = new THREE.Mesh(roundedBox(s[0], s[1], s[2], rad), mats);
+  mesh.position.set(x.off[0], x.off[1], x.off[2]); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.part = x.id; g.add(mesh);
+  var edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s[0], s[1], s[2])), new THREE.LineBasicMaterial({ color: 0xb9a4ff, depthTest: false }));
+  edges.visible = false; edges.renderOrder = 5; mesh.add(edges);
+  return { g: g, mesh: mesh, edges: edges, halo: null, rig: true, sig: exSig(x), col: null,
+           part: { id: x.id, extra: true, g: g, mesh: mesh, edges: edges, size: s.slice(), pivot: [0, 0, 0], off: x.off.slice() } };
+}
+function addRig(type, name) {
+  var T = RIG_TYPES[type]; if (!T) return null;
+  if (rigIds().length >= RIG_MAX) { toast('One animation holds up to ' + RIG_MAX + ' added rigs.'); return null; }
+  if (playing) pause(); roundCur(); pushHist();
+  if (!proj.extras) proj.extras = [];
+  var rid = nextRigId(), nm = freeRigName(name || (type + ' rig'), null), pos = rigSpot(), ids = [];
+  T.parts.forEach(function (d, i) {
+    var id = rid + '_' + i, rp = d[1] < 0 ? [pos[0], T.y, pos[1]] : d[2].slice();
+    var x = { id: id, name: d[0], kind: 'rig', shape: 'rpart', color: /Torso/.test(d[0]) ? RIG_BODY : RIG_SKIN, mat: 'plastic', attach: d[1] < 0 ? 'World' : ids[d[1]],
+              rest: { r: [0, 0, 0], p: rp, s: d[4].slice(), a: 0 }, rig: rid, off: d[3].slice() };
+    if (i === 0) { x.root = true; x.rigType = type; x.rigName = nm; }
+    ids.push(id); proj.extras.push(x); proj.tracks[id] = [mkKey(0, [0, 0, 0], rp, 'linear', d[4], 0)];
+  });
+  selKeys.clear(); selEvent = null; clearScratch(); collapsed['rig:' + rid] = false;
+  syncExtras(); buildTracks(); selectPart(ids[0]); applyPose(); needTL = true; markDirty();
+  toast('Added ' + nm + ' (' + type + '). It stands next to the other rigs and has its own rows on the timeline.');
+  return rid;
+}
+function deleteRig(rid) {
+  var root = rigRoot(rid); if (!root) return;
+  if (playing) pause(); pushHist();
+  var mine = rigParts(rid).map(function (x) { return x.id; });
+  proj.extras.slice().forEach(function (c) { if (c.kind !== 'rig' && mine.indexOf(c.attach) >= 0) reattachExtra(c, 'World'); });
+  mine.forEach(function (id) { (proj.tracks[id] || []).forEach(function (k) { selKeys.delete(k); }); delete proj.tracks[id]; delete muted[id]; delete scratch[id]; });
+  proj.extras = proj.extras.filter(function (e) { return e.rig !== rid || e.kind !== 'rig'; });
+  delete collapsed['rig:' + rid];
+  if (mine.indexOf(sel) >= 0) sel = 'Torso';
+  syncExtras(); buildTracks(); applyPose(); refreshInspector(); needTL = true; markDirty(); syncEase(); toast('Deleted ' + root.rigName);
+}
+function renameRig(rid, v) {
+  var root = rigRoot(rid); if (!root) return;
+  var nv = freeRigName(v, rid); if (nv === root.rigName) return;
+  if (playing) pause(); pushHist();
+  root.rigName = nv; buildTracks(); refreshInspector(); needTL = true; markDirty();
+}
+function duplicateRig(rid) {
+  var root = rigRoot(rid); if (!root) return;
+  if (rigIds().length >= RIG_MAX) { toast('One animation holds up to ' + RIG_MAX + ' added rigs.'); return; }
+  if (playing) pause(); pushHist();
+  var nid = nextRigId(), pos = rigSpot(), dx = pos[0] - root.rest.p[0], dz = pos[1] - root.rest.p[2], map = {}, src = rigParts(rid), first = null;
+  src.forEach(function (x, i) { map[x.id] = nid + '_' + i; });
+  src.forEach(function (x) {
+    var c = JSON.parse(JSON.stringify(x)), isRoot = !!x.root;
+    c.id = map[x.id]; c.rig = nid; c.attach = isRoot ? 'World' : (map[x.attach] || 'World');
+    var ks = JSON.parse(JSON.stringify(proj.tracks[x.id] || []));
+    if (isRoot) { c.rest.p = [c.rest.p[0] + dx, c.rest.p[1], c.rest.p[2] + dz]; c.rigName = freeRigName(root.rigName + ' 2', null); ks.forEach(function (k) { k.p = [k.p[0] + dx, k.p[1], k.p[2] + dz]; }); first = c.id; }
+    proj.extras.push(c); proj.tracks[c.id] = ks;
+  });
+  selKeys.clear(); clearScratch(); collapsed['rig:' + nid] = false;
+  syncExtras(); buildTracks(); selectPart(first); applyPose(); needTL = true; markDirty(); toast('Copied to ' + rigRoot(nid).rigName);
+}
+function keyRig(rid) {
+  if (playing) pause(); roundCur(); pushHist();
+  var f = Math.round(cur);
+  rigParts(rid).forEach(function (x) { var v = evalTrack(x.id, f, true); setKey(x.id, f, v.r.slice(), v.p.slice(), v.s && v.s.slice(), v.a); });
+  applyPose(); refreshInspector(); needTL = true; markDirty();
+}
+function resetRig(rid) {
+  if (playing) pause(); roundCur(); pushHist();
+  rigParts(rid).forEach(function (x) { resetTrackAt(x.id, Math.round(cur)); });
+  applyPose(); refreshInspector(); needTL = true; markDirty();
+}
+function canScale(id) { var x = exOf(id); return !!x && x.kind !== 'rig'; }
+
 /* ---- loading: read the extras of a saved or imported animation, and fix anything odd ---- */
 function normKeys(src, rest) {
   var ks = src.map(function (k) {
@@ -1211,22 +2140,34 @@ function normKeys(src, rest) {
   return out;
 }
 function normExtras(o, P) {
-  var seen = {}, maxT = 0;
+  var seen = {}, maxT = 0, roots = {}, nRig = 0, nOther = 0;
   if (!Array.isArray(o.extras)) return 0;
-  o.extras.slice(0, 80).forEach(function (e) {
+  o.extras.slice(0, 400).forEach(function (e) {
     if (!e || typeof e !== 'object') return;
+    if (e.kind === 'rig' ? ++nRig > 180 : ++nOther > 80) return;
     var id = String(e.id == null ? '' : e.id);
     if (!/^[A-Za-z][\w-]{0,15}$/.test(id) || seen[id] || ORDER.indexOf(id) >= 0 || id === 'World') return;
-    var kind = e.kind === 'fx' ? 'fx' : 'part', rr = (e.rest && typeof e.rest === 'object') ? e.rest : {};
+    var kind = e.kind === 'fx' ? 'fx' : e.kind === 'rig' ? 'rig' : 'part', rigId = '', rr = (e.rest && typeof e.rest === 'object') ? e.rest : {};
     var r0 = Array.isArray(rr.r) ? rr.r : [0, 0, 0], p0 = Array.isArray(rr.p) ? rr.p : [0, 3, -2], s0 = Array.isArray(rr.s) ? rr.s : [1, 1, 1];
-    var x = { id: id, name: String(e.name || 'Part').slice(0, 24), kind: kind, shape: EX_SHAPES[e.shape] ? e.shape : 'block',
-              color: /^#[0-9a-fA-F]{6}$/.test(String(e.color)) ? e.color : '#d9a05b', mat: EX_MATS[e.mat] ? e.mat : (kind === 'fx' ? 'neon' : 'plastic'),
+    if (kind === 'rig') { rigId = String(e.rig == null ? '' : e.rig); if (!/^[A-Za-z][\w-]{0,15}$/.test(rigId) || !Array.isArray(e.off)) return; }
+    var x = { id: id, name: String(e.name || 'Part').slice(0, 24), kind: kind, shape: kind === 'rig' ? 'rpart' : (EX_SHAPES[e.shape] && e.shape !== 'rpart' ? e.shape : 'block'),
+              color: /^#[0-9a-fA-F]{6}$/.test(String(e.color)) ? e.color : '#d9a05b', mat: kind === 'rig' ? 'plastic' : (EX_MATS[e.mat] ? e.mat : (kind === 'fx' ? 'neon' : 'plastic')),
               attach: String(e.attach || 'World'),
               rest: { r: [num(r0[0], 0), num(r0[1], 0), num(r0[2], 0)], p: [num(p0[0], 0), num(p0[1], 0), num(p0[2], 0)], s: [clampSize(num(s0[0], 1)), clampSize(num(s0[1], 1)), clampSize(num(s0[2], 1))], a: clamp01(num(rr.a, 0)) } };
     if (e.home != null) x.home = String(e.home);
+    if (kind === 'rig') {
+      x.rig = rigId; x.off = [num(e.off[0], 0), num(e.off[1], 0), num(e.off[2], 0)];
+      if (e.root === true && !roots[rigId]) { roots[rigId] = true; x.root = true; x.attach = 'World'; x.rigType = e.rigType === 'R15' ? 'R15' : 'R6'; x.rigName = String(e.rigName || 'Rig').replace(/[\r\n]+/g, ' ').slice(0, 20); }
+    }
     if (UNIFORM[x.shape]) x.rest.s = [x.rest.s[0], x.rest.s[0], x.rest.s[0]];
     seen[id] = true; P.extras.push(x);
   });
+  (function () {
+    var byId = {}; P.extras.forEach(function (x) { byId[x.id] = x; });
+    function reaches(x) { var n = 0, c = x; while (c && !c.root && n++ < 40) { var p = byId[c.attach]; c = (p && p.kind === 'rig' && p.rig === c.rig) ? p : null; } return !!c && !!c.root; }
+    P.extras = P.extras.filter(function (x) { return x.kind !== 'rig' || reaches(x); });
+    seen = {}; P.extras.forEach(function (x) { seen[x.id] = true; });
+  })();
   P.extras.forEach(function (x) {
     var ok = x.attach === 'World' || ORDER.indexOf(x.attach) >= 0 || (seen[x.attach] && x.attach !== x.id);
     if (!ok) x.attach = 'World';
@@ -1249,7 +2190,7 @@ function snapshot() { return JSON.stringify(proj); }
 function pushHist() { hist.push(snapshot()); if (hist.length > 120) hist.shift(); redoStack.length = 0; }
 function beginEdit() { if (!editing) { pushHist(); editing = true; } }
 function endEdit() { editing = false; }
-function restore(str) { proj = JSON.parse(str); if (!proj.extras) proj.extras = []; syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); syncHeader(); fitTimeline(); setCur(Math.min(cur, proj.length)); markDirty(); }
+function restore(str) { proj = JSON.parse(str); proj.env = envState; if (!proj.extras) proj.extras = []; syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); syncHeader(); fitTimeline(); setCur(Math.min(cur, proj.length)); markDirty(); }
 function undo() { if (!hist.length) { toast('Nothing to undo'); return; } redoStack.push(snapshot()); restore(hist.pop()); toast('Undo'); }
 function redo() { if (!redoStack.length) { toast('Nothing to redo'); return; } hist.push(snapshot()); restore(redoStack.pop()); toast('Redo'); }
 document.addEventListener('pointerup', endEdit);
@@ -1267,7 +2208,7 @@ function loadLocal(silent) {
   catch (e) { if (!silent) toast('Could not read the saved animation'); return false; }
 }
 function markDirty() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { saveLocal(true); }, 700); }
-function afterLoad() { syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); cur = 0; syncHeader(); fitTimeline(); setCur(0); needTL = true; }
+function afterLoad() { syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); cur = 0; syncHeader(); fitTimeline(); setCur(0); needTL = true; envAdopt(); }
 
 /* ---------- toast / modal ---------- */
 var toastTimer = 0;
@@ -1299,7 +2240,7 @@ function saveFile(name, text) {
 function safeName() { return (proj.name || 'animation').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'animation'; }
 
 function exportJSON() {
-  var text = JSON.stringify({ format: 'umbra-animator', version: 2, rig: 'R6', name: proj.name, fps: proj.fps, length: proj.length, loop: proj.loop, world: proj.world || {}, extras: proj.extras || [], priority: proj.priority, events: proj.events, rangeA: proj.rangeA, rangeB: proj.rangeB, tracks: proj.tracks }, null, 1);
+  var text = JSON.stringify({ format: 'umbra-animator', version: 2, rig: 'R6', name: proj.name, fps: proj.fps, length: proj.length, loop: proj.loop, world: proj.world || {}, extras: proj.extras || [], priority: proj.priority, events: proj.events, rangeA: proj.rangeA, rangeB: proj.rangeB, env: envNorm(envState), tracks: proj.tracks }, null, 1);
   openModal({ title: 'Export JSON', hint: 'Save this file to keep your animation, then bring it back with File > Import JSON.', text: text, readonly: true,
     buttons: [{ label: 'Copy', fn: function () { copyText(text); } }, { label: 'Download .json', fn: function () { saveFile(safeName() + '.json', text); } }] });
 }
@@ -1320,13 +2261,14 @@ function luaStr(t) { return '"' + String(t == null ? '' : t).replace(/\\/g, '\\\
 function fnum(n) { var v = Math.round(n * 10000) / 10000; return String(v === 0 ? 0 : v); }
 function buildLuau() {
   var frames = {};
-  TIDS().forEach(function (id) { proj.tracks[id].forEach(function (k) { frames[k.t] = true; }); });
+  ORDER.concat(ownedExtras(null).map(function (x) { return x.id; })).forEach(function (id) { proj.tracks[id].forEach(function (k) { frames[k.t] = true; }); });
   proj.events.forEach(function (ev) { frames[ev.t] = true; });
   var list = Object.keys(frames).map(Number).sort(function (a, b) { return a - b; });
   var L = [];
   L.push('-- ' + proj.name.replace(/[\r\n]/g, ' ') + ' (R6) generated by Umbra Animator');
   L.push('-- Run in the Studio command bar (View > Command Bar). It creates a KeyframeSequence in Workspace and selects it.');
-  exLuauNotes().forEach(function (t) { L.push(t); });
+  if (rigIds().length) L.push('-- This animation also has ' + rigIds().length + ' added rig' + (rigIds().length === 1 ? '' : 's') + '. Each one has its own script, so this one animates the first rig only.');
+  exLuauNotes(null).forEach(function (t) { L.push(t); });
   evLuauNotes().forEach(function (t) { L.push(t); });
   L.push('local C0 = {');
   L.push('  ["HumanoidRootPart"] = CFrame.new(),');
@@ -1353,7 +2295,7 @@ function buildLuau() {
   L.push('  pose.Parent = parent');
   L.push('  return pose');
   L.push('end');
-  if ((proj.extras || []).length) exLuauHelper().forEach(function (t) { L.push(t); });
+  if (ownedExtras(null).length) exLuauHelper().forEach(function (t) { L.push(t); });
   list.forEach(function (f) {
     L.push('do');
     L.push('  local k = K(' + fnum(f / proj.fps) + ')');
@@ -1373,7 +2315,7 @@ function buildLuau() {
       var b = EASES[k ? k.e : 'linear'].rb;
       L.push('  P(torso, "' + id + '", ' + r.map(fnum).join(',') + ', ' + pp.map(fnum).join(',') + ', "' + b[0] + '","' + b[1] + '", 1)');
     });
-    exLuauFrame(f, L);
+    exLuauFrame(f, L, null);
     proj.events.forEach(function (ev) {
       if (ev.t !== f) return;
       L.push('  do local m = Instance.new("KeyframeMarker") m.Name = ' + luaStr(ev.name) + ' m.Value = ' + luaStr(ev.value || '') + ' m.Parent = k end');
@@ -1384,10 +2326,76 @@ function buildLuau() {
   L.push('game:GetService("Selection"):Set({seq})');
   return L.join('\n');
 }
+/* one script for each rig you added: R6 uses the same joint turns as the first rig, R15 uses plain joint names */
+function buildRigLuau(rid) {
+  var root = rigRoot(rid), parts = rigParts(rid), props = ownedExtras(rid), r6 = root.rigType === 'R6', nm = root.rigName.replace(/[\r\n]/g, ' ');
+  var frames = {}, kids = {};
+  parts.concat(props).forEach(function (x) { (proj.tracks[x.id] || []).forEach(function (k) { frames[k.t] = true; }); });
+  var list = Object.keys(frames).map(Number).sort(function (a, b) { return a - b; });
+  parts.forEach(function (x) { if (!x.root) (kids[x.attach] = kids[x.attach] || []).push(x); });
+  var L = [];
+  L.push('-- ' + proj.name.replace(/[\r\n]/g, ' ') + ': ' + nm + ' (' + root.rigType + ') generated by Umbra Animator');
+  L.push('-- Run in the Studio command bar (View > Command Bar). It creates a KeyframeSequence for the rig "' + nm + '" only, and selects it.');
+  L.push('-- Use it on an ' + root.rigType + ' rig. Events (markers) are in the main script.');
+  exLuauNotes(rid).forEach(function (t) { L.push(t); });
+  if (r6) {
+    L.push('local C0 = {');
+    L.push('  ["Torso"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
+    L.push('  ["Head"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
+    L.push('  ["Right Arm"] = CFrame.new(0,0,0, 0,0,1, 0,1,0, -1,0,0),');
+    L.push('  ["Right Leg"] = CFrame.new(0,0,0, 0,0,1, 0,1,0, -1,0,0),');
+    L.push('  ["Left Arm"] = CFrame.new(0,0,0, 0,0,-1, 0,1,0, 1,0,0),');
+    L.push('  ["Left Leg"] = CFrame.new(0,0,0, 0,0,-1, 0,1,0, 1,0,0),');
+    L.push('}');
+  } else L.push('local C0 = {} -- R15 joints keep their default C0 and C1, so poses are plain turns and moves');
+  L.push('local seq = Instance.new("KeyframeSequence")');
+  L.push('seq.Name = "' + (proj.name + ' ' + nm).replace(/[^\w \-]/g, '') + '"');
+  L.push('seq.Loop = ' + (proj.loop ? 'true' : 'false'));
+  L.push('seq.Priority = Enum.AnimationPriority.' + (PRIOS.indexOf(proj.priority) >= 0 ? proj.priority : 'Action'));
+  L.push('local function K(t) local k = Instance.new("Keyframe") k.Time = t k.Parent = seq return k end');
+  L.push('local function P(parent, name, rx,ry,rz, px,py,pz, style, dir, weight)');
+  L.push('  local pose = Instance.new("Pose")');
+  L.push('  pose.Name = name');
+  L.push('  local c0 = C0[name] or CFrame.new()');
+  L.push('  pose.CFrame = c0:Inverse() * CFrame.new(px,py,pz) * CFrame.fromEulerAnglesXYZ(math.rad(rx), math.rad(ry), math.rad(rz)) * c0');
+  L.push('  pose.EasingStyle = Enum.PoseEasingStyle[style]');
+  L.push('  pose.EasingDirection = Enum.PoseEasingDirection[dir]');
+  L.push('  pose.Weight = weight');
+  L.push('  pose.Parent = parent');
+  L.push('  return pose');
+  L.push('end');
+  if (props.length) exLuauHelper().forEach(function (t) { L.push(t); });
+  function below(x, f) { return (kids[x.id] || []).some(function (c) { return !!keyAtFrame(c.id, f) || below(c, f); }); }
+  list.forEach(function (f) {
+    L.push('do');
+    L.push('  local k = K(' + fnum(f / proj.fps) + ')');
+    L.push('  local root = P(k, "HumanoidRootPart", 0,0,0, 0,0,0, "Linear","Out", 0)');
+    (function walk(x, pv) {
+      var k = keyAtFrame(x.id, f);
+      if (!k && !x.root && !below(x, f)) return;
+      var r = k ? k.r : [0, 0, 0], pp = k ? [k.p[0] - x.rest.p[0], k.p[1] - x.rest.p[1], k.p[2] - x.rest.p[2]] : [0, 0, 0], b = EASES[k ? k.e : 'linear'].rb, v = 'j' + parts.indexOf(x);
+      L.push('  local ' + v + ' = P(' + pv + ', ' + luaStr(x.name) + ', ' + r.map(fnum).join(',') + ', ' + pp.map(fnum).join(',') + ', "' + b[0] + '","' + b[1] + '", ' + (k ? 1 : 0) + ')');
+      (kids[x.id] || []).forEach(function (c) { walk(c, v); });
+    })(root, 'root');
+    exLuauFrame(f, L, rid);
+    L.push('end');
+  });
+  L.push('seq.Parent = workspace');
+  L.push('game:GetService("Selection"):Set({seq})');
+  return L.join('\n');
+}
+function luauScripts() {
+  var out = [{ label: 'First rig (R6)', text: buildLuau() }];
+  rigIds().forEach(function (rid) { var r = rigRoot(rid); out.push({ label: r.rigName + ' (' + r.rigType + ')', text: buildRigLuau(rid) }); });
+  return out;
+}
 function exportLuau() {
-  var text = buildLuau();
-  openModal({ title: 'Export Roblox Luau', hint: 'Paste into the Studio command bar and run. Then load the KeyframeSequence from the Animation Editor’s import option. I haven’t been able to test this inside Studio, so check the first export on a copy of your rig.', text: text, readonly: true,
-    buttons: [{ label: 'Copy', fn: function () { copyText(text); } }, { label: 'Download .txt', fn: function () { saveFile(safeName() + '.txt', text); } }] });
+  var sc = luauScripts(), text, multi = sc.length > 1;
+  if (!multi) text = sc[0].text;
+  else text = sc.map(function (q, i) { return '-- ============ SCRIPT ' + (i + 1) + ' OF ' + sc.length + ': ' + q.label.replace(/[\r\n]/g, ' ') + ' ============\ndo\n' + q.text + '\nend'; }).join('\n\n');
+  var btns = [{ label: multi ? 'Copy all' : 'Copy', fn: function () { copyText(text); } }, { label: 'Download .txt', fn: function () { saveFile(safeName() + '.txt', text); } }];
+  if (multi) sc.forEach(function (q) { btns.push({ label: 'Copy: ' + q.label.slice(0, 16), fn: function () { copyText(q.text); } }); });
+  openModal({ title: 'Export Roblox Luau', hint: (multi ? 'One script per rig (' + sc.length + '). Copy all runs them together, or copy one rig at a time. ' : '') + 'Paste into the Studio command bar and run. Then load the KeyframeSequence from the Animation Editor’s import option. I haven’t been able to test this inside Studio, so check the first export on a copy of your rig.', text: text, readonly: true, buttons: btns });
 }
 
 /* ---------- editing actions ---------- */
@@ -1467,20 +2475,20 @@ function buildInspector() {
 function setField(group, idx, v) {
   editPose(sel, function (o) {
     if (group === 'rot') o.r[idx] = v;
-    else if (group === 'pos') o.p[idx] = v;
+    else if (group === 'pos') { var rx = exOf(sel); o.p[idx] = v + (rx && rx.kind === 'rig' ? rx.rest.p[idx] : 0); }
     else if (group === 'size') { if (!o.s) return; var x = exOf(sel), nv = clampSize(v); if (x && UNIFORM[x.shape]) o.s = [nv, nv, nv]; else o.s[idx] = nv; }
     else if (group === 'alpha') o.a = clamp01(v);
   });
 }
 function refreshInspector() {
   var xx = exOf(sel);
-  $('#selname').textContent = (xx ? xx.name : sel).toUpperCase();
+  $('#selname').textContent = (xx ? attachLabel(sel) : sel).toUpperCase();
   var isRoot = true;
-  $('#sec-pos').hidden = false; $('#sec-size').hidden = !xx; $('#sec-alpha').hidden = !xx;
+  $('#sec-pos').hidden = false; var xr = !!xx && xx.kind === 'rig'; $('#sec-size').hidden = !xx || xr; $('#sec-alpha').hidden = !xx;
   var v = poseAtCursor(sel, true);
   rows.forEach(function (o) {
-    o.row.hidden = (o.group === 'pos' && !isRoot) || ((o.group === 'size' || o.group === 'alpha') && !xx);
-    var val = o.group === 'rot' ? v.r[o.idx] : o.group === 'pos' ? v.p[o.idx] : o.group === 'size' ? (v.s ? v.s[o.idx] : 0) : (v.a || 0);
+    o.row.hidden = (o.group === 'pos' && !isRoot) || (o.group === 'size' && (!xx || xr)) || (o.group === 'alpha' && !xx);
+    var val = o.group === 'rot' ? v.r[o.idx] : o.group === 'pos' ? v.p[o.idx] - (xr ? xx.rest.p[o.idx] : 0) : o.group === 'size' ? (v.s ? v.s[o.idx] : 0) : (v.a || 0);
     val = Math.round(val * 100) / 100;
     if (o.group === 'pos') { var lim = xx ? 40 : 12; if (o.r.max !== String(lim)) { o.r.min = -lim; o.r.max = lim; o.n.min = -lim; o.n.max = lim; } }
     if (document.activeElement !== o.r) o.r.value = val;
@@ -1495,7 +2503,7 @@ function selectPart(id) {
   PARTS.forEach(function (P) { P.edges.visible = (P.id === id); });
   (proj.extras || []).forEach(function (x) { var r = X3[x.id]; if (r) r.edges.visible = (x.id === id); });
   document.querySelectorAll('#tracks .row').forEach(function (r) { r.classList.toggle('sel', r.dataset.id === id); });
-  if (gizmoMode === 'scale' && !isExtra(id)) { gizmoMode = 'move'; updateGizmoButton(); }
+  if (gizmoMode === 'scale' && !canScale(id)) { gizmoMode = 'move'; updateGizmoButton(); }
   refreshInspector(); updateGizmo(); needTL = true; needsRender = true; if (curvesOpen()) buildCurveHead();
   showRow(id);
 }
@@ -1542,6 +2550,7 @@ var IC = {
   next: '<svg viewBox="0 0 16 16"><polygon points="9,3 14.5,8 9,13"/><polygon points="4,4.5 6.8,8 4,11.5 1.2,8"/></svg>',
   last: '<svg viewBox="0 0 16 16"><polygon points="2,3 11,8 2,13"/><rect x="12" y="3" width="2" height="10"/></svg>'
 };
+IC.map = ico('<rect x="1.8" y="2.4" width="12.4" height="11.2" rx="2"' + S2 + '/><circle cx="10.6" cy="6" r="1.5" fill="currentColor"/><path d="M2.4 12.6l3.6-4.4 2.4 2.6 1.8-1.8 3.8 3.6"' + S2 + '/>');
 var ICON = IC;
 function fillIcons() {
   document.querySelectorAll('[data-ic]').forEach(function (b) { b.innerHTML = IC[b.dataset.ic] || ''; });
@@ -1560,6 +2569,7 @@ IC.shock = ico('<ellipse cx="8" cy="9.6" rx="6.4" ry="2.9"' + S2 + '/><ellipse c
 IC.slash = ico('<path d="M2.6 12.8C3.2 6.4 8 2.8 13.6 3c-3.8 1.4-6.4 4.6-7.6 9.8z" fill="currentColor"/>');
 IC.beam = ico('<path d="M2.6 13.4L13.4 2.6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>');
 IC.aura = ico('<ellipse cx="8" cy="8" rx="4.6" ry="6.4"' + S2 + '/><ellipse cx="8" cy="8" rx="1.9" ry="3" fill="currentColor"/>');
+IC.addrig = ico('<circle cx="6.2" cy="4.6" r="2.4" fill="currentColor"/><path d="M1.8 13c.3-2.9 1.9-4.3 4.4-4.3s4.1 1.4 4.4 4.3z" fill="currentColor"/><path d="M12.4 8.6v4.6M10.1 10.9h4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
 IC.addpart = ico('<path d="M6.6 1.8l4.8 2.7v5.2l-4.8 2.7-4.8-2.7V4.5z"' + S2 + '/><path d="M1.8 4.5l4.8 2.7 4.8-2.7M6.6 7.2v5.2"' + S2 + '/><path d="M12.4 9.6v4.6M10.1 11.9h4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>');
 /* event kinds */
 IC.evmark = ico('<path d="M4 14.2V2.2M4 3h8.2l-1.9 2.9 1.9 2.9H4"' + S2 + '/>');
@@ -1605,6 +2615,44 @@ function openAdd(kind) {
 $('#tAddPart').addEventListener('click', function (e) { e.stopPropagation(); openAdd('part'); });
 $('#tAddFx').addEventListener('click', function (e) { e.stopPropagation(); openAdd('fx'); });
 
+var rigPick = { type: 'R6', name: '' };
+function rigPop(box) {
+  popTitle(box, 'ADD A RIG');
+  box.appendChild(mk('div', 'note', 'Pick which kind of rig to add and give it a name. It stands next to the others and gets its own rows on the same timeline.'));
+  var g = mk('div', 'egrid');
+  ['R6', 'R15'].forEach(function (t) {
+    var b = mk('button', rigPick.type === t ? 'on' : ''); b.type = 'button'; b.id = 'rig-type-' + t; b.title = RIG_TYPES[t].note;
+    b.innerHTML = IC.person + '<span>' + t + ' \u00b7 ' + RIG_TYPES[t].parts.length + ' parts</span>';
+    b.addEventListener('click', function () { rigPick.type = t; refreshPop(); var n = $('#rigName'); if (n) n.focus(); });
+    g.appendChild(b);
+  });
+  box.appendChild(g);
+  box.appendChild(mk('div', 'note', RIG_TYPES[rigPick.type].note));
+  var inp = mk('input', 'rname'); inp.type = 'text'; inp.id = 'rigName'; inp.maxLength = 20; inp.value = rigPick.name; inp.placeholder = 'Name, like Hero or Villain'; inp.setAttribute('aria-label', 'Rig name');
+  inp.addEventListener('input', function () { rigPick.name = inp.value; });
+  function go() { var t = rigPick.type, n = inp.value; rigPick.name = ''; closePop(); addRig(t, n); }
+  inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); go(); } else if (e.key === 'Escape') closePop(); });
+  box.appendChild(inp);
+  var ad = mk('button', 'pb', 'ADD ' + rigPick.type + ' RIG'); ad.type = 'button'; ad.id = 'rigAdd'; ad.addEventListener('click', go); box.appendChild(ad);
+}
+function openAddRig() {
+  if ($('#dock').classList.contains('min')) toggleDock();
+  togglePop('add-rig', $('#tAddRig'), rigPop);
+  var n = $('#rigName'); if (n) n.focus();
+}
+$('#tAddRig').addEventListener('click', function (e) { e.stopPropagation(); openAddRig(); });
+function rigMenu(rid, anchor) {
+  var root = rigRoot(rid); if (!root) return;
+  openMenuFor(anchor, [
+    { l: 'Select ' + root.rigName, f: function () { selectPart(root.id); } },
+    { l: 'Key every part of this rig at the playhead', f: function () { keyRig(rid); } },
+    { l: 'Reset every part of this rig at the playhead', f: function () { resetRig(rid); } }, '-',
+    { l: 'Rename…', f: function () { selectPart(root.id); if ($('#inspector').classList.contains('collapsed')) $('#inspToggle').click(); var n = $('#xRig'); if (n) { n.focus(); n.select(); } } },
+    { l: 'Duplicate rig', f: function () { duplicateRig(rid); } },
+    { l: 'Delete rig', f: function () { deleteRig(rid); } }
+  ], true);
+}
+
 /* the follow menu: what a part is attached to */
 function attachMenu(id, anchor) {
   var x = exOf(id); if (!x) return;
@@ -1614,6 +2662,16 @@ function attachMenu(id, anchor) {
 }
 function extraTrackMenu(id, anchor) {
   var x = exOf(id);
+  if (x.kind === 'rig') {
+    openMenuFor(anchor, [
+      { l: 'Add keyframe at the playhead', f: function () { selectPart(id); addKey(); } },
+      { l: 'Reset at the playhead', f: function () { selectPart(id); resetPose(); } },
+      { l: 'Select every key on this track', f: function () { selectPart(id); selKeys.clear(); proj.tracks[id].forEach(function (k) { selKeys.add(k); }); needTL = true; syncEase(); } }, '-',
+      { l: 'Delete every key on this track', f: function () { clearTrack(id); } }, '-',
+      { l: 'Rig: ' + rigRoot(x.rig).rigName + '…', f: function () { rigMenu(x.rig, anchor); } }
+    ], true);
+    return;
+  }
   openMenuFor(anchor, [
     { l: 'Add keyframe at the playhead', f: function () { selectPart(id); addKey(); } },
     { l: 'Reset at the playhead', f: function () { selectPart(id); resetPose(); } },
@@ -1626,7 +2684,19 @@ function extraTrackMenu(id, anchor) {
 }
 
 /* tree rows */
+function buildRigGroupRow(r, rw) {
+  var root = rigRoot(rw.rig), key = rw.key;
+  r.classList.add('l1'); r.id = 'row-g-' + key.replace(':', '-'); r.dataset.group = key; r.dataset.rig = rw.rig;
+  spacer(r); r.appendChild(caretBtn(key, root.rigName));
+  r.appendChild(iconEl('person', 'person'));
+  r.appendChild(mk('span', 'nm', root.rigName.toUpperCase()));
+  r.appendChild(mk('span', 'tag', root.rigType));
+  r.appendChild(boneBtn(key, root.rigName));
+  var cb = enableBox('g-' + key, 'Show every part of ' + root.rigName + ' in the viewport'); cb.classList.add('gck'); r.appendChild(cb);
+  r.addEventListener('click', function () { selectPart(root.id); });
+}
 function buildGroupRow(r, rw) {
+  if (rw.rig) { buildRigGroupRow(r, rw); return; }
   var key = rw.key, fx = key === 'fx';
   r.classList.add('l1'); r.id = 'row-g-' + key; r.dataset.group = key;
   spacer(r); r.appendChild(caretBtn(key));
@@ -1641,6 +2711,14 @@ function buildExtraRow(r, rw) {
   var x = exOf(rw.id), id = x.id;
   r.dataset.id = id; r.classList.add('l2'); r.classList.add('xrow');
   spacer(r); spacer(r, 's16'); spacer(r, 's18');
+  if (x.kind === 'rig') {
+    r.appendChild(iconEl('person', 'rigic partic'));
+    r.appendChild(mk('span', 'nm', x.name.toUpperCase()));
+    r.appendChild(boneBtn(id, x.name));
+    var rc = enableBox(id, 'Show ' + x.name + ' in the viewport'); rc.classList.add('xck'); r.appendChild(rc);
+    r.addEventListener('click', function () { selectPart(id); });
+    return;
+  }
   r.appendChild(iconEl(x.kind === 'fx' ? 'spark' : 'cube', 'rigic ' + (x.kind === 'fx' ? 'fxic' : 'partic')));
   r.appendChild(mk('span', 'nm', x.name.toUpperCase()));
   var at = mk('button', 'atag', attachShort(x.attach)); at.type = 'button'; at.id = 'atag-' + id; at.dataset.id = id;
@@ -1653,14 +2731,15 @@ function buildExtraRow(r, rw) {
   r.addEventListener('click', function () { selectPart(id); });
 }
 function enableBox(id, title) {
-  var grp = id === 'g-parts' ? 'part' : id === 'g-fx' ? 'fx' : null;
+  var grp = id === 'g-parts' ? 'part' : id === 'g-fx' ? 'fx' : null, rg = id.indexOf('g-rig:') === 0 ? id.slice(6) : null;
   var cb = document.createElement('input'); cb.type = 'checkbox';
-  cb.checked = id === 'events' ? evShow : id === 'rig' ? ORDER.every(function (p) { return !muted[p]; }) : grp ? exList(grp).every(function (x) { return !muted[x.id]; }) : !muted[id];
+  cb.checked = rg ? rigParts(rg).every(function (x) { return !muted[x.id]; }) : id === 'events' ? evShow : id === 'rig' ? ORDER.every(function (p) { return !muted[p]; }) : grp ? exList(grp).every(function (x) { return !muted[x.id]; }) : !muted[id];
   cb.id = 'en-' + id.replace(/\s/g, ''); cb.title = title; cb.setAttribute('aria-label', title);
   cb.addEventListener('click', function (e) { e.stopPropagation(); });
   cb.addEventListener('change', function () {
     if (id === 'events') { evShow = cb.checked; needTL = true; return; }
     if (id === 'rig') { ORDER.forEach(function (p) { muted[p] = !cb.checked; }); document.querySelectorAll('#tracks .row input[type=checkbox]:not(.xck):not(.gck)').forEach(function (c) { if (c !== cb && c.id !== 'en-events') c.checked = cb.checked; }); applyPose(); return; }
+    if (rg) { rigParts(rg).forEach(function (x) { muted[x.id] = !cb.checked; var c = document.getElementById('en-' + x.id); if (c) c.checked = cb.checked; }); applyPose(); return; }
     if (grp) { exList(grp).forEach(function (x) { muted[x.id] = !cb.checked; var c = document.getElementById('en-' + x.id); if (c) c.checked = cb.checked; }); applyPose(); return; }
     muted[id] = !cb.checked; applyPose();
   });
@@ -1681,13 +2760,15 @@ var XUI = null;
 function buildExtraPanel(body) {
   var box = mk('div', 'xpanel'); box.id = 'xpanel'; box.hidden = true; body.appendChild(box);
   box.appendChild(mk('div', 'sec', 'THIS PART'));
-  function row(label, el) { var r = mk('div', 'xr'); r.appendChild(mk('span', 'ilab', label)); r.appendChild(el); box.appendChild(r); }
+  var rowEls = {};
+  function row(label, el) { var r = mk('div', 'xr'); r.appendChild(mk('span', 'ilab', label)); r.appendChild(el); box.appendChild(r); rowEls[label] = r; }
   function field(tag, id, label) { var e = document.createElement(tag); e.id = id; e.setAttribute('aria-label', label); return e; }
   var nm = field('input', 'xName', 'Part name'); nm.type = 'text'; nm.maxLength = 24;
   var sh = field('select', 'xShape', 'Shape'), co = field('input', 'xColor', 'Color'); co.type = 'color';
   var ma = field('select', 'xMat', 'Look'), at = field('select', 'xAttach', 'What it follows');
   Object.keys(EX_MATS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = EX_MATS[k]; ma.appendChild(o); });
-  row('NAME', nm); row('SHAPE', sh); row('COLOR', co); row('LOOK', ma); row('FOLLOWS', at);
+  var rn = field('input', 'xRig', 'Rig name'); rn.type = 'text'; rn.maxLength = 20;
+  row('NAME', nm); row('RIG', rn); row('SHAPE', sh); row('COLOR', co); row('LOOK', ma); row('FOLLOWS', at);
   var bt = mk('div', 'ibtns');
   var d1 = mk('button', null, 'DUPLICATE'); d1.type = 'button'; d1.id = 'xDup'; d1.addEventListener('click', function () { duplicateExtra(sel); });
   var d2 = mk('button', null, 'DELETE'); d2.type = 'button'; d2.id = 'xDel'; d2.addEventListener('click', function () { deleteExtra(sel); });
@@ -1708,20 +2789,25 @@ function buildExtraPanel(body) {
   co.addEventListener('input', function () { var x = exOf(sel); if (!x) return; beginEdit(); x.color = co.value; applyExtras(); needsRender = true; markDirty(); });
   ma.addEventListener('change', function () { var x = exOf(sel); if (!x || ma.value === x.mat) return; pushHist(); x.mat = ma.value; syncExtras(); applyPose(); markDirty(); });
   at.addEventListener('change', function () { setExtraAttach(sel, at.value); refreshExtraPanel(); });
-  XUI = { box: box, nm: nm, sh: sh, co: co, ma: ma, at: at, sig: '' };
+  rn.addEventListener('change', function () { var x = exOf(sel); if (!x || x.kind !== 'rig') return; renameRig(x.rig, rn.value); var r = rigRoot(x.rig); if (r) rn.value = r.rigName; });
+  rn.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') rn.blur(); });
+  XUI = { box: box, nm: nm, sh: sh, co: co, ma: ma, at: at, rn: rn, d1: d1, d2: d2, rows: rowEls, sig: '' };
 }
 function fillSelect(el, opts) { el.innerHTML = ''; opts.forEach(function (o) { var e = document.createElement('option'); e.value = o[0]; e.textContent = o[1]; el.appendChild(e); }); }
 function refreshExtraPanel() {
   var x = exOf(sel); if (!XUI) return;
   XUI.box.hidden = !x; if (!x) return;
-  var sig = [x.id, x.kind, x.shape, x.attach, (proj.extras || []).map(function (e) { return e.id + ':' + e.name + ':' + e.attach; }).join(',')].join('|');
+  var sig = [x.id, x.kind, x.shape, x.attach, (proj.extras || []).map(function (e) { return e.id + ':' + e.name + ':' + e.attach + ':' + (e.rigName || ''); }).join(',')].join('|');
   if (XUI.sig !== sig) {
     XUI.sig = sig;
     var shapes = (x.kind === 'fx' ? FX_SHAPE_KEYS : PART_SHAPE_KEYS).slice(); if (shapes.indexOf(x.shape) < 0) shapes.push(x.shape);
     fillSelect(XUI.sh, shapes.map(function (k) { return [k, SHAPE_NAMES[k]]; }));
     fillSelect(XUI.at, exAttachOptions(x).map(function (t) { return [t, t === 'World' ? 'World (stays put)' : attachLabel(t)]; }));
   }
-  var ae = document.activeElement;
+  var ae = document.activeElement, rg = x.kind === 'rig';
+  ['SHAPE', 'LOOK', 'FOLLOWS'].forEach(function (k) { XUI.rows[k].hidden = rg; });
+  XUI.rows.RIG.hidden = !rg; XUI.nm.disabled = rg; XUI.d1.textContent = rg ? 'DUPLICATE RIG' : 'DUPLICATE'; XUI.d2.textContent = rg ? 'DELETE RIG' : 'DELETE';
+  if (rg && ae !== XUI.rn) XUI.rn.value = rigRoot(x.rig).rigName;
   if (ae !== XUI.nm) XUI.nm.value = x.name;
   if (ae !== XUI.sh) XUI.sh.value = x.shape;
   if (ae !== XUI.co) XUI.co.value = x.color;
@@ -1761,8 +2847,9 @@ function exLuauChain(x) {
   }
   return parents;
 }
-function exLuauNotes() {
-  var l = proj.extras || [], out = [];
+function ownedExtras(owner) { return (proj.extras || []).filter(function (x) { return x.kind !== 'rig' && (ownerRig(x) || null) === (owner || null); }); }
+function exLuauNotes(owner) {
+  var l = ownedExtras(owner), out = [];
   if (!l.length) return out;
   out.push('-- Props and effects: add each one to the rig as a Part, with a Motor6D named exactly like the part.');
   out.push('-- Set Part0 to what it follows and leave C0 and C1 at their defaults. Size and transparency cannot be stored in a KeyframeSequence, so they are only in the JSON export.');
@@ -1790,8 +2877,8 @@ function exLuauHelper() {
     'end'
   ];
 }
-function exLuauFrame(f, L) {
-  (proj.extras || []).forEach(function (x) {
+function exLuauFrame(f, L, owner) {
+  ownedExtras(owner).forEach(function (x) {
     var k = keyAtFrame(x.id, f); if (!k) return;
     var pp = x.attach === 'World' ? [k.p[0], k.p[1] - BASE_Y, k.p[2]] : k.p, b = (EASES[k.e] || EASES.linear).rb;
     L.push('  X(k, {' + exLuauChain(x).map(luaStr).join(', ') + '}, ' + luaStr(x.name) + ', ' + k.r.map(fnum).join(',') + ', ' + pp.map(fnum).join(',') + ', "' + b[0] + '","' + b[1] + '")');
@@ -1801,7 +2888,7 @@ function exLuauFrame(f, L) {
 function freeName(v, selfId) {
   v = String(v || '').trim().slice(0, 24) || 'Part';
   var taken = ORDER.concat(['HumanoidRootPart', 'World']);
-  (proj.extras || []).forEach(function (e) { if (e.id !== selfId) taken.push(e.name); });
+  (proj.extras || []).forEach(function (e) { if (e.id !== selfId && e.kind !== 'rig') taken.push(e.name); });
   if (taken.indexOf(v) < 0) return v;
   var base = v.replace(/\s+\d+$/, '').slice(0, 20) || 'Part', n = 2;
   while (taken.indexOf(base + ' ' + n) >= 0) n++;
@@ -1836,6 +2923,10 @@ function rowsDef() {
   if (collapsed.rig) return rs;
   rs.push({ t: 'events' }, { t: 'part', id: 'Torso', depth: 1 });
   if (!collapsed.Torso) ORDER.slice(1).forEach(function (id) { rs.push({ t: 'part', id: id, depth: 2 }); });
+  rigIds().forEach(function (rid) {
+    var key = 'rig:' + rid; rs.push({ t: 'group', key: key, rig: rid, depth: 1 });
+    if (!collapsed[key]) rigParts(rid).forEach(function (x) { rs.push({ t: 'part', id: x.id, depth: 2 }); });
+  });
   ['part', 'fx'].forEach(function (kind) {
     var l = exList(kind); if (!l.length) return;
     var key = kind === 'fx' ? 'fx' : 'parts';
@@ -1851,9 +2942,9 @@ function rowIndexOf(id) { var rs = rowsDef(); for (var i = 0; i < rs.length; i++
 
 function spacer(r, cls) { r.appendChild(mk('span', 'sp' + (cls ? ' ' + cls : ''))); }
 function iconEl(name, cls, title) { var s = mk('span', 'ic ' + (cls || '')); s.innerHTML = IC[name]; if (title) s.title = title; return s; }
-function caretBtn(key) {
+function caretBtn(key, label) {
   var b = mk('button', 'caret' + (collapsed[key] ? ' shut' : '')); b.type = 'button'; b.innerHTML = IC.tri; b.dataset.key = key;
-  b.title = collapsed[key] ? 'Expand' : 'Collapse'; b.setAttribute('aria-label', (collapsed[key] ? 'Expand ' : 'Collapse ') + key);
+  b.title = collapsed[key] ? 'Expand' : 'Collapse'; b.setAttribute('aria-label', (collapsed[key] ? 'Expand ' : 'Collapse ') + (label || key));
   b.addEventListener('click', function (e) { e.stopPropagation(); collapsed[key] = !collapsed[key]; buildTracks(); needTL = true; });
   return b;
 }
@@ -2170,7 +3261,7 @@ function drawTL() {
         if (room > 24) { tx.save(); tx.beginPath(); tx.rect(x + 10, cy - 10, room, 20); tx.clip(); tx.textAlign = 'left'; tx.fillStyle = isFx ? ED.col : '#e9c98a'; tx.font = '10px JetBrains Mono, ui-monospace, monospace'; tx.fillText(ev.name, x + 10, cy + 0.5); tx.restore(); }
       });
     }
-    if (rw.t === 'group' && collapsed[rw.key]) unionTimes(exList(rw.key === 'fx' ? 'fx' : 'part').map(function (x) { return x.id; })).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
+    if (rw.t === 'group' && collapsed[rw.key]) unionTimes((rw.rig ? rigParts(rw.rig) : exList(rw.key === 'fx' ? 'fx' : 'part')).map(function (x) { return x.id; })).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
     if (rw.t !== 'part') return;
     if (rw.id === 'Torso' && collapsed.Torso) unionTimes(ORDER.slice(1)).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
     proj.tracks[rw.id].forEach(function (k) {
@@ -2385,7 +3476,7 @@ var MENUS = {
     { l: 'Snapshot (PNG)', k: 'snapshot', f: snapshotPNG }
   ]; },
   ITEM: function () { return [
-    { h: 'ADD' }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
+    { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
     { l: 'Duplicate selected part', k: 'dupPart', dis: !isExtra(sel), f: function () { duplicateExtra(sel); } }, { l: 'Delete selected part', k: 'delPart', dis: !isExtra(sel), f: function () { deleteExtra(sel); } }, '-', { h: 'KEYFRAMES' },
     { l: 'Add keyframe', k: 'addKey', f: addKey }, { l: 'Delete keyframes', k: 'delKeys', f: delKeys }, '-',
     { l: 'Copy keys', k: 'copy', f: copyKeys }, { l: 'Paste keys', k: 'paste', f: function () { pasteKeys(); } }, { l: 'Paste keys mirrored', k: 'pasteMirror', f: pasteMirrored }, '-',
@@ -2398,17 +3489,18 @@ var MENUS = {
     { l: 'Make loop seamless', k: 'loopFix', f: makeLoopSeamless }, { l: 'Add event at the playhead…', k: 'addEvent', f: addEventAtPlayhead }, { l: 'Pose library…', k: 'poses', f: function () { $('#tPoses').click(); } }
   ]; },
   RIG: function () {
-    var a = [{ l: 'Rig: R6 (6 parts)', f: function () { toast('R6 is the only rig for now'); } }, { l: 'Show joint pivots', on: ui.joints, f: function () { ui.joints = !ui.joints; PARTS.forEach(function (P) { P.joint.visible = ui.joints; }); needsRender = true; } }, '-', { h: 'PINNED IN THE WORLD (W)' }];
+    var a = [{ l: 'Add rig… (R6 or R15)', k: 'addRig', f: openAddRig }, { l: 'First rig: R6 (6 parts)', f: function () { selectPart('Torso'); } }].concat(rigIds().map(function (rid) { var r = rigRoot(rid); return { l: r.rigName + ': ' + r.rigType + ' (' + rigParts(rid).length + ' parts)', f: function () { selectPart(r.id); } }; })).concat([ { l: 'Show joint pivots', on: ui.joints, f: function () { ui.joints = !ui.joints; PARTS.forEach(function (P) { P.joint.visible = ui.joints; }); needsRender = true; } }, '-', { h: 'PINNED IN THE WORLD (W)' }]);
     ORDER.slice(1).forEach(function (id) { a.push({ l: 'Pin ' + id, on: isWorld(id), f: function () { setWorld(id, !isWorld(id)); } }); });
     a.push({ l: 'Unpin everything', f: function () { ORDER.slice(1).forEach(function (id) { if (isWorld(id)) setWorld(id, false); }); } }, '-', { l: 'Animation settings…', f: openSettings });
     return a;
   },
   VIEW: function () { return [
     { l: 'Front view', f: function () { setCam('Front'); } }, { l: 'Side view', f: function () { setCam('Side'); } }, { l: 'Back view', f: function () { setCam('Back'); } }, { l: 'Top view', f: function () { setCam('Top'); } }, '-',
-    { l: 'Studs grid', on: grid.visible, f: function () { grid.visible = !grid.visible; needsRender = true; } },
+    { l: 'Studs grid', on: grid.visible, f: function () { envSet({ grid: grid.visible ? 'off' : 'on' }); } },
     { l: 'Preview event effects', on: fxOn, f: function () { setFxOn(!fxOn); } },
     { l: gizmoOn ? 'Gizmo: ' + gizmoMode + ' (next press moves on)' : 'Gizmo: hidden', k: 'gizmo', f: toggleGizmo }, { l: 'Hide gizmo', f: function () { setGizmo(false); } },
-    { l: 'Focus on selected part', k: 'focus', f: focusSelected }, { l: 'Reset camera', k: 'resetCam', f: resetCamera }, '-',
+    { l: 'Focus on selected part', k: 'focus', f: focusSelected }, { l: 'Reset camera', k: 'resetCam', f: resetCamera }, { l: 'Low camera angle (more sky)', f: envLowCam }, '-',
+    { l: 'Maps and lighting\u2026', k: 'maps', f: openMapsPanel }, { l: 'Next map', k: 'nextMap', f: function () { envStep('map', 1); } }, { l: 'Next lighting', k: 'nextLight', f: function () { envStep('light', 1); } }, '-',
     { l: 'Fit timeline to length', f: fitTimeline }, { l: 'Pose inspector', on: !$('#inspector').hidden, k: 'inspector', f: toggleInspector },
     { l: 'Timeline expanded', on: !$('#dock').classList.contains('min'), f: toggleDock }, { l: 'Curve editor', on: !$('#curves').hidden, k: 'curves', f: toggleCurves }
   ]; },
@@ -2608,6 +3700,7 @@ function evList(box) {
   box.appendChild(list);
 }
 function trackMenu(key, anchor) {
+  if (key.indexOf('rig:') === 0) { rigMenu(key.slice(4), anchor); return; }
   if (exOf(key)) { extraTrackMenu(key, anchor); return; }
   var items;
   if (key === 'rig') items = [{ l: 'Key every part at the playhead', f: keyAll }, { l: 'Reset every part at the playhead', f: resetEverything }, { l: 'Mirror pose at the playhead', k: 'mirror', f: mirrorPose }, '-', { l: 'Make loop seamless', k: 'loopFix', f: makeLoopSeamless }, '-', { l: 'Animation settings…', f: openSettings }];
@@ -2624,7 +3717,8 @@ document.addEventListener('click', function (e) {
   /* a button inside the panel can rebuild the panel while it handles the click, so judge by where the click started */
   function inside(el) { return !!el && (el.contains(t) || path.indexOf(el) >= 0); }
   if (menuEl && !inside(menuEl)) closeMenu();
-  if (popEl && !inside(popEl) && !(t.closest && t.closest('.tool'))) closePop();
+  if (popEl && !inside(popEl) && !envPopDown && !(t.closest && (t.closest('.tool') || t.closest('#mapsbtn')))) closePop();
+  envPopDown = false;
   var b = t.closest && t.closest('button'); if (b) b.blur();
 });
 
@@ -2717,7 +3811,7 @@ function mirrorTrack(id) {
   proj.tracks[o] = proj.tracks[id].map(function (k) { return mkKey(k.t, [k.r[0], -k.r[1], -k.r[2]], [-k.p[0], k.p[1], k.p[2]], k.e); });
   selKeys.clear(); applyPose(); refreshInspector(); needTL = true; markDirty(); toast(id + ' copied to ' + o + ', mirrored');
 }
-function clearTrack(id) { pushHist(); proj.tracks[id] = []; selKeys.clear(); applyPose(); refreshInspector(); needTL = true; markDirty(); syncEase(); toast('Cleared every key on ' + id); }
+function clearTrack(id) { pushHist(); proj.tracks[id] = []; selKeys.clear(); applyPose(); refreshInspector(); needTL = true; markDirty(); syncEase(); toast('Cleared every key on ' + attachLabel(id)); }
 
 /* copies each track's first pose to the end so the animation repeats without a jump */
 function makeLoopSeamless() {
@@ -2924,7 +4018,7 @@ function renderScene() {
   impactMat.color.set(im.fg); impactBg.set(im.bg);
   var bg = scene.background, ov = scene.overrideMaterial, hid = [];
   function hide(o) { if (o && o.visible) { o.visible = false; hid.push(o); } }
-  hide(floor); hide(grid); hide(gizmo);
+  hide(floor); hide(grid); hide(gizmo); hide(envDome);
   PARTS.forEach(function (P) { hide(P.edges); hide(P.joint); });
   (proj.extras || []).forEach(function (x) { var r = X3[x.id]; if (r) { hide(r.edges); hide(r.halo); } });
   scene.background = impactBg; scene.overrideMaterial = impactMat;
@@ -3036,9 +4130,9 @@ function placeCurves() {
 }
 function buildCurveHead() {
   var h = $('#cvhead'); h.innerHTML = '';
-  if (!exOf(sel) && (cvGroup === 'size' || cvGroup === 'alpha')) cvGroup = 'rot';
+  if ((!exOf(sel) && (cvGroup === 'size' || cvGroup === 'alpha')) || (canScale(sel) === false && exOf(sel) && cvGroup === 'size')) cvGroup = 'rot';
   h.appendChild(mk('b', null, 'CURVES · ' + attachLabel(sel).toUpperCase()));
-  (exOf(sel) ? ['rot', 'pos', 'size', 'alpha'] : ['rot', 'pos']).forEach(function (g) {
+  (exOf(sel) ? (canScale(sel) ? ['rot', 'pos', 'size', 'alpha'] : ['rot', 'pos', 'alpha']) : ['rot', 'pos']).forEach(function (g) {
     var b = mk('button', 'grp' + (cvGroup === g ? ' on' : ''), g === 'rot' ? 'ROTATION' : g === 'pos' ? 'POSITION' : g === 'size' ? 'SIZE' : 'FADE'); b.type = 'button'; b.id = 'cvg-' + g;
     b.addEventListener('click', function () { cvGroup = g; buildCurveHead(); needTL = true; }); h.appendChild(b);
   });
@@ -3161,6 +4255,7 @@ var ACTIONS = [
   { id: 'symmetry', group: 'POSING', label: 'Mirror mode on or off', def: ['Shift+KeyM'], run: function () { setSymmetry(!symmetry); } },
   { id: 'toolSelect', group: 'POSING', label: 'Select tool', def: ['KeyV'], run: function () { setTool('select'); } },
   { id: 'toolPin', group: 'POSING', label: 'Pin tool (P/W)', def: ['KeyP'], run: function () { setTool(tool === 'pin' ? 'select' : 'pin'); } },
+  { id: 'addRig', group: 'PARTS AND EFFECTS', label: 'Add a rig (R6 or R15)', def: ['Shift+KeyR'], run: function () { openAddRig(); } },
   { id: 'addPart', group: 'PARTS AND EFFECTS', label: 'Add a part (block, ball, cylinder, wedge)', def: ['Shift+KeyB'], run: function () { openAdd('part'); } },
   { id: 'addFx', group: 'PARTS AND EFFECTS', label: 'Add an effect (orb, ring, shockwave, slash, beam, aura)', def: ['Shift+KeyX'], run: function () { openAdd('fx'); } },
   { id: 'dupPart', group: 'PARTS AND EFFECTS', label: 'Duplicate the selected part or effect', def: ['Ctrl+KeyD'], run: function () { if (isExtra(sel)) duplicateExtra(sel); else toast('Select a part or effect you added first'); } },
@@ -3177,6 +4272,12 @@ var ACTIONS = [
   { id: 'flyU', group: 'CAMERA', label: 'Fly up (hold)', def: ['KeyE'], hold: true },
   { id: 'focus', group: 'CAMERA', label: 'Focus on selected part', def: ['KeyF'], run: focusSelected },
   { id: 'resetCam', group: 'CAMERA', label: 'Reset camera', def: ['Shift+KeyF'], run: resetCamera },
+  { id: 'maps', group: 'MAPS AND LIGHTING', label: 'Maps and lighting panel', def: ['KeyU'], run: openMapsPanel },
+  { id: 'nextMap', group: 'MAPS AND LIGHTING', label: 'Next map', def: ['BracketRight'], run: function () { envStep('map', 1); } },
+  { id: 'prevMap', group: 'MAPS AND LIGHTING', label: 'Previous map', def: ['BracketLeft'], run: function () { envStep('map', -1); } },
+  { id: 'nextLight', group: 'MAPS AND LIGHTING', label: 'Next lighting', def: ['Shift+BracketRight'], run: function () { envStep('light', 1); } },
+  { id: 'prevLight', group: 'MAPS AND LIGHTING', label: 'Previous lighting', def: ['Shift+BracketLeft'], run: function () { envStep('light', -1); } },
+  { id: 'lowCam', group: 'MAPS AND LIGHTING', label: 'Low camera angle (more sky)', def: [], run: envLowCam },
   { id: 'help', group: 'HELP', label: 'Open this keybinds list', def: ['Shift+Slash'], run: function () { openKeybinds(); } }
 ]);
 var ACT = {}; ACTIONS.forEach(function (a) { ACT[a.id] = a; });
@@ -3220,10 +4321,10 @@ function updateBindUI() {
    ['#tSelect', 'Select tool', 'toolSelect'], ['#tPin', 'Pin tool: click a part to pin it in the world (P and W)', 'toolPin'], ['#tMirror', 'Mirror mode: editing one side moves the other side too', 'symmetry'],
    ['#tSnap', 'Snapshot: save the viewport as a PNG', 'snapshot'], ['#tLoopFix', 'Make the loop seamless: copy the first pose to the end', 'loopFix'], ['#tPoses', 'Pose library', 'poses'],
    ['#tEvents', 'Events: markers and screen effects like impact frames, flashes and shake', 'addEvent'], ['#tCurves', 'Curve editor', 'curves'],
-   ['#tAddPart', 'Add a part: block, ball, cylinder or wedge', 'addPart'], ['#tAddFx', 'Add an effect: orb, ring, shockwave, slash, beam or aura', 'addFx'], ['#bInsp', 'Show or hide the pose inspector', 'inspector']].forEach(function (t) {
+   ['#tAddRig', 'Add a rig: R6 or R15, with a name', 'addRig'], ['#tAddPart', 'Add a part: block, ball, cylinder or wedge', 'addPart'], ['#tAddFx', 'Add an effect: orb, ring, shockwave, slash, beam or aura', 'addFx'], ['#bInsp', 'Show or hide the pose inspector', 'inspector']].forEach(function (t) {
     var c = fmtBind(t[2]); $(t[0]).title = t[1] + (c ? ' (' + c + ')' : '');
   });
-  var g = fmtBind('gizmo'); updateGizmoButton();
+  var g = fmtBind('gizmo'); updateGizmoButton(); envSyncButton();
   var fly = ['flyF', 'flyL', 'flyB', 'flyR'].map(fmtBind).filter(Boolean).join(' ');
   var foc = fmtBind('focus');
   $('#hint').innerHTML = '<b>Drag a part</b> to turn it (Shift = move) \u00b7 <b>' + esc(g || 'T') + '</b> gizmo: rotate, move, hide \u00b7 <b>right-drag</b> look' + (fly ? ' \u00b7 <b>' + esc(fly) + '</b> fly' : '') + ' \u00b7 <b>middle-drag</b> pan \u00b7 <b>wheel</b> zoom' + (foc ? ' \u00b7 <b>' + esc(foc) + '</b> focus' : '') + (fmtBind('help') ? ' \u00b7 <b>' + esc(fmtBind('help')) + '</b> keybinds' : '');
@@ -3326,7 +4427,7 @@ function frameLoop(now) {
 
 /* ---------- boot ---------- */
 fillIcons(); buildInspector(); buildTracks(); loadBinds(); rebuildMaps(); updateBindUI(); loadPoses();
-if (!loadLocal(true)) { proj = demoProject(); }
+if (!loadLocal(true)) { proj = demoProject(); envAdopt(); }
 syncHeader(); syncEase(); syncTools();
 if (window.matchMedia && window.matchMedia('(max-width:760px)').matches) { $('#inspector').classList.add('collapsed'); $('#inspToggle').textContent = '+'; }
 resizeTL(); fitTimeline(); resizeStage(); selectPart('Right Arm'); setCur(0);
