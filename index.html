@@ -447,6 +447,7 @@ body.watching #dock,body.watching #transport,body.watching #inspector,body.watch
 
 /* comments on a post */
 #hubGrid{align-items:start}
+canvas.spread{cursor:ew-resize}
 #hubNameBox{position:absolute;inset:0;z-index:8;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,6,20,.72)}
 #hubNameBox[hidden]{display:none}
 #hubNameBox form{width:min(360px,100%);display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid #6a5a96;box-shadow:0 14px 40px rgba(8,4,20,.6)}
@@ -3869,6 +3870,13 @@ function eventHit(px, py) {
   return best;
 }
 var tdrag = null, selEvs = new Set();
+/* J: spread mode. With it on, dragging one of several selected keys squeezes or stretches the timing of all of them, around the earliest one (or the latest, when you hold the earliest). */
+var spreadMode = false;
+function toggleSpread() {
+  spreadMode = !spreadMode; tlc.classList.toggle('spread', spreadMode); needTL = true;
+  toast(spreadMode ? (selKeys.size + selEvs.size > 1 ? 'Spread on: drag one of the selected keys to bring them closer or farther. Press J to turn it off' : 'Spread on: select several keyframes (drag a box round them), then drag one to bring them closer or farther. J turns it off')
+                   : 'Spread off');
+}
 function tlPos(e) { var rc = tlc.getBoundingClientRect(); return { x: e.clientX - rc.left, y: e.clientY - rc.top }; }
 function endDotHit(p) { return Math.hypot(p.x - X(proj.length), p.y - 33) < 12; }
 tlc.addEventListener('pointerdown', function (e) {
@@ -3890,12 +3898,16 @@ tlc.addEventListener('pointerdown', function (e) {
     else if (!selKeys.has(hit.key)) { selKeys.clear(); selKeys.add(hit.key); }
     selectPart(hit.id); syncEase();
     var orig = []; TIDS().forEach(function (tid) { proj.tracks[tid].forEach(function (k) { if (selKeys.has(k)) orig.push({ k: k, t: k.t }); }); });
-    tdrag = { mode: 'move', x: p.x, orig: orig, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true; return;
+    tdrag = { mode: 'move', x: p.x, orig: orig, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true;
+    if (spreadMode && orig.length + tdrag.eorig.length > 1) { tdrag.mode = 'spread'; tdrag.grab = hit.key.t; }
+    return;
   }
   var eh = eventHit(p.x, p.y);
   if (eh && selEvs.has(eh) && selEvs.size + selKeys.size > 1) {
     var orig2 = []; TIDS().forEach(function (tid) { proj.tracks[tid].forEach(function (k) { if (selKeys.has(k)) orig2.push({ k: k, t: k.t }); }); });
-    tdrag = { mode: 'move', x: p.x, orig: orig2, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true; return;
+    tdrag = { mode: 'move', x: p.x, orig: orig2, eorig: proj.events.filter(function (v) { return selEvs.has(v); }).map(function (v) { return { v: v, t: v.t }; }), moved: false }; needTL = true;
+    if (spreadMode) { tdrag.mode = 'spread'; tdrag.grab = eh.t; }
+    return;
   }
   if (eh) { selEvent = eh; selKeys.clear(); selEvs.clear(); syncEase(); tdrag = { mode: 'evmove', ev: eh, x: p.x, t0: eh.t, moved: false }; needTL = true; return; }
   var ysc = scrollY, fsc = frameAt(p.x);
@@ -3965,6 +3977,18 @@ tlc.addEventListener('pointermove', function (e) {
     tdrag.orig.forEach(function (o) { o.k.t = o.t + d; }); tdrag.eorig.forEach(function (o) { o.v.t = o.t + d; }); if (tdrag.eorig.length) fxUpdate();
     TIDS().forEach(function (id) { proj.tracks[id].sort(function (a, b) { return a.t - b.t; }); });
     applyPose(); needTL = true;
+  } else if (tdrag.mode === 'spread') {
+    var ts = tdrag.orig.map(function (o) { return o.t; }).concat(tdrag.eorig.map(function (o) { return o.t; })), lo = Math.min.apply(null, ts), hi = Math.max.apply(null, ts);
+    if (lo === hi) return;
+    var anc = tdrag.grab === lo ? hi : lo, h0 = tdrag.grab - anc, f = (h0 + (p.x - tdrag.x) / ppf) / h0, fmax = Infinity;
+    ts.forEach(function (t) { if (t < anc) fmax = Math.min(fmax, anc / (anc - t)); else if (t > anc) fmax = Math.min(fmax, (proj.length - anc) / (t - anc)); });
+    f = Math.max(0.05, Math.min(f, fmax));
+    var put = function (t) { return Math.max(0, Math.min(proj.length, Math.round(anc + (t - anc) * f))); };
+    if (!tdrag.moved && tdrag.orig.concat(tdrag.eorig).every(function (o) { return put(o.t) === o.t; })) return;
+    beginEdit(); tdrag.moved = true;
+    tdrag.orig.forEach(function (o) { o.k.t = put(o.t); }); tdrag.eorig.forEach(function (o) { o.v.t = put(o.t); }); if (tdrag.eorig.length) fxUpdate();
+    TIDS().forEach(function (id) { proj.tracks[id].sort(function (a, b) { return a.t - b.t; }); });
+    applyPose(); needTL = true;
   } else if (tdrag.mode === 'envmove') {
     var dM = Math.round((p.x - tdrag.x) / ppf); if (dM === 0 && !tdrag.moved) return;
     var nt = Math.max(0, Math.min(proj.length, tdrag.t0 + dM));
@@ -3981,7 +4005,7 @@ function tlUp(e) {
   if (tdrag && (tdrag.mode === 'marquee' || tdrag.mode === 'pending')) { tdrag = null; needTL = true; refreshInspector(); return; }
   if (tdrag && tdrag.mode === 'envmove' && tdrag.moved) { markDirty(); }
   if (tdrag && tdrag.mode === 'evmove' && tdrag.moved) { sortEvents(); markDirty(); if (popKey === 'events') refreshPop(); }
-  if (tdrag && tdrag.mode === 'move' && tdrag.moved) {
+  if (tdrag && (tdrag.mode === 'move' || tdrag.mode === 'spread') && tdrag.moved) {
     if (tdrag.eorig.length) { sortEvents(); if (popKey === 'events') refreshPop(); }
     TIDS().forEach(function (id) {
       var out = [];
@@ -4103,6 +4127,7 @@ var MENUS = {
   ]; },
   SETTINGS: function () { return [
     { l: 'Keybinds…', k: 'help', f: openKeybinds }, { l: 'Animation settings…', f: openSettings }, { l: HUB.ocode ? 'Owner code… (unlocked)' : 'Owner code…', f: ownerOpen }, '-',
+    { l: 'Spread keys (drag selected keys closer or farther)', on: spreadMode, k: 'spread', f: toggleSpread },
     { l: 'Auto-key', on: autoKey, k: 'autoKey', f: function () { setAutoKey(!autoKey); } },
     { l: 'Mirror mode', on: symmetry, k: 'symmetry', f: function () { setSymmetry(!symmetry); } },
     { l: 'Loop playback', on: proj.loop, k: 'loop', f: function () { proj.loop = !proj.loop; syncHeader(); markDirty(); } },
@@ -4860,6 +4885,7 @@ var ACTIONS = [
   { id: 'undo', group: 'KEYFRAMES AND HISTORY', label: 'Undo', def: ['Ctrl+KeyZ'], repeat: true, global: true, run: undo },
   { id: 'redo', group: 'KEYFRAMES AND HISTORY', label: 'Redo', def: ['Ctrl+KeyY', 'Ctrl+Shift+KeyZ'], repeat: true, global: true, run: redo },
   { id: 'save', group: 'KEYFRAMES AND HISTORY', label: 'Save in this browser', def: ['Ctrl+KeyS'], global: true, run: function () { saveLocal(false); } },
+  { id: 'spread', group: 'KEYFRAMES AND HISTORY', label: 'Spread mode: drag selected keys closer or farther', def: ['KeyJ'], run: toggleSpread },
   { id: 'addEvent', group: 'KEYFRAMES AND HISTORY', label: 'Add an event at the playhead (pick a kind)', def: ['KeyN'], run: addEventAtPlayhead },
   { id: 'loopFix', group: 'KEYFRAMES AND HISTORY', label: 'Make the loop seamless', def: [], run: makeLoopSeamless }
 ].concat(ORDER.map(function (id, i) {
