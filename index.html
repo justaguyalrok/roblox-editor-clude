@@ -316,200 +316,45 @@ body.fxchip #hint{top:84px}
 #pop .esl input[type=range]{width:100%;min-width:0;accent-color:var(--accent)}
 #pop .esl output{text-align:right;font-size:10.5px}
 #pop .erow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-/* ---------- HUB: the tab, the gallery, the post form, and the watch bar ---------- */
-.menubar .hubtab{cursor:pointer;background:linear-gradient(#372f45,#2c2639);border-color:#433858;color:#cfc6e6;font-size:10.5px;letter-spacing:.09em}
-.menubar .hubtab:hover{background:linear-gradient(#463b5e,#352d49);color:#fff}
-.menubar .hubtab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-@media (max-width:760px){ .menubar .tab.hubtab{display:inline-flex;height:30px;padding:0 9px} }
-
-#hub{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;color:var(--fg);background:radial-gradient(900px 420px at 10% -8%,#2d2250 0,rgba(45,34,80,0) 70%),radial-gradient(700px 360px at 100% 0,#2a1f3d 0,rgba(42,31,61,0) 70%),var(--bg)}
-.hh{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:max(10px,env(safe-area-inset-top,0px));background:rgba(27,21,39,.94);border-bottom:1px solid #54466a}
-.htabs{display:flex;gap:5px}
-.htab{height:32px;padding:0 13px;font-weight:700;font-size:11px;letter-spacing:.08em;border-radius:6px;background:linear-gradient(#372f45,#2c2639);border:1px solid #433858;color:#cfc6e6}
-.htab:hover{background:linear-gradient(#463b5e,#352d49);color:#fff}
-.htab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.hh input[type=text]{height:30px;flex:1 1 150px;min-width:0;max-width:300px}
-.hfilt{display:flex;gap:4px}
-.hfilt button{height:30px;padding:0 11px;font-size:10.5px;letter-spacing:.08em}
-.hfilt button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.hh .spacer{flex:1 1 0;min-width:0}
-.hpost{height:32px;padding:0 14px;font-weight:700;font-size:11px;letter-spacing:.08em;background:linear-gradient(#d6ccf0,#b5a7dd);border:1px solid #e6dff8;color:#241a3a}
-.hpost:hover{background:linear-gradient(#e6def8,#c6b9ea)}
-.hpost[disabled]{opacity:.45;cursor:default}
-.hpost.on{background:linear-gradient(#a58cf5,#8068d8);color:#fff;border-color:#a58cf5}
-.hclose{width:32px;height:32px;padding:0;font-size:18px;line-height:1}
-.hscroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-.hbody{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
-.hbig{margin:0;font:700 26px/1.1 var(--font-head);letter-spacing:.01em;text-wrap:balance}
-.hlede{margin:0;max-width:64ch;color:var(--dim);font-size:12px;line-height:1.6}
-.hnote{margin:0;color:var(--dim);font-size:11.5px;line-height:1.55;min-height:1.55em}
-.hnote.err{color:var(--danger)}
-.hnote.ok{color:var(--ok)}
-
-.hform{display:grid;grid-template-columns:minmax(0,224px) minmax(0,1fr);gap:18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(8,4,20,.4)}
-.hform[hidden]{display:none}
-.hfprev canvas{display:block;width:100%;height:auto;aspect-ratio:16 / 9;border-radius:8px;background:#0e0a16;border:1px solid var(--line)}
-.hfcap{margin-top:6px;color:var(--dim);font-size:10px;letter-spacing:.04em;line-height:1.5}
-.hffields{display:flex;flex-direction:column;gap:6px;min-width:0}
-.hffields label{color:var(--dim);font-size:10px;letter-spacing:.08em}
-.hffields input[type=text],.hffields textarea{width:100%;min-width:0;background:#181225;border:1px solid var(--line);border-radius:5px;padding:5px 7px;font:inherit;color:var(--fg)}
-.hffields input[type=text]{height:30px}
-.hffields textarea{resize:vertical;min-height:64px;line-height:1.45}
-.hffields .hchk{display:flex;align-items:center;gap:8px;color:var(--fg);font-size:11.5px;letter-spacing:0;margin-top:2px}
-.hffields .hchk input{margin:0;width:15px;height:15px;accent-color:var(--accent)}
-.hfstats{color:var(--dim);font-size:10.5px;line-height:1.5}
-.hfbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
-.hfbtns button{height:32px;padding:0 14px}
-@media (max-width:640px){ .hform{grid-template-columns:minmax(0,1fr)} .hfprev{max-width:280px} }
-
-.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:14px}
-.hcard{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .12s}
-.hcard:hover{border-color:#6a5a96}
-.hthumb{position:relative;display:block;width:100%;height:auto;padding:0;border:0;border-radius:0;background:#0e0a16;aspect-ratio:16 / 9;overflow:hidden;cursor:pointer}
-.hthumb:hover{background:#0e0a16}
-.hthumb img{display:block;width:100%;height:100%;object-fit:cover}
-.hthumb .hnoth{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:10px;letter-spacing:.12em}
-.hthumb .hdur{position:absolute;right:7px;bottom:7px;background:rgba(14,10,22,.84);border-radius:4px;padding:2px 6px;font-size:10px;letter-spacing:.06em;color:#fff}
-.hthumb .hmine{position:absolute;left:7px;top:7px;background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:2px 6px;font-size:9px;font-weight:700;letter-spacing:.1em}
-.hthumb .hplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,10,22,.42);opacity:0;transition:opacity .12s}
-.hthumb .hplay svg{width:38px;height:38px;fill:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
-.hthumb:hover .hplay,.hthumb:focus-visible .hplay{opacity:1}
-.hmeta{display:flex;flex-direction:column;gap:5px;padding:10px 12px 4px;min-width:0;flex:1}
-.htitle{margin:0;font:700 14px/1.25 var(--font-head);letter-spacing:.01em;overflow-wrap:anywhere}
-.hby{color:var(--dim);font-size:10.5px;letter-spacing:.02em;overflow-wrap:anywhere}
-.hby .hwho{color:#cfc6e6;font-weight:600}
-.hdesc{margin:0;color:#c9bfe3;font-size:11.5px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.hchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.hchips span{padding:1px 6px;border:1px solid var(--line);border-radius:4px;color:var(--dim);font-size:9.5px;letter-spacing:.06em}
-.hbtns{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px 12px}
-.hbtns .hchips{margin:0;height:28px;align-items:center}
-.hbtns .hchips span{padding:4px 8px;font-size:10px}
-.hbtns button{height:28px;padding:0 10px;font-size:10.5px;letter-spacing:.07em;font-weight:600}
-.hbtns .hgo{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a}
-.hbtns .hgo:hover{background:linear-gradient(#e6def8,#c6b9ea)}
-.hbtns .hgo svg{width:12px;height:12px}
-.hbtns .hdanger{background:#4a2634;border-color:#8c4256;color:#ffd5dc}
-.hbtns .hdanger:hover{background:#5d2e3f}
-.hbtns .hbad{margin-left:auto;color:#c9a3ad;border-color:#4d3a4c}
-.hbtns button[disabled]{opacity:.55;cursor:default}
-.hq{flex:1 1 100%;margin:0;color:#e9e4f6;font-size:11px;line-height:1.5}
-.hq small{display:block;color:var(--dim);font-size:10px;margin-top:2px}
-.hempty{grid-column:1 / -1;padding:36px 12px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6;border:1px dashed var(--line);border-radius:12px}
-
-/* watching someone else's animation: the editor steps aside and only the playback bar stays */
-body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq{display:none!important}
-#watchbar{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:30;max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:7px;padding:9px 11px;background:rgba(27,21,39,.95);border:1px solid #54466a;border-radius:14px;box-shadow:0 12px 34px rgba(8,4,20,.55)}
-#watchbar[hidden]{display:none}
-.wtop,.wctl{display:flex;align-items:center;gap:7px;min-width:0}
-.wtop{flex-wrap:wrap}
-.wtitle{flex:1 1 140px;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.wtitle b{font:700 13px var(--font-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wtitle span{color:var(--dim);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#watchbar button{height:28px;padding:0 10px;font-size:10.5px;letter-spacing:.07em;font-weight:600}
-#watchbar #wCopy{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a}
-#watchbar #wCopy.arm{background:#4a2634;border-color:#8c4256;color:#ffd5dc}
-#watchbar #wPlay{width:34px;height:30px;padding:0;border-radius:15px;background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a;flex:none}
-#watchbar #wPlay.on{background:linear-gradient(#a58cf5,#8068d8);color:#fff}
-#watchbar #wScrub{flex:1 1 120px;min-width:0;height:22px;margin:0}
-#watchbar #wTime{flex:none;color:#cfc6e6;font-size:10.5px;white-space:nowrap}
-#watchbar #wSpeed{height:28px;flex:none}
-#watchbar #wLoop.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-@media (max-width:520px){ #watchbar .wctl{flex-wrap:wrap} #watchbar #wScrub{flex:1 1 100%;order:5} #watchbar #wTime{margin-left:auto} }
-
-/* the 3D view: the HUB is a place, so the page steps aside and the baseplate shows through. Only the bar, the details and the hint take clicks. */
-.hview{height:30px;padding:0 11px;font-size:10.5px;letter-spacing:.08em;font-weight:600}
-.hview[disabled]{opacity:.45;cursor:default}
-#hub.world{background:none;pointer-events:none}
-#hub.world .hh{pointer-events:auto;position:relative;z-index:2}
-#hub.world .hscroll{pointer-events:none;overflow:visible;background:none}
-#hub.world .hbody{max-width:none;margin:0;padding-top:10px;padding-bottom:0;gap:0}
-#hub.world .hbig,#hub.world .hlede,#hub.world .hgrid{display:none}
-#hub.world .hnote{align-self:flex-start;max-width:min(620px,100%);min-height:0;padding:5px 11px;border-radius:14px;background:rgba(21,16,31,.84);border:1px solid #433858;pointer-events:none}
-#hub.world .hnote:empty{display:none}
-#hubLabels{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none;z-index:0}
-#hub.world #hubLabels{display:block}
-.hlab{position:absolute;left:0;top:0;will-change:transform;max-width:176px;padding:4px 9px 5px;border-radius:8px;background:rgba(21,16,31,.86);border:1px solid #433858;color:#f1ecfb;text-align:center;pointer-events:none;box-shadow:0 3px 10px rgba(8,4,20,.45)}
-.hlab b{display:block;font:700 11.5px/1.3 var(--font-head);letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hlab .hlby{display:block;color:#bdb2d9;font-size:9.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hlab .hlby .hwho{color:#e4dcf7;font-weight:600}
-.hlab .hlst{color:#ffcf8a}
-.hlab.mine{border-color:var(--accent)}
-.hlab.load{opacity:.78}
-.hlab.bad{border-color:#8c4256}
-.hlab.hov{border-color:#fff;z-index:1}
-.hlab.sel{background:rgba(58,44,100,.96);border-color:#b9a4ff;z-index:2}
-#hubSel{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(300px,calc(100% - 24px));max-height:calc(100% - 110px);overflow:auto;pointer-events:auto;border-radius:12px;box-shadow:0 14px 40px rgba(8,4,20,.6)}
-#hubSel[hidden]{display:none}
-#hubSel .hcard{position:relative;background:rgba(27,21,39,.97)}
-#hubSel .hsx{position:absolute;z-index:2;right:7px;top:7px;width:26px;height:26px;padding:0;border-radius:13px;background:rgba(14,10,22,.82);border:1px solid #54466a}
-#hubSel .hsx svg{width:12px;height:12px}
-#hubSel .hqerr{color:#ffd5dc}
-
-/* comments on a post */
-#hubGrid{align-items:start}
 canvas.spread{cursor:ew-resize}
-#hubNameBox{position:absolute;inset:0;z-index:8;pointer-events:auto;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,6,20,.72)}
-#hubNameBox[hidden]{display:none}
-#hubNameBox form{width:min(360px,100%);display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid #6a5a96;box-shadow:0 14px 40px rgba(8,4,20,.6)}
-#hubNameBox h3{margin:0;font:700 16px/1.2 var(--font-head)}
-#hubNameBox p{margin:0;color:var(--dim);font-size:11.5px;line-height:1.55}
-#hubNameBox input{width:100%;box-sizing:border-box;height:34px;background:#181225;border:1px solid var(--line);border-radius:6px;padding:0 9px;font:inherit;color:var(--fg)}
-#hubNameBox .hrow{display:flex;gap:8px}
-#hubNameBox .hgo{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a;font-weight:700}
-#ownerBox{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,6,20,.72)}
-#ownerBox[hidden]{display:none}
-#ownerBox form{width:min(360px,100%);display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;background:var(--panel);border:1px solid #6a5a96;box-shadow:0 14px 40px rgba(8,4,20,.6)}
-#ownerBox h3{margin:0;font:700 16px/1.2 var(--font-head)}
-#ownerBox p{margin:0;color:var(--dim);font-size:11.5px;line-height:1.55}
-#ownerBox input{width:100%;box-sizing:border-box;height:34px;background:#181225;border:1px solid var(--line);border-radius:6px;padding:0 9px;font:inherit;color:var(--fg)}
-#ownerBox .hrow{display:flex;gap:8px}
-#ownerBox .hgo{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a;font-weight:700}
-#hubBoard{min-width:0;border:1px solid #54466a;border-radius:10px;background:rgba(26,19,40,.94);padding:6px 8px 8px;pointer-events:auto}
-#hubBoard.float{position:absolute;left:14px;top:64px;z-index:5;width:262px;max-width:calc(100% - 28px);max-height:46%;overflow:auto}
-#hubBoard.inline{margin:0 0 16px;max-width:560px}
-#hubBoard .hbhd{display:flex;align-items:center;width:100%;height:26px;padding:0 4px;background:transparent;border:0;color:#d8cff0;font-size:10.5px;letter-spacing:.12em;font-weight:700;text-align:left}
-#hubBoard .hbhd::after{content:'';margin-left:auto;width:6px;height:6px;border-right:2px solid #a99dc4;border-bottom:2px solid #a99dc4;transform:rotate(45deg) translateY(-2px)}
-#hubBoard.shut .hbhd::after{transform:rotate(-45deg)}
-#hubBoard ol{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-#hubBoard .hbr{display:flex;align-items:stretch;gap:3px;min-width:0}
-#hubBoard .hbgo{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid #3a3050;text-align:left;color:var(--fg)}
-#hubBoard .hbgo:hover{border-color:#b9a4ff}
-#hubBoard .hbrk{flex:none;width:26px;font-weight:800;color:#ffd987;font-size:12px}
-#hubBoard .hbr:nth-child(n+4) .hbrk{color:#c9b8ff}
-#hubBoard .hbtx{min-width:0;display:flex;flex-direction:column}
-#hubBoard .hbt{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hubBoard .hbby{font-size:10px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hubBoard .hbmv{flex:none;width:26px;padding:0;border-radius:7px;font-size:12px}
-#hubBoard .hbmv[disabled]{opacity:.35}
-#hubBoard .hbnone{margin:4px 4px 2px;color:var(--dim);font-size:11px;line-height:1.5}
-#hubOwnerBtn.on{background:linear-gradient(#e6c76e,#c7a24a);border-color:#f3dc9a;color:#2a2008}
-.hbtns .hcb{background:#2f2742;border-color:#54466a;color:#d8cff0}
-.hbtns .hcb.on{background:#4a3d70;border-color:#b9a4ff;color:#fff}
-.hcom{display:flex;flex-direction:column;gap:7px;padding:2px 12px 12px;min-width:0;border-top:1px solid #35294a;margin-top:2px;padding-top:10px}
-.hcl{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:auto;overscroll-behavior:contain;padding-right:2px}
-.hcm{min-width:0;padding:6px 9px 7px;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid #3a3050}
-.hcm.mine{border-color:#5d4d86;background:rgba(160,140,230,.09)}
-.hch{display:flex;align-items:center;gap:6px;min-width:0;font-size:10px;color:var(--dim)}
-.hch .hwho{color:#e4dcf7;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.hch .hptag{flex:none;padding:1px 5px;border-radius:5px;background:#3a2f58;color:#cdbfff;font-size:8.5px;letter-spacing:.08em;font-weight:700}
-.hch .hcx{flex:none;margin-left:auto;width:20px;height:20px;padding:0;border-radius:10px;background:transparent;border:1px solid transparent;color:#a99dc4}
-.hch .hcx:hover{background:#4a2634;border-color:#8c4256;color:#ffd5dc}
-.hch .hcx svg{width:10px;height:10px}
-.hcm p{margin:3px 0 0;font-size:12px;line-height:1.45;color:#ece7f8;overflow-wrap:anywhere;white-space:pre-wrap}
-.hcnone{margin:0;color:var(--dim);font-size:11px;line-height:1.5}
-.hcin{width:100%;box-sizing:border-box;min-height:52px;resize:vertical;background:#181225;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:12px/1.45 var(--font-ui);color:var(--fg)}
-.hcrow{display:flex;align-items:center;gap:8px}
-.hcrow button{height:28px;padding:0 12px;font-size:10.5px;letter-spacing:.07em;font-weight:600}
-.hcrow small{margin-left:auto;color:var(--dim);font-size:10px}
-.hcrow .hgo{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a}
-.hcrow .hgo:hover{background:linear-gradient(#e6def8,#c6b9ea)}
-.hcrow button[disabled]{opacity:.5;cursor:default}
-.hlab .hlcm{display:block;color:#c9b8ff;font-size:9.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hubHint{position:absolute;z-index:2;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:10px;max-width:min(560px,calc(100% - 340px));padding:6px 8px 6px 12px;border-radius:10px;background:rgba(21,16,31,.84);border:1px solid #433858;color:var(--dim);font-size:10.5px;line-height:1.4;pointer-events:auto}
-#hub.world #hubHint{display:flex}
-#hubHint button{height:26px;padding:0 10px;font-size:10px;letter-spacing:.08em;font-weight:600;flex:none}
-@media (max-width:900px){ #hubHint{max-width:none} #hubHint span{display:none} #hubHint{padding:4px} }
-@media (max-width:760px){ #hubSel:not([hidden]) ~ #hubHint{display:none!important} }
+/* multiplayer */
+.tab.mptab{cursor:pointer;font-family:inherit}
+.tab.mptab:hover{background:#463b5e}
+.tab.mptab.open{border-color:var(--accent)}
+.tab.mptab.live{border-color:var(--ok);color:#d6ffc2}
+#mp{left:8px;top:56px;z-index:30;width:min(560px,calc(100% - 16px));max-height:calc(100% - 64px);overflow:auto;padding:0}
+#mp[hidden],#mp [hidden]{display:none!important}
+#mp .mph{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#mp .mph b{font-family:var(--font-head);font-size:13px;letter-spacing:.04em}
+#mp .mps{flex:1;min-width:0;text-align:right;color:var(--dim);font-size:9.5px;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp .mps.live{color:var(--ok)}
+#mp .mph button{width:22px;height:22px;padding:0;background:transparent;border-color:transparent}
+#mp .mpb{padding:9px 10px;display:flex;flex-direction:column;gap:8px}
+#mp .mpb > div{display:flex;flex-direction:column;gap:8px}
+#mp .mpb > .mpcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+#mp .mpcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+#mp .mpcol > div{display:flex;flex-direction:column;gap:8px}
+#mp .mpcol > .mpr{flex-direction:row}
+@media (max-width:640px){#mp .mpb > .mpcols{grid-template-columns:minmax(0,1fr)}}
+#mp .mpl{color:var(--dim);font-size:9.5px;letter-spacing:.1em;font-weight:600}
+#mp .mpn{margin:0;color:var(--dim);font-size:10.5px;line-height:1.45}
+#mp .mpn.err{color:var(--danger)}
+#mp .mpr{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+#mp .mpr input{flex:1;min-width:0;height:28px}
+#mp .mpwho{justify-content:space-between;flex-wrap:nowrap}
+#mp .mpwho .mpn{flex:1;min-width:0;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mp .mpwho button{height:20px;font-size:9.5px;padding:0 7px}
+#mp .mpcode{flex:1;min-width:0;padding:5px 9px;background:#150f20;border:1px solid var(--line);border-radius:6px;font:600 15px var(--font-ui);letter-spacing:.16em;color:var(--accent);user-select:all;text-align:center;white-space:nowrap}
+#mp #mpjin{text-transform:uppercase;letter-spacing:.08em}
+#mp .mplist{display:flex;flex-direction:column;gap:3px}
+#mp .mprow{display:flex;align-items:center;gap:7px;padding:3px 6px;border-radius:5px;background:#2a2140;min-width:0}
+#mp .mprow .dot{width:11px;height:11px;border-radius:50%;flex:none}
+#mp .mprow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mp .mprow .mt{color:var(--dim);font-size:9.5px;white-space:nowrap;max-width:44%;overflow:hidden;text-overflow:ellipsis}
+#mp .mprow button{height:20px;padding:0 6px;font-size:9.5px}
+#mp #mpbtns button{flex:1 1 auto}
+.mplabel{position:absolute;z-index:1;pointer-events:none;transform:translate(-50%,-165%);padding:2px 8px;border-radius:10px;font-size:10.5px;font-weight:700;color:#150f20;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.mplabel[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 
@@ -521,6 +366,35 @@ canvas.spread{cursor:ew-resize}
   <div id="hint"><b>Drag a part</b> to rotate it</div>
   <button id="fxchip" class="panel" type="button" hidden></button>
   <button id="mapsbtn" class="panel" type="button" aria-haspopup="dialog"><span class="mi" data-ic="map"></span><span class="ml">MAPS</span></button>
+  <div id="mp" class="panel" hidden role="dialog" aria-label="Multiplayer">
+    <div class="mph"><b>MULTIPLAYER</b><span class="mps" id="mpstat"></span><button id="mpx" class="icon" type="button" title="Close" aria-label="Close">&times;</button></div>
+    <div class="mpb">
+      <p class="mpn" id="mpmsg" hidden></p>
+      <div id="mpname">
+        <label class="mpl" for="mpnin">YOUR PLAYER NAME</label>
+        <div class="mpr"><input id="mpnin" type="text" maxlength="20" placeholder="Type a name" autocomplete="off" spellcheck="false"><button id="mpnok" type="button">OK</button></div>
+        <p class="mpn">You need a name to play. Other players see it next to your orb.</p>
+      </div>
+      <div id="mpmain" class="mpcols" hidden>
+        <div class="mpcol">
+          <div class="mpr mpwho"><span class="mpn" id="mpplaying"></span><button id="mprename" type="button">CHANGE NAME</button></div>
+          <div class="mpl">SHARE CODE</div>
+          <div class="mpr"><div class="mpcode" id="mpcode"></div><button id="mpcopy" type="button">COPY</button></div>
+          <p class="mpn" id="mpcodehelp"></p>
+          <label class="mpl" for="mpjin">JOIN SOMEONE ELSE’S CODE</label>
+          <div class="mpr"><input id="mpjin" type="text" maxlength="14" placeholder="XXXXX-XXXXX" autocomplete="off" spellcheck="false"><button id="mpjoin" type="button">JOIN</button></div>
+        </div>
+        <div class="mpcol">
+          <div id="mpplayers" hidden>
+            <div class="mpl">PLAYERS</div>
+            <div class="mplist" id="mplist"></div>
+          </div>
+          <div class="mpr" id="mpbtns"><button id="mpstart" type="button" hidden>START A SESSION</button><button id="mpleave" type="button" hidden>LEAVE SESSION</button><button id="mpkeep" type="button" hidden title="Leave, but keep the shared animation as the one you are working on. Undo brings your own animation back.">LEAVE AND KEEP THIS ANIMATION</button></div>
+          <p class="mpn" id="mpnote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <aside id="inspector" class="panel" aria-label="Pose inspector">
     <div class="ih"><b id="selname">TORSO</b><span id="keybadge">NO KEY</span><button id="inspToggle" class="icon" title="Collapse inspector" aria-label="Collapse inspector">–</button></div>
@@ -551,7 +425,7 @@ canvas.spread{cursor:ew-resize}
     <div class="menubar" id="menubar">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="#1b1527" stroke="#6a5a86" stroke-width="1.3"/><circle cx="16" cy="16" r="9" fill="#0e0a16" stroke="#8a74b8" stroke-width="1.2"/><path d="M16 5.5a10.5 10.5 0 0 1 0 21 7.5 7.5 0 0 0 0-21z" fill="#b9a4ff" opacity=".92"/><circle cx="19.5" cy="13" r="2" fill="#7be0ff"/></svg>
       <span class="tab" id="tabTL" title="Double-click to collapse or expand the timeline">TIMELINE</span>
-      <button class="tab hubtab" id="tabHub" type="button" aria-haspopup="dialog" title="HUB: post your animations and watch the ones other people shared (H)">HUB</button>
+      <button class="tab mptab" id="tabMP" type="button" title="Animate together with other people, live">MULTIPLAYER</button>
       <span class="vsep"></span>
       <button class="m" data-menu="FILE">FILE</button>
       <button class="m" data-menu="ITEM">ITEM</button>
@@ -635,60 +509,6 @@ canvas.spread{cursor:ew-resize}
 </div>
 <input id="filein" type="file" accept=".json,application/json" hidden>
 <div id="toast" hidden></div>
-
-<div id="hub" hidden role="dialog" aria-modal="true" aria-labelledby="hubTitleH">
-  <header class="hh">
-    <div class="htabs">
-      <button id="hubEditor" class="htab" type="button" title="Back to the editor (Esc)">EDITOR</button>
-      <button id="hubHome" class="htab on" type="button" aria-current="page">HUB</button>
-    </div>
-    <input id="hubQ" type="text" maxlength="60" placeholder="Search animations" aria-label="Search the HUB" autocomplete="off">
-    <div class="hfilt"><button id="hubAll" type="button" class="on">ALL</button><button id="hubMine" type="button">MINE</button></div>
-    <span class="spacer"></span>
-    <button id="hubView" class="hview" type="button">LIST</button>
-    <button id="hubPostBtn" class="hpost" type="button">+ POST AN ANIMATION</button>
-    <button id="hubClose" class="hclose" type="button" aria-label="Close the HUB" title="Close (Esc)">&times;</button>
-  </header>
-  <div class="hscroll" id="hubScroll">
-    <div class="hbody">
-      <h2 class="hbig" id="hubTitleH">HUB</h2>
-      <p class="hlede">Post the animation you are working on, and everyone this page is shared with can watch it, or open their own copy to learn from it. The 3D VIEW button shows them all at once, as cubes on a baseplate. Share the page from its Share menu: a Viewer can watch, a Contributor can post too.</p>
-      <p class="hnote" id="hubNote" role="status"></p>
-      <form class="hform" id="hubForm" hidden autocomplete="off">
-        <div class="hfprev"><canvas id="hubThumb" width="224" height="126" aria-label="Preview picture of the post"></canvas><div class="hfcap" id="hubThumbCap"></div></div>
-        <div class="hffields">
-          <label for="hubTitle">TITLE</label>
-          <input id="hubTitle" type="text" maxlength="60">
-          <label for="hubDesc">ABOUT IT (OPTIONAL)</label>
-          <textarea id="hubDesc" maxlength="280" rows="3" placeholder="What is it? What did you try?"></textarea>
-          <label class="hchk"><input id="hubCopy" type="checkbox" checked> Let people open their own copy in their editor</label>
-          <div class="hfstats" id="hubStats"></div>
-          <div class="hfbtns"><button id="hubSend" class="hpost" type="submit">POST IT</button><button id="hubCancel" type="button">CANCEL</button></div>
-          <p class="hnote" id="hubFormMsg" role="status"></p>
-        </div>
-      </form>
-      <div class="hgrid" id="hubGrid"></div>
-    </div>
-  </div>
-  <div id="hubLabels" aria-hidden="true"></div>
-  <aside id="hubSel" hidden aria-label="The selected animation"></aside>
-  <div id="hubHint"><span>Drag to turn the view &middot; scroll to zoom &middot; W A S D to fly &middot; click a cube &middot; double-click to fly to it</span><button id="hubFit" type="button" title="Fly back to see every cube">VIEW ALL</button></div>
-</div>
-<div id="watchbar" hidden role="region" aria-label="Watching an animation from the HUB">
-  <div class="wtop">
-    <button id="wBack" type="button" title="Back to the HUB (Esc)">&lsaquo; HUB</button>
-    <div class="wtitle"><b id="wName"></b><span id="wBy"></span></div>
-    <button id="wCopy" type="button" title="Replace the animation in your editor with a copy of this one">OPEN A COPY</button>
-    <button id="wEditor" type="button" title="Go back to your own animation">MY EDITOR</button>
-  </div>
-  <div class="wctl">
-    <button id="wPlay" type="button" aria-label="Play or pause (Space)"></button>
-    <input id="wScrub" type="range" min="0" max="60" step="1" value="0" aria-label="Position in the animation">
-    <span id="wTime">00:00.000</span>
-    <select id="wSpeed" aria-label="Playback speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
-    <button id="wLoop" type="button" aria-pressed="false" title="Loop (L)">LOOP</button>
-  </div>
-</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -1355,6 +1175,8 @@ var cur = 0, playing = false, speed = 1, sel = 'Torso', defaultEase = 'linear';
 var selKeys = new Set(), clip = null, muted = {};
 var multi = new Set(), clipMode = 'keys', partClip = null, batching = false, histLock = false;
 var hist = [], redoStack = [], editing = false;
+var histRC = [], redoRC = [];
+var MP = { on: false, phase: 'off', guard: false, rc: 0, last: {}, ptr: false, ptrAt: 0, act: 0, pend: {}, pendOn: false, snap: false, orbs: {}, gen: 0, left: false, err: '', name: '', stash: null, nr: null, unsubs: [], xfers: [], buf: [], seen: {}, known: {}, lp: {}, skip: {}, needAt: {}, shadow: null, cur: null, renaming: false, code: '', group: null, rows: {}, seq: 0, served: false };
 var ui = { grid: true, joints: false };
 var needsRender = true, needTL = true, lastT = 0;
 /* screen effects and event kinds (see the events section) */
@@ -1467,7 +1289,7 @@ function envSet(p) {
   Object.keys(envState).forEach(function (k) { m[k] = envState[k]; });
   Object.keys(p).forEach(function (k) { m[k] = p[k]; });
   var n = envNorm(m); Object.keys(n).forEach(function (k) { envState[k] = n[k]; });
-  proj.env = envState; envApply(); markDirty(); envKeyCapture(before);
+  proj.env = envState; envApply(); markDirty(); mpEnvTouched(); envKeyCapture(before);
   if (envState.map !== prev) { tilted = envTiltForSky(prev); envRefreshPop(); } else envMarkCards();
   return tilted;
 }
@@ -1959,7 +1781,7 @@ function bodyScale(P, sv) {
   P.mesh.scale.set(a, b, c); P.mesh.position.set(P.off[0] * a, P.off[1] * b, P.off[2] * c);
 }
 function applyPose() { applyPoseBody(); scene.updateMatrixWorld(true); updateGizmo(); fxUpdate(); envKeyApply(); }
-/* the rig and the props moved into the pose of the playhead. The HUB's baseplate runs just this part, once per post. */
+/* the rig and the props moved into the pose of the playhead. */
 function applyPoseBody() {
   torsoNowCur();
   PARTS.forEach(function (P) {
@@ -2148,8 +1970,8 @@ function disposeExtra(id) {
   delete X3[id]; delete PART[id];
 }
 function attachParent(x) {
-  if (!x.attach || x.attach === 'World') return hubRoot || scene;
-  var T = PART[x.attach]; if (!T) return hubRoot || scene;
+  if (!x.attach || x.attach === 'World') return scene;
+  var T = PART[x.attach]; if (!T) return scene;
   return T.extra ? T.g : T.mesh;
 }
 /* makes the 3D objects match proj.extras: builds new ones, drops old ones, re-parents them to what they follow */
@@ -2518,28 +2340,29 @@ function normExtras(o, P) {
 
 /* ---------- history ---------- */
 function snapshot() { return JSON.stringify(proj); }
-function pushHist() { if (histLock || watching) return; hist.push(snapshot()); if (hist.length > 120) hist.shift(); redoStack.length = 0; }
+function pushHist() { if (histLock) return; hist.push(snapshot()); histRC.push(MP.rc); if (hist.length > 120) { hist.shift(); histRC.shift(); } redoStack.length = 0; redoRC.length = 0; }
 function beginEdit() { if (!editing) { pushHist(); editing = true; } }
 function endEdit() { editing = false; }
 function restore(str) { proj = JSON.parse(str); proj.env = envState; if (!proj.extras) proj.extras = []; syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); syncHeader(); fitTimeline(); setCur(Math.min(cur, proj.length)); markDirty(); }
-function undo() { if (!hist.length) { toast('Nothing to undo'); return; } redoStack.push(snapshot()); restore(hist.pop()); toast('Undo'); }
-function redo() { if (!redoStack.length) { toast('Nothing to redo'); return; } hist.push(snapshot()); restore(redoStack.pop()); toast('Redo'); }
+function undo() { if (!hist.length) { toast('Nothing to undo'); return; } redoStack.push(snapshot()); redoRC.push(MP.rc); restore(mpRebase(hist.pop(), histRC.pop())); toast('Undo'); }
+function redo() { if (!redoStack.length) { toast('Nothing to redo'); return; } hist.push(snapshot()); histRC.push(MP.rc); restore(mpRebase(redoStack.pop(), redoRC.pop())); toast('Redo'); }
 document.addEventListener('pointerup', endEdit);
 document.addEventListener('change', endEdit, true);
 
 /* ---------- persistence ---------- */
 var LS_KEY = 'umbra-animator-v1', saveTimer = 0;
 function saveLocal(silent) {
-  if (watching) return;
+  if (MP.guard) { if (!silent) toast('Saving is off while you are in someone else’s session'); return; }
   try { localStorage.setItem(LS_KEY, snapshot()); if (!silent) toast('Saved in this browser'); }
   catch (e) { if (!silent) toast('This browser blocked saving. Use Export JSON.'); }
 }
 function loadLocal(silent) {
+  if (MP.on) { if (!silent) toast('Leave the multiplayer session first (MULTIPLAYER tab).'); return false; }
   try { var s = localStorage.getItem(LS_KEY); if (!s) { if (!silent) toast('Nothing saved in this browser yet'); return false; }
     var P = normalizeProject(JSON.parse(s)); if (!silent) pushHist(); proj = P; afterLoad(); if (!silent) toast('Loaded'); return true; }
   catch (e) { if (!silent) toast('Could not read the saved animation'); return false; }
 }
-function markDirty() { if (watching) return; clearTimeout(saveTimer); saveTimer = setTimeout(function () { saveLocal(true); }, 700); }
+function markDirty() { clearTimeout(saveTimer); saveTimer = setTimeout(function () { saveLocal(true); }, 700); }
 function afterLoad() { syncExtras(); buildTracks(); selKeys.clear(); selEvent = null; clearScratch(); if (popKey === 'events') refreshPop(); cur = 0; syncHeader(); fitTimeline(); setCur(0); needTL = true; envAdopt(); envKeyApply(); }
 
 /* ---------- toast / modal ---------- */
@@ -2582,14 +2405,15 @@ function exportJSON() {
     buttons: [{ label: 'Copy', fn: function () { copyText(text); } }, { label: 'Download .json', fn: function () { saveFile(safeName() + '.json', text); } }] });
 }
 function importJSON() {
+  if (mpBlock()) return;
   openModal({ title: 'Import JSON', hint: 'Paste an exported animation below, or choose a .json file.', text: '', placeholder: '{ "format": "umbra-animator", ... }',
     buttons: [{ label: 'Choose file', fn: function () { $('#filein').click(); } },
-              { label: 'Load', fn: function (txt) { try { var P = normalizeProject(JSON.parse(txt)); pushHist(); proj = P; afterLoad(); closeModal(); toast('Imported ' + proj.name); } catch (e) { toast('That isn’t a valid animation file'); } } }] });
+              { label: 'Load', fn: function (txt) { try { if (mpBlock()) return; var P = normalizeProject(JSON.parse(txt)); pushHist(); proj = P; afterLoad(); closeModal(); toast('Imported ' + proj.name); } catch (e) { toast('That isn’t a valid animation file'); } } }] });
 }
 $('#filein').addEventListener('change', function () {
   var f = this.files && this.files[0]; if (!f) return;
   var rd = new FileReader();
-  rd.onload = function () { try { var P = normalizeProject(JSON.parse(String(rd.result))); pushHist(); proj = P; afterLoad(); closeModal(); toast('Imported ' + proj.name); } catch (e) { toast('That isn’t a valid animation file'); } };
+  rd.onload = function () { try { if (mpBlock()) return; var P = normalizeProject(JSON.parse(String(rd.result))); pushHist(); proj = P; afterLoad(); closeModal(); toast('Imported ' + proj.name); } catch (e) { toast('That isn’t a valid animation file'); } };
   rd.readAsText(f); this.value = '';
 });
 
@@ -2784,8 +2608,8 @@ function mirrorPose() {
   applyPose(); refreshInspector(); needTL = true; markDirty(); toast('Mirrored the pose at frame ' + f);
 }
 function resetPose() { if (playing) pause(); roundCur(); pushHist(); selIds().forEach(function (id) { resetTrackAt(id, Math.round(cur)); }); applyPose(); refreshInspector(); needTL = true; markDirty(); }
-function newProject() { pushHist(); proj = blankProject(); afterLoad(); markDirty(); toast('New animation'); }
-function loadDemo() { pushHist(); proj = demoProject(); afterLoad(); markDirty(); }
+function newProject() { if (mpBlock()) return; pushHist(); proj = blankProject(); afterLoad(); markDirty(); toast('New animation'); }
+function loadDemo() { if (mpBlock()) return; pushHist(); proj = demoProject(); afterLoad(); markDirty(); }
 
 /* ---------- selection / inspector ---------- */
 var rows = [];
@@ -3538,7 +3362,6 @@ function buildTracks() {
 function updateReadouts() {
   var fi = $('#frame'); if (document.activeElement !== fi) fi.value = Math.round(cur);
   $('#timelbl').textContent = fmtTime(cur / proj.fps);
-  if (watching) { watchSync(); return; }
   refreshInspector();
 }
 function setCur(f) {
@@ -3553,7 +3376,6 @@ function play() {
   var R = rangeBounds(); clearScratch(); holdLeft = 0;
   if (cur >= R.b || cur < R.a) setCur(R.a);
   playing = true; lastT = performance.now(); $('#bPlay').innerHTML = IC.pause; $('#bPlay').classList.add('on');
-  if (watching) watchSync();
 }
 function pause() { playing = false; holdLeft = 0; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
 function togglePlay() { playing ? pause() : play(); }
@@ -3645,11 +3467,6 @@ function unlockMouse() { try { if (document.pointerLockElement === gl && documen
 gl.addEventListener('pointerdown', function (e) {
   gl.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pointers.size === 2) { var a = Array.from(pointers.values()); pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); drag = { mode: 'pinch' }; return; }
-  if (watching) { /* watching: left-drag turns the camera round, nothing can be picked or changed */
-    var wm = e.button === 2 ? (e.shiftKey ? 'pan' : 'look') : e.button === 1 ? 'pan' : 'orbit';
-    lookHeld = (wm === 'look'); if (wm !== 'orbit' && e.pointerType !== 'touch') lockMouse(); if (e.button === 1) e.preventDefault();
-    drag = { x: e.clientX, y: e.clientY, mode: wm, part: null, canClick: false, moved: false }; return;
-  }
   var gh = e.button === 0 ? pickGizmo(e) : null;
   if (gh) {
     drag = { x: e.clientX, y: e.clientY, mode: gh.type === 'rot' ? 'grot' : gh.type === 'scale' ? 'gscale' : 'gmove', axis: gh.axis, part: sel };
@@ -3679,7 +3496,7 @@ gl.addEventListener('pointermove', function (e) {
   if (!drag) return;
   if (drag.mode === 'pinch') {
     if (pointers.size < 2) return; var a = Array.from(pointers.values()); var d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-    if (pinchD > 0) { radius = Math.max(1.5, Math.min(hubZoomMax, radius * pinchD / d)); placeFromTarget(); updateCamera(); } pinchD = d; return;
+    if (pinchD > 0) { radius = Math.max(1.5, Math.min(60, radius * pinchD / d)); placeFromTarget(); updateCamera(); } pinchD = d; return;
   }
   var dx, dy;
   if (document.pointerLockElement === gl) { dx = e.movementX || 0; dy = e.movementY || 0; drag.wasLocked = true; }
@@ -3733,7 +3550,7 @@ function endPointer(e) {
 }
 gl.addEventListener('pointerup', endPointer); gl.addEventListener('pointercancel', endPointer);
 gl.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-gl.addEventListener('wheel', function (e) { e.preventDefault(); radius = Math.max(1.5, Math.min(hubZoomMax, radius * Math.exp(Math.max(-250, Math.min(250, e.deltaY)) * 0.0012))); placeFromTarget(); updateCamera(); }, { passive: false });
+gl.addEventListener('wheel', function (e) { e.preventDefault(); radius = Math.max(1.5, Math.min(60, radius * Math.exp(Math.max(-250, Math.min(250, e.deltaY)) * 0.0012))); placeFromTarget(); updateCamera(); }, { passive: false });
 
 /* ---------- timeline canvas ---------- */
 var tlc = $('#tl'), tx = tlc.getContext('2d');
@@ -4093,8 +3910,8 @@ var MENUS = {
     { l: 'New animation', f: newProject }, { l: 'Load walk cycle demo', f: loadDemo }, '-',
     { l: 'Save in this browser', k: 'save', f: function () { saveLocal(false); } }, { l: 'Load from this browser', f: function () { loadLocal(false); } }, '-',
     { l: 'Export JSON…', f: exportJSON }, { l: 'Import JSON…', f: importJSON }, { l: 'Export Roblox Luau…', f: exportLuau }, '-',
-    { l: 'Open the HUB…', k: 'hub', f: function () { hubOpen(); } }, { l: 'Post this animation to the HUB…', f: function () { hubOpen(true); } }, '-',
-    { l: 'Snapshot (PNG)', k: 'snapshot', f: snapshotPNG }
+    { l: 'Snapshot (PNG)', k: 'snapshot', f: snapshotPNG }, '-',
+    { l: 'Multiplayer…', f: mpOpenPanel }
   ]; },
   ITEM: function () { return [
     { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
@@ -4126,7 +3943,7 @@ var MENUS = {
     { l: 'Timeline expanded', on: !$('#dock').classList.contains('min'), f: toggleDock }, { l: 'Curve editor', on: !$('#curves').hidden, k: 'curves', f: toggleCurves }
   ]; },
   SETTINGS: function () { return [
-    { l: 'Keybinds…', k: 'help', f: openKeybinds }, { l: 'Animation settings…', f: openSettings }, { l: HUB.ocode ? 'Owner code… (unlocked)' : 'Owner code…', f: ownerOpen }, '-',
+    { l: 'Keybinds…', k: 'help', f: openKeybinds }, { l: 'Animation settings…', f: openSettings }, '-',
     { l: 'Spread keys (drag selected keys closer or farther)', on: spreadMode, k: 'spread', f: toggleSpread },
     { l: 'Auto-key', on: autoKey, k: 'autoKey', f: function () { setAutoKey(!autoKey); } },
     { l: 'Mirror mode', on: symmetry, k: 'symmetry', f: function () { setSymmetry(!symmetry); } },
@@ -4646,13 +4463,7 @@ function fxDraw() {
   fxx.globalAlpha = 1;
 }
 /* the 3D draw. An impact frame swaps every material for one flat color, paints the background, and hides the floor, grid and editing aids. */
-function renderScene() {
-  if (!watching) { renderScene0(); return; }
-  var gz = gizmo.visible, ed = PARTS.map(function (P) { return P.edges.visible; }), jd = PARTS.map(function (P) { return P.joint ? P.joint.visible : false; }), back = extraEdgesOff();
-  gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; if (P.joint) P.joint.visible = false; });
-  try { renderScene0(); }
-  finally { gizmo.visible = gz; PARTS.forEach(function (P, i) { P.edges.visible = ed[i]; if (P.joint) P.joint.visible = jd[i]; }); back(); }
-}
+function renderScene() { mpBeforeRender(); renderScene0(); mpAfterRender(); }
 function renderScene0() {
   var im = FXS.impact;
   if (!im) { renderer.render(scene, camera); return; }
@@ -4733,9 +4544,10 @@ function snapshotPNG() {
   var gz = gizmo.visible, ed = PARTS.map(function (P) { return P.edges.visible; });
   gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; });
   var exBack = extraEdgesOff();
+  MP.snap = true;
   fxDraw(); renderScene();
   var done = function (blob) {
-    gizmo.visible = gz; PARTS.forEach(function (P, i) { P.edges.visible = ed[i]; }); exBack(); needsRender = true;
+    gizmo.visible = gz; PARTS.forEach(function (P, i) { P.edges.visible = ed[i]; }); exBack(); MP.snap = false; needsRender = true;
     if (!blob) { toast('Could not capture the viewport'); return; }
     saveFile(safeName() + '.png', blob);
   };
@@ -4907,7 +4719,6 @@ var ACTIONS = [
   { id: 'poses', group: 'PANELS', label: 'Pose library', def: ['KeyB'], run: function () { $('#tPoses').click(); } },
   { id: 'inspector', group: 'PANELS', label: 'Show or hide the inspector', def: ['KeyI'], run: toggleInspector },
   { id: 'snapshot', group: 'PANELS', label: 'Snapshot (PNG)', def: [], run: snapshotPNG },
-  { id: 'hub', group: 'PANELS', label: 'HUB: post and watch animations', def: ['KeyH'], run: function () { hubOpen(); } },
   { id: 'flyF', group: 'CAMERA', label: 'Fly forward (hold)', def: ['KeyW'], hold: true },
   { id: 'flyB', group: 'CAMERA', label: 'Fly back (hold)', def: ['KeyS'], hold: true },
   { id: 'flyL', group: 'CAMERA', label: 'Fly left (hold)', def: ['KeyA'], hold: true },
@@ -5030,7 +4841,6 @@ document.addEventListener('keydown', function (e) {
     assignBinding(tgt.act, tgt.slot, cc); renderKeybinds(); return;
   }
   boost = !!e.shiftKey;
-  if (HUB.open && !(watching && watching.world)) return; /* the HUB handles its own keys (on the baseplate the camera keys still fly) */
   var t = e.target, tag = t && t.tagName, mod = e.ctrlKey || e.metaKey, k = e.key;
   var field = tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox');
   if (field) {
@@ -5040,7 +4850,6 @@ document.addEventListener('keydown', function (e) {
     return;
   }
   if (!$('#modal').hidden || !$('#kbmodal').hidden || !$('#setmodal').hidden) { if (k === 'Escape') { closeModal(); closeKeybinds(); closeSettings(); } return; }
-  if (watching) { watchKey(e); return; }
   if (k === 'Escape') { closeMenu(); closePop(); setGizmo(false); clearMulti(); return; }
   var act = bindMap[comboFromEvent(e)];
   if (act) { e.preventDefault(); if (e.repeat && !act.repeat) return; act.run(e); return; }
@@ -5054,1270 +4863,911 @@ var prevFrame = 0, _mr = new THREE.Vector3();
 function moveCamera(dt) {
   var f = (keysDown.flyF ? 1 : 0) - (keysDown.flyB ? 1 : 0), r = (keysDown.flyR ? 1 : 0) - (keysDown.flyL ? 1 : 0), u = (keysDown.flyU ? 1 : 0) - (keysDown.flyD ? 1 : 0);
   if (!f && !r && !u) return;
-  var sp = (boost ? 4 : 16) * hubFly * dt;
+  var sp = (boost ? 4 : 16) * dt;
   fwdFromAngles(); _mr.set(-Math.cos(az), 0, -Math.sin(az));
   camPos.addScaledVector(camFwd, f * sp); camPos.addScaledVector(_mr, r * sp); camPos.y += u * sp;
   camPos.x = Math.max(-250, Math.min(250, camPos.x)); camPos.z = Math.max(-250, Math.min(250, camPos.z)); camPos.y = Math.max(0.2, Math.min(120, camPos.y));
   updateCamera();
 }
 
-/* ---------- HUB: post an animation, watch the ones other people posted ----------
-   Posts live in the page's shared database. Everyone has one page, hub/<their id>, that lists their posts (a small preview
-   picture and the details), and the animation itself sits in hub/<their id>/data/<post id>, packed small. Anyone the page is
-   shared with can read all of it; people can only write to their own page, and the page's owner can clear anything.
-   Watching swaps the post into the editor without touching your own animation: nothing is saved while you watch, and
-   leaving puts your animation, playhead, selection and camera back exactly as they were. The HUB itself is a place (see the
-   world section below): a baseplate with one cube per post, every animation playing at once. The list is the other view. */
-var HUB_COLL = 'hub', HUB_CCOLL = 'hubc', HUB_NCOLL = 'hubn', HUB_BCOLL = 'hubl', HUB_BMAX = 10, HUB_CMAX = 120, HUB_CLEN = 400, HUB_CPAGE_MAX = 90000, HUB_CSHOW = 60, HUB_MAX_POSTS = 16, HUB_MAX_PACKED = 225000, HUB_MAX_RAW = 4000000, HUB_PAGE_MAX = 240000;
-var HUB = { open: false, init: null, db: null, user: null, uid: null, owner: false, canPost: null, state: 'idle', slow: false, fresh: false, err: '',
-            authors: {}, names: {}, q: '', mine: false, arm: null, armT: 0, busy: false, opening: '', form: false, thumb: '', timer: 0, queue: Promise.resolve(),
-            view: 'world', noteText: '', noteCls: '',
-            ocode: false, ofail: 0, oblock: 0, board: [], bbusy: false, boardOpen: null, nick: {}, nstate: 'idle', comments: {}, cstate: 'idle', cbusy: false, drafts: {}, cOpen: {}, cscr: {}, cerr: {}, cwant: '' };
-var watching = null;
-
-function hubCap(name) {
-  try {
-    if (window.claude && typeof window.claude.use === 'function') return Promise.resolve(window.claude.use(name)).then(function (c) { return c || null; }, function () { return null; });
-  } catch (err) {}
-  return Promise.resolve(null);
-}
-function hubAsk(f, dflt) { try { return Promise.resolve(f()).then(function (v) { return v; }, function () { return dflt; }); } catch (err) { return Promise.resolve(dflt); } }
-function hubTxt(v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
-function hubNum(v, lo, hi, d) { v = Number(v); return isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d; }
-function hubThumbOk(s) { return (typeof s === 'string' && s.length < 40000 && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/]+={0,2}$/.test(s)) ? s : ''; }
-function hubUid(s) { return (typeof s === 'string' && /^[A-Za-z0-9_.~:@+\-]{1,120}$/.test(s)) ? s : ''; }
-function hubPid(s) { return (typeof s === 'string' && /^[A-Za-z0-9_\-]{1,48}$/.test(s)) ? s : ''; }
-function hubAgo(ts) {
-  if (!ts) return '';
-  var s = Math.max(0, (Date.now() - ts) / 1000);
-  if (s < 60) return 'just now';
-  if (s < 3600) return Math.floor(s / 60) + ' min ago';
-  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
-  if (s < 86400 * 14) return Math.floor(s / 86400) + ' d ago';
-  try { return new Date(ts).toLocaleDateString(); } catch (err) { return ''; }
-}
-function hubErr(code, n) { var e = new Error(code); e.hub = code; e.n = n; return e; }
-function hubMsg(e, what) {
-  var c = (e && (e.hub || e.code)) || '';
-  if (c === 'big') return 'That animation is too big to post: it packs to about ' + e.n + ' KB and the limit is about ' + Math.round(HUB_MAX_PACKED / 1000) + ' KB. Shorten it or use fewer parts.';
-  if (c === 'full') return 'You already have ' + HUB_MAX_POSTS + ' animations on the HUB. Delete one first.';
-  if (c === 'full-page') return 'Your HUB page is full. Delete an older animation first.';
-  if (c === 'full-board') return 'The leaderboard is full (' + HUB_BMAX + '). Take one off first.';
-  if (c === 'full-c') return 'You already have ' + HUB_CMAX + ' comments. Delete some of your older ones first.';
-  if (c === 'full-comments') return 'Your comments page is full. Delete some older comments first.';
-  if (c === 'invalid_argument') return (what === 'post' || what === 'comment') ? 'The HUB would not take that. ' + (what === 'comment' ? 'Commenting' : 'Posting') + ' needs Contributor access, so ask the owner to invite you as one.' : 'The HUB would not allow that.';
-  if (c === 'quota_exceeded') return 'The HUB’s storage is full. Delete an older animation first.';
-  if (c === 'resource_exhausted') return 'Too many requests at once. Wait a moment and try again.';
-  if (c === 'no-gunzip') return 'This browser can’t unpack that animation. Try a newer browser.';
-  if (c === 'missing') return 'That animation is gone. It may have been deleted.';
-  if (c === 'bad') return 'That post doesn’t hold a valid animation.';
-  if (c === 'too-big') return 'That animation is too large to open here.';
-  return 'Couldn’t ' + (what || 'do that') + (c ? ' (' + c + ')' : '') + '. Try again in a moment.';
-}
-
-/* ---- packing: the animation is stored gzipped (about a quarter of the size) so more of it fits in one database document ---- */
-function hubB64(u8) { var s = '', i; for (i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
-function hubUnB64(b) { var s = atob(b), u = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-function hubPack(text) {
-  if (typeof CompressionStream === 'function' && typeof Response === 'function' && typeof TextEncoder === 'function') {
-    try {
-      var cs = new CompressionStream('gzip'), w = cs.writable.getWriter();
-      w.write(new TextEncoder().encode(text)).catch(function () {}); w.close().catch(function () {});
-      return new Response(cs.readable).arrayBuffer().then(function (buf) { return { enc: 'gz', data: hubB64(new Uint8Array(buf)) }; }, function () { return { enc: 'raw', data: text }; });
-    } catch (err) {}
-  }
-  return Promise.resolve({ enc: 'raw', data: text });
-}
-function hubUnpack(enc, data) {
-  if (typeof data !== 'string') return Promise.reject(hubErr('bad'));
-  if (enc === 'raw') return data.length > HUB_MAX_RAW ? Promise.reject(hubErr('too-big')) : Promise.resolve(data);
-  if (enc !== 'gz' || typeof DecompressionStream !== 'function' || typeof TextDecoder !== 'function') return Promise.reject(hubErr('no-gunzip'));
-  return new Promise(function (res, rej) {
-    var bytes;
-    try { bytes = hubUnB64(data); } catch (err) { rej(hubErr('bad')); return; }
-    var ds = new DecompressionStream('gzip'), w = ds.writable.getWriter(), rd = ds.readable.getReader(), dec = new TextDecoder(), out = '', n = 0;
-    w.write(bytes).catch(function () {}); w.close().catch(function () {});
-    (function pump() {
-      rd.read().then(function (r) {
-        if (r.done) { res(out + dec.decode()); return; }
-        n += r.value.length;
-        if (n > HUB_MAX_RAW) { try { rd.cancel(); } catch (err) {} rej(hubErr('too-big')); return; } /* a bomb that unpacks to far more than it should is refused */
-        out += dec.decode(r.value, { stream: true }); pump();
-      }, function () { rej(hubErr('bad')); });
-    })();
-  });
-}
-
-/* ---- what the editor shows, as a post: the preview picture and the numbers on the card ---- */
-function hubStats() {
-  var keys = 0; TIDS().forEach(function (id) { keys += (proj.tracks[id] || []).length; });
-  return { len: proj.length, fps: proj.fps, rigs: 1 + rigIds().length, props: exList('part').length, fx: exList('fx').length, keys: keys };
-}
-function hubShoot() {
-  var W = 224, H = 126, c = document.createElement('canvas'), q = c.getContext('2d'), ok = false;
-  c.width = W; c.height = H;
-  if (renderer && gl.width > 8 && gl.height > 8) {
-    var gz = gizmo.visible, ed = PARTS.map(function (P) { return P.edges.visible; }), back = extraEdgesOff();
-    try {
-      gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; });
-      /* centered, a little closer than the editor's view (which leaves room for the timeline) */
-      camera.zoom = 1.12 * FXS.zoom; camera.setViewOffset(stageW, stageH, -FXS.shx, -FXS.shy, stageW, stageH); camera.updateProjectionMatrix();
-      fxDraw(); renderScene();
-      var src = gl;
-      if (FXS.layers.length || FXS.filter) {
-        var c2 = document.createElement('canvas'), q2 = c2.getContext('2d'); c2.width = gl.width; c2.height = gl.height;
-        try { if (FXS.filter) q2.filter = FXS.filter.replace(/blur\(([\d.]+)px\)/, function (m, v) { return 'blur(' + (Number(v) * fxDpr) + 'px)'; }); } catch (err) {}
-        q2.drawImage(gl, 0, 0); q2.filter = 'none';
-        if (FXS.layers.length) q2.drawImage(fxcv, 0, 0, c2.width, c2.height);
-        src = c2;
-      }
-      var sw = src.width, sh = src.height, cw = Math.min(sw, sh * W / H), ch = cw * H / W;
-      q.drawImage(src, (sw - cw) / 2, (sh - ch) / 2, cw, ch, 0, 0, W, H); ok = true;
-    } catch (err) { ok = false; }
-    finally { gizmo.visible = gz; PARTS.forEach(function (P, i) { P.edges.visible = ed[i]; }); back(); camKey = ''; applyCamFx(); needsRender = true; }
-  }
-  if (!ok) {
-    var g = q.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2d2450'); g.addColorStop(1, '#120e1b'); q.fillStyle = g; q.fillRect(0, 0, W, H);
-    q.fillStyle = '#b9a4ff'; q.font = '700 15px sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(String(proj.name || 'Animation').slice(0, 24), W / 2, H / 2);
-  }
-  return c;
-}
-function hubJpeg(c) {
-  var out = '', i, qs = [0.6, 0.48, 0.36, 0.26];
-  for (i = 0; i < qs.length; i++) { try { out = c.toDataURL('image/jpeg', qs[i]); } catch (err) { out = ''; } if (out && out.length < 14000) break; }
-  return (/^data:image\/(?:jpeg|png);base64,/.test(out) && out.length < 16000) ? out : '';
-}
-
-/* ---- the shared list ---- */
-function hubInit() {
-  if (HUB.init) return HUB.init;
-  HUB.state = 'loading';
-  HUB.init = Promise.all([hubCap('db'), hubCap('user')]).then(function (r) {
-    HUB.db = r[0]; HUB.user = r[1];
-    if (!HUB.db) { HUB.state = 'off'; return null; }
-    var u = HUB.user;
-    return Promise.all([u ? hubAsk(function () { return u.id(); }, null) : null, u ? hubAsk(function () { return u.isOwner(); }, false) : false, u ? hubAsk(function () { return u.can('data.write'); }, null) : null]).then(function (v) {
-      HUB.uid = hubUid(v[0]) || null; HUB.owner = v[1] === true; HUB.canPost = (v[2] === true || v[2] === false) ? v[2] : null;
-      hubSubscribe();
-    });
-  }).then(function () { hubPaint(); }, function () { HUB.state = 'error'; hubPaint(); });
-  return HUB.init;
-}
-function hubSubscribe() {
-  HUB.state = 'loading';
-  HUB.timer = setTimeout(function () { if (!HUB.fresh) { HUB.slow = true; hubPaint(); } }, 10000);
-  try {
-    HUB.db.collection(HUB_COLL).onSnapshot(function (snap) {
-      var a = {};
-      snap.docs.forEach(function (d) { var v = d.data(); if (v && v.posts && typeof v.posts === 'object' && !Array.isArray(v.posts)) a[d.id] = v.posts; });
-      HUB.authors = a; HUB.state = 'ready'; HUB.err = '';
-      if (!snap.metadata || !snap.metadata.fromCache) { HUB.fresh = true; HUB.slow = false; clearTimeout(HUB.timer); }
-      hubPaint();
-    }, function (e) { HUB.state = 'error'; HUB.err = (e && e.code) || ''; clearTimeout(HUB.timer); hubPaint(); });
-  } catch (err) { HUB.state = 'error'; HUB.err = (err && err.code) || ''; clearTimeout(HUB.timer); }
-  hubSubscribeC(); hubSubscribeN(); hubSubscribeB();
-}
-
-/* ---- a name for the HUB: everyone picks one the first time they open it (hubn/<their id> = { name }); it is what other people see on posts and comments ---- */
-function hubSubscribeN() {
-  HUB.nstate = 'loading';
-  try {
-    HUB.db.collection(HUB_NCOLL).onSnapshot(function (snap) {
-      var o = {};
-      snap.docs.forEach(function (d) { var v = d.data(), u = hubUid(d.id), n = v && hubTxt(v.name, 24); if (u && n) o[u] = n; });
-      HUB.nick = o; HUB.nstate = 'ready';
-      document.querySelectorAll('[data-by]').forEach(hubWho); if (HW.on) hwRelabel(); if (watching) watchBy();
-      hubPaint();
-    }, function () { HUB.nstate = 'error'; hubPaint(); });
-  } catch (err) { HUB.nstate = 'error'; }
-}
-function hubNameBox() {
-  var b = $('#hubNameBox');
-  if (b) return b;
-  b = mk('div'); b.id = 'hubNameBox'; b.hidden = true;
-  var f = mk('form'), t = mk('h3', '', 'Pick your HUB name'), p = mk('p', '', 'This is the name other people see next to the animations you post and the comments you write.'), i = mk('input'), m = mk('p', 'hqerr', ''), r = mk('div', 'hrow'), ok = mk('button', 'hgo', 'SAVE NAME'), no = mk('button', '', 'CANCEL');
-  i.type = 'text'; i.maxLength = 24; i.placeholder = 'Your name'; i.id = 'hubNameIn'; i.setAttribute('aria-label', 'Your HUB name'); ok.type = 'submit'; no.type = 'button'; no.id = 'hubNameNo'; ok.id = 'hubNameOk';
-  r.appendChild(ok); r.appendChild(no); [t, p, i, m, r].forEach(function (e) { f.appendChild(e); }); b.appendChild(f); $('#hub').appendChild(b);
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var n = hubTxt(i.value, 24); if (!n) { m.textContent = 'Type a name first.'; return; }
-    ok.disabled = true;
-    HUB.db.doc(HUB_NCOLL + '/' + HUB.uid).set({ v: 1, name: n }).then(function () { ok.disabled = false; HUB.nick[HUB.uid] = n; b.hidden = true; toast('You are “' + n + '” on the HUB'); document.querySelectorAll('[data-by]').forEach(hubWho); if (HW.on) hwRelabel(); hubPaint(); },
-      function (er) { ok.disabled = false; m.textContent = hubMsg(er, 'comment').replace('Commenting', 'Choosing a name'); });
-  });
-  no.addEventListener('click', function () { b.hidden = true; });
-  i.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); if (!no.hidden) b.hidden = true; } });
-  return b;
-}
-function hubAskName(force) {
-  if (!HUB.uid || HUB.canPost === false || HUB.nstate !== 'ready' || !HUB.db) return;
-  if (HUB.nick[HUB.uid] && !force) return;
-  var b = hubNameBox(), i = $('#hubNameIn');
-  if (!b.hidden) return;
-  b.hidden = false; i.value = HUB.nick[HUB.uid] || ''; $('#hubNameNo').hidden = !HUB.nick[HUB.uid]; $('#hubNameBox .hqerr').textContent = '';
-  setTimeout(function () { try { i.focus(); i.select(); } catch (err) {} }, 0);
-}
-
-/* ---- comments: each person's comments sit on their own page, hubc/<their id> = { items: { <comment id>: { k: '<author id>/<post id>', t: text, ts } } },
-   so nobody can change anyone else's words; the page's owner can clear any. Posts that are gone take their comments with them the next time that person comments. ---- */
-function hubSubscribeC() {
-  HUB.cstate = 'loading';
-  try {
-    HUB.db.collection(HUB_CCOLL).onSnapshot(function (snap) {
-      var out = {};
-      snap.docs.forEach(function (d) {
-        var uid = hubUid(d.id), v = d.data(); if (!uid || !v || !v.items || typeof v.items !== 'object' || Array.isArray(v.items)) return;
-        Object.keys(v.items).forEach(function (cid) {
-          var c = v.items[cid], k = (c && typeof c === 'object') ? c.k : '', parts, t;
-          if (!hubPid(cid) || typeof k !== 'string') return;
-          parts = k.split('/'); if (parts.length !== 2 || !hubUid(parts[0]) || !hubPid(parts[1])) return;
-          t = hubTxt(c.t, HUB_CLEN); if (!t) return;
-          (out[k] = out[k] || []).push({ cid: cid, uid: uid, t: t, ts: hubNum(c.ts, 0, 8.64e15, 0) });
-        });
-      });
-      Object.keys(out).forEach(function (k) { out[k].sort(function (a, b) { return (a.ts - b.ts) || (a.cid < b.cid ? -1 : 1); }); });
-      HUB.comments = out; HUB.cstate = 'ready'; hubPaint();
-    }, function () { HUB.cstate = 'error'; hubPaint(); });
-  } catch (err) { HUB.cstate = 'error'; }
-}
-
-/* ---- owner code: the code itself is not in this page, only a salted fingerprint of it (PBKDF2, 150000 rounds), so reading the page does not give it away.
-   It is checked here, in the browser: it decides who sees the owner tools, it is not a lock the database enforces. ---- */
-var OWNER_V = {"s": "RKrqr4LayK26OvArCtWyRg==", "n": 150000, "h": "kNr1sLubUjXX9EGEcENQDUnJLGs4+5ve65uIUi0ve/Y="};
-function ownB64(s) { var b = atob(s), a = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
-function ownerCheck(code) {
-  var c = window.crypto && window.crypto.subtle;
-  if (!c || typeof TextEncoder === 'undefined') return Promise.reject(new Error('nocrypto'));
-  return c.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']).then(function (k) {
-    return c.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: ownB64(OWNER_V.s), iterations: OWNER_V.n }, k, 256);
-  }).then(function (bits) {
-    var a = new Uint8Array(bits), w = ownB64(OWNER_V.h), d = a.length ^ w.length, i;
-    for (i = 0; i < a.length && i < w.length; i++) d |= a[i] ^ w[i];
-    return d === 0;
-  });
-}
-function ownerSet(on) {
-  HUB.ocode = !!on;
-  try { if (on) localStorage.setItem('umbra-owner', '1'); else localStorage.removeItem('umbra-owner'); } catch (err) {}
-  if (HUB.open) hubPaint();
-}
-try { HUB.ocode = localStorage.getItem('umbra-owner') === '1'; } catch (err) {}
-function ownerBox() {
-  var b = $('#ownerBox');
-  if (b) return b;
-  b = mk('div'); b.id = 'ownerBox'; b.hidden = true;
-  var f = mk('form'), t = mk('h3', '', 'Owner code'), p = mk('p', '', ''), i = mk('input'), m = mk('p', 'hqerr', ''), r = mk('div', 'hrow'), ok = mk('button', 'hgo', 'UNLOCK'), no = mk('button', '', 'CANCEL');
-  i.type = 'password'; i.id = 'ownerIn'; i.autocomplete = 'off'; i.maxLength = 60; i.placeholder = 'Owner code'; i.setAttribute('aria-label', 'Owner code'); p.id = 'ownerTxt'; m.id = 'ownerMsg';
-  ok.type = 'submit'; ok.id = 'ownerOk'; no.type = 'button'; no.id = 'ownerNo';
-  r.appendChild(ok); r.appendChild(no); [t, p, i, m, r].forEach(function (e) { f.appendChild(e); }); b.appendChild(f); document.body.appendChild(b);
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (HUB.ocode) { ownerSet(false); b.hidden = true; toast('Owner mode is off'); return; }
-    if (Date.now() < HUB.oblock) { m.textContent = 'Too many tries. Wait a little and try again.'; return; }
-    if (!i.value) { m.textContent = 'Type the code first.'; return; }
-    ok.disabled = true; m.textContent = '';
-    ownerCheck(i.value).then(function (good) {
-      ok.disabled = false;
-      if (good) { HUB.ofail = 0; i.value = ''; b.hidden = true; ownerSet(true); toast('Owner mode is on. You can pick what goes on the leaderboard.'); return; }
-      HUB.ofail++; if (HUB.ofail >= 5) { HUB.oblock = Date.now() + 30000; HUB.ofail = 0; }
-      m.textContent = 'That isn’t the code.'; i.select();
-    }, function () { ok.disabled = false; m.textContent = 'This browser can’t check the code here.'; });
-  });
-  no.addEventListener('click', function () { b.hidden = true; });
-  b.addEventListener('pointerdown', function (e) { if (e.target === b) b.hidden = true; });
-  i.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); b.hidden = true; } });
-  return b;
-}
-function ownerOpen() {
-  closeMenu(); var b = ownerBox(), i = $('#ownerIn');
-  $('#ownerMsg').textContent = ''; i.value = ''; i.hidden = HUB.ocode;
-  $('#ownerTxt').textContent = HUB.ocode ? 'Owner mode is on in this browser: you can pick what goes on the HUB leaderboard.' : 'Type the owner code to pick what goes on the HUB leaderboard.';
-  $('#ownerOk').textContent = HUB.ocode ? 'LOCK OWNER MODE' : 'UNLOCK'; $('#ownerNo').textContent = HUB.ocode ? 'CLOSE' : 'CANCEL';
-  b.hidden = false; setTimeout(function () { try { if (HUB.ocode) $('#ownerOk').focus(); else i.focus(); } catch (err) {} }, 0);
-}
-function hubKeyOk(k) { var p = typeof k === 'string' ? k.split('/') : []; return p.length === 2 && !!hubUid(p[0]) && !!hubPid(p[1]); }
-function hubSubscribeB() {
-  try {
-    HUB.db.collection(HUB_BCOLL).onSnapshot(function (snap) {
-      var out = [];
-      snap.docs.forEach(function (d) {
-        var v = d.data(); if (d.id !== 'board' || !v || !Array.isArray(v.items)) return;
-        v.items.forEach(function (k) { if (hubKeyOk(k) && out.indexOf(k) < 0 && out.length < HUB_BMAX) out.push(k); });
-      });
-      HUB.board = out; hubPaint();
-    }, function () {});
-  } catch (err) {}
-}
-function hubBoardEdit(fn) { /* the board is one page of keys, changed one write at a time */
-  var run = function () {
-    var ref = HUB.db.doc(HUB_BCOLL + '/board');
-    return ref.get().then(function (s) {
-      var v = s.exists ? s.data() : null, cur = (v && Array.isArray(v.items)) ? v.items.filter(function (k, i, a) { return hubKeyOk(k) && a.indexOf(k) === i; }) : [], live = {};
-      if (HUB.fresh) { hubPosts().forEach(function (q) { live[q.uid + '/' + q.pid] = 1; }); cur = cur.filter(function (k) { return live[k]; }); }
-      return ref.set({ v: 1, items: fn(cur).slice(0, HUB_BMAX) });
-    });
-  };
-  HUB.queue = HUB.queue.then(run, run);
-  return HUB.queue;
-}
-function hubBoardDo(fn) {
-  if (!HUB.ocode || HUB.bbusy || HUB.state !== 'ready' || !HUB.db) return;
-  HUB.bbusy = true;
-  hubBoardEdit(fn).then(function () { HUB.bbusy = false; hubPaint(); }, function (e) { HUB.bbusy = false; toast(hubMsg(e, 'change the leaderboard')); hubPaint(); });
-}
-function hubBoardSet(key, on) {
-  hubBoardDo(function (cur) {
-    var i = cur.indexOf(key);
-    if (on && i < 0) { if (cur.length >= HUB_BMAX) throw hubErr('full-board'); cur.push(key); }
-    if (!on && i >= 0) cur.splice(i, 1);
-    return cur;
-  });
-}
-function hubBoardMove(key, d) {
-  hubBoardDo(function (cur) { var i = cur.indexOf(key), j = i + d; if (i < 0 || j < 0 || j >= cur.length) return cur; cur.splice(i, 1); cur.splice(j, 0, key); return cur; });
-}
-function hubBoardGo(key) {
-  var p = hubPosts().filter(function (q) { return q.uid + '/' + q.pid === key; })[0];
-  if (!p) return;
-  if (HW.on && HW.I[key]) { worldSelect(key); worldFly(key); } else hubWatch(p);
-}
-function hubBoardPaint() {
-  var b = $('#hubBoard'), byKey = {}, keys, host, bo, hd, ol;
-  if (!b) { b = mk('section'); b.id = 'hubBoard'; b.setAttribute('aria-label', 'Leaderboard'); }
-  hubPosts().forEach(function (q) { byKey[q.uid + '/' + q.pid] = q; });
-  keys = HUB.board.filter(function (k) { return byKey[k]; });
-  host = HW.on ? $('#hub') : $('#hubGrid').parentNode;
-  if (b.parentNode !== host) host.insertBefore(b, HW.on ? null : $('#hubGrid'));
-  b.className = HW.on ? 'float' : 'inline';
-  b.hidden = !(HUB.state === 'ready' && (keys.length || HUB.ocode));
-  b.textContent = '';
-  if (b.hidden) return;
-  bo = HUB.boardOpen == null ? window.innerWidth >= 700 : HUB.boardOpen;
-  hd = mk('button', 'hbhd', 'LEADERBOARD' + (keys.length ? ' · ' + keys.length : '')); hd.type = 'button'; hd.setAttribute('aria-expanded', bo ? 'true' : 'false');
-  hd.addEventListener('click', function () { HUB.boardOpen = !bo; hubBoardPaint(); });
-  b.appendChild(hd);
-  if (!bo) { b.classList.add('shut'); return; }
-  if (!keys.length) { b.appendChild(mk('p', 'hbnone', 'Nothing here yet. Press ADD TO BOARD on an animation to put it up.')); return; }
-  ol = mk('ol');
-  keys.forEach(function (k, i) {
-    var p = byKey[k], li = mk('li', 'hbr'), go = mk('button', 'hbgo'), tx = mk('span', 'hbtx'), by = mk('span', 'hbby'), w = mk('span', 'hwho');
-    w.dataset.by = p.uid; hubWho(w); by.appendChild(document.createTextNode('by ')); by.appendChild(w);
-    tx.appendChild(mk('span', 'hbt', p.title)); tx.appendChild(by);
-    go.type = 'button'; go.setAttribute('aria-label', 'Number ' + (i + 1) + ': ' + p.title); go.appendChild(mk('span', 'hbrk', '#' + (i + 1))); go.appendChild(tx);
-    go.addEventListener('click', function () { hubBoardGo(k); });
-    li.appendChild(go);
-    if (HUB.ocode) {
-      [['↑', -1, 'Move up', i === 0], ['↓', 1, 'Move down', i === keys.length - 1], ['×', 0, 'Take off the leaderboard', false]].forEach(function (a) {
-        var x = mk('button', 'hbmv', a[0]); x.type = 'button'; x.title = a[2]; x.setAttribute('aria-label', a[2] + ': ' + p.title); x.disabled = a[3];
-        x.addEventListener('click', function () { if (a[1]) hubBoardMove(k, a[1]); else hubBoardSet(k, false); }); li.appendChild(x);
-      });
-    }
-    ol.appendChild(li);
-  });
-  b.appendChild(ol);
-}
-function hubOwnerBtn() {
-  var b = $('#hubOwnerBtn'), v = $('#hubView');
-  if (!b) { b = mk('button', 'hview', 'OWNER'); b.type = 'button'; b.id = 'hubOwnerBtn'; b.addEventListener('click', ownerOpen); v.parentNode.insertBefore(b, v); }
-  b.classList.toggle('on', HUB.ocode); b.title = HUB.ocode ? 'Owner mode is on. Click to lock it' : 'Enter the owner code';
-}
-function hubCGate() { /* why writing a comment is not possible right now ('' means it is) */
-  if (HUB.state !== 'ready') return 'The HUB is still loading.';
-  if (!HUB.uid) return 'Commenting needs you to be signed in.';
-  if (HUB.nstate === 'ready' && !HUB.nick[HUB.uid] && HUB.canPost !== false) return 'Pick your HUB name first (the NAME button at the top).';
-  if (HUB.canPost === false) return 'You can read comments here, but writing one needs Contributor access. Ask the owner to invite you as one.';
-  if (HUB.cstate === 'error') return 'Comments couldn’t be loaded right now.';
-  if (HUB.cstate !== 'ready') return 'Loading comments…';
-  return '';
-}
-function hubCEdit(uid, fn) { /* read, change and write back one person's comments page, one write at a time */
-  var run = function () {
-    var ref = HUB.db.doc(HUB_CCOLL + '/' + uid);
-    return ref.get().then(function (s) {
-      var cur = s.exists ? s.data() : null, items = {};
-      if (cur && cur.items && typeof cur.items === 'object') Object.keys(cur.items).forEach(function (k) { items[k] = cur.items[k]; });
-      fn(items);
-      var body = { v: 1, items: items };
-      if (JSON.stringify(body).length > HUB_CPAGE_MAX) throw hubErr('full-comments');
-      return ref.set(body);
-    });
-  };
-  HUB.queue = HUB.queue.then(run, run);
-  return HUB.queue;
-}
-function hubComment(p, text) {
-  var key = p.uid + '/' + p.pid, t = hubTxt(text, HUB_CLEN), cid;
-  if (!t || HUB.cbusy || hubCGate()) return;
-  cid = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  HUB.cbusy = true; delete HUB.cerr[key]; hubPaint();
-  hubCEdit(HUB.uid, function (items) {
-    if (HUB.fresh) { /* comments on posts that are gone are dropped here, so they never use up the allowance */
-      var live = {}; hubPosts().forEach(function (q) { live[q.uid + '/' + q.pid] = 1; });
-      Object.keys(items).forEach(function (id) { var c = items[id]; if (!c || typeof c.k !== 'string' || !live[c.k]) delete items[id]; });
-    }
-    if (Object.keys(items).length >= HUB_CMAX) throw hubErr('full-c');
-    items[cid] = { k: key, t: t, ts: Date.now() };
-  }).then(function () {
-    HUB.cbusy = false; delete HUB.drafts[key]; HUB.cscr[key] = null; HUB.cwant = key; hubPaint();
-  }, function (e) { HUB.cbusy = false; HUB.cerr[key] = hubMsg(e, 'comment'); HUB.cwant = key; hubPaint(); });
-}
-function hubCDel(key, c) {
-  if (HUB.cbusy || !(c.uid === HUB.uid || HUB.owner)) return;
-  HUB.cbusy = true; delete HUB.cerr[key]; hubPaint();
-  hubCEdit(c.uid, function (items) { delete items[c.cid]; }).then(function () { HUB.cbusy = false; hubPaint(); },
-    function (e) { HUB.cbusy = false; HUB.cerr[key] = hubMsg(e, 'delete it'); hubPaint(); });
-}
-function hubComments(p) { /* the thread and the box under a card */
-  var key = p.uid + '/' + p.pid, list = HUB.comments[key] || [], box = mk('div', 'hcom'), th = mk('div', 'hcl'), gate = hubCGate();
-  box.dataset.key = key; th.dataset.key = key;
-  if (!list.length) th.appendChild(mk('p', 'hcnone', HUB.cstate === 'ready' ? 'No comments yet.' : HUB.cstate === 'error' ? 'Comments couldn’t be loaded.' : 'Loading comments…'));
-  if (list.length > HUB_CSHOW) th.appendChild(mk('p', 'hcnone', 'Showing the latest ' + HUB_CSHOW + ' of ' + list.length + ' comments.'));
-  list.slice(-HUB_CSHOW).forEach(function (c) {
-    var el = mk('div', 'hcm' + (HUB.uid && c.uid === HUB.uid ? ' mine' : '')), hd = mk('div', 'hch'), who = mk('span', 'hwho');
-    who.dataset.by = c.uid; hubWho(who); hd.appendChild(who);
-    if (c.uid === p.uid) hd.appendChild(mk('span', 'hptag', 'POSTER'));
-    hd.appendChild(mk('span', '', c.ts ? '· ' + hubAgo(c.ts) : ''));
-    if ((HUB.uid && c.uid === HUB.uid) || HUB.owner) {
-      var x = mk('button', 'hcx'); x.type = 'button'; x.innerHTML = IC.close; x.title = 'Delete this comment'; x.setAttribute('aria-label', 'Delete this comment');
-      x.addEventListener('click', function () { hubCDel(key, c); }); hd.appendChild(x);
-    }
-    el.appendChild(hd); el.appendChild(mk('p', '', c.t)); th.appendChild(el);
-  });
-  th.addEventListener('scroll', function () { HUB.cscr[key] = (th.scrollHeight - th.scrollTop - th.clientHeight < 6) ? null : th.scrollTop; });
-  box.appendChild(th);
-  if (gate && HUB.cstate === 'ready') { box.appendChild(mk('p', 'hcnone', gate)); return box; }
-  if (gate) return box;
-  var ta = mk('textarea', 'hcin'), row = mk('div', 'hcrow'), send = mk('button', 'hgo', HUB.cbusy ? 'SENDING…' : 'COMMENT'), cnt = mk('small', '', ''), er = mk('p', 'hq hqerr', HUB.cerr[key] || '');
-  ta.rows = 2; ta.maxLength = HUB_CLEN; ta.placeholder = 'Write a comment…'; ta.dataset.key = key; ta.value = HUB.drafts[key] || '';
-  ta.setAttribute('aria-label', 'Write a comment on ' + p.title); send.type = 'button';
-  function sync() { send.disabled = HUB.cbusy || !hubTxt(ta.value, HUB_CLEN); cnt.textContent = ta.value.length > HUB_CLEN - 100 ? ta.value.length + ' / ' + HUB_CLEN : ''; }
-  function go() { if (!send.disabled) hubComment(p, ta.value); }
-  ta.addEventListener('input', function () { HUB.drafts[key] = ta.value; delete HUB.cerr[key]; er.textContent = ''; sync(); });
-  ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
-  send.addEventListener('click', go);
-  sync(); row.appendChild(send); row.appendChild(cnt); box.appendChild(ta); box.appendChild(row); box.appendChild(er);
-  return box;
-}
-function hubCFocus() { var a = document.activeElement; return (a && a.classList && a.classList.contains('hcin')) ? { key: a.dataset.key, s: a.selectionStart, e: a.selectionEnd } : null; }
-function hubCRestore(f) {
-  var l = document.querySelectorAll('.hcl'), i, k, v, t;
-  for (i = 0; i < l.length; i++) { k = l[i].dataset.key; v = HUB.cscr[k]; l[i].scrollTop = (v == null) ? l[i].scrollHeight : v; }
-  if (!f && HUB.cwant) f = { key: HUB.cwant, s: null, e: null };
-  HUB.cwant = '';
-  if (!f) return;
-  t = document.querySelector('.hcin[data-key="' + f.key + '"]');
-  if (t) { try { t.focus({ preventScroll: true }); if (f.s != null) t.setSelectionRange(f.s, f.e); else t.setSelectionRange(t.value.length, t.value.length); } catch (err) {} }
-}
-function hubNameBtn() {
-  var b = $('#hubNameBtn'), pb = $('#hubPostBtn');
-  if (!b) { b = mk('button', 'hpost', 'NAME'); b.type = 'button'; b.id = 'hubNameBtn'; b.style.cssText = 'background:linear-gradient(#372f45,#2c2639);border-color:#433858;color:#cfc6e6'; b.addEventListener('click', function () { hubAskName(true); }); pb.parentNode.insertBefore(b, pb); }
-  b.hidden = !(HUB.uid && HUB.nstate === 'ready' && HUB.canPost !== false);
-  b.textContent = HUB.nick[HUB.uid] ? 'NAME: ' + HUB.nick[HUB.uid] : 'PICK A NAME'; b.title = 'Change the name other people see on your posts and comments';
-}
-function hubWhoIds(people) { /* everyone whose name the page shows: posters and commenters */
-  var s = {}; Object.keys(people).forEach(function (u) { s[u] = 1; });
-  Object.keys(HUB.comments).forEach(function (k) { HUB.comments[k].forEach(function (c) { s[c.uid] = 1; }); });
-  return Object.keys(s);
-}
-function hubPosts() {
-  var out = [];
-  Object.keys(HUB.authors).forEach(function (uid) {
-    var posts = HUB.authors[uid]; if (!hubUid(uid)) return;
-    Object.keys(posts).forEach(function (pid) {
-      var p = posts[pid]; if (!hubPid(pid) || !p || typeof p !== 'object') return;
-      out.push({ uid: uid, pid: pid, title: hubTxt(p.t, 60) || 'Untitled', desc: hubTxt(p.d, 280), ts: hubNum(p.ts, 0, 8.64e15, 0), thumb: hubThumbOk(p.th), copy: p.cp === 1 || p.cp === true,
-        fps: hubNum(p.fps, 1, 240, 60), len: hubNum(p.len, 1, 3000, 60), rigs: hubNum(p.rg, 1, 13, 1), props: hubNum(p.pt, 0, 80, 0), fx: hubNum(p.fx, 0, 80, 0), keys: hubNum(p.ky, 0, 9999999, 0) });
-    });
-  });
-  out.sort(function (a, b) { return b.ts - a.ts; });
-  return out;
-}
-function hubGate() { /* why posting is not possible right now ('' means it is) */
-  if (HUB.state === 'off') return 'The HUB is not available in this view.';
-  if (HUB.state === 'error') return 'The HUB could not be loaded.';
-  if (HUB.state !== 'ready') return 'The HUB is still loading.';
-  if (!HUB.uid) return 'Posting needs you to be signed in.';
-  if (HUB.nstate === 'ready' && !HUB.nick[HUB.uid] && HUB.canPost !== false) return 'Pick your HUB name first (the NAME button at the top).';
-  if (HUB.canPost === false) return 'You can watch here, but posting needs Contributor access. Ask the owner to invite you as one.';
-  return '';
-}
-function hubNote(txt, cls) {
-  var n = $('#hubNote'); HUB.noteText = txt; HUB.noteCls = cls || '';
-  var more = HW.on ? worldProgress() : '';
-  n.textContent = txt + (txt && more ? ' · ' : '') + more; n.className = 'hnote' + (cls ? ' ' + cls : '');
-}
-function hubWho(el) { var u = el.dataset.by, n = HUB.names[u]; el.textContent = (HUB.uid && u === HUB.uid) ? 'You' : HUB.nick[u] || (n && n.name) || 'Someone'; }
-function hubResolve(ids) {
-  var need = ids.filter(function (u) { return HUB.user && !HUB.names[u]; });
-  if (!need.length) return;
-  need.forEach(function (u) { HUB.names[u] = { name: '' }; }); /* asked once; a name fills in when it arrives */
-  hubAsk(function () { return HUB.user.profiles(need); }, null).then(function (ps) {
-    need.forEach(function (u) { var p = ps && ps[u]; HUB.names[u] = { name: p && typeof p.name === 'string' ? hubTxt(p.name, 60) : '' }; });
-    document.querySelectorAll('[data-by]').forEach(hubWho);
-    if (HW.on) hwRelabel();
-    if (watching) watchBy();
-  });
-}
-function hubArm(key, kind) {
-  HUB.arm = key ? { key: key, kind: kind } : null; clearTimeout(HUB.armT);
-  if (key) HUB.armT = setTimeout(function () { HUB.arm = null; hubPaint(); }, 7000);
-  hubPaint();
-}
-function hubCard(p) {
-  var key = p.uid + '/' + p.pid, mine = !!HUB.uid && p.uid === HUB.uid, armed = (HUB.arm && HUB.arm.key === key) ? HUB.arm.kind : '', c = mk('article', 'hcard');
-  c.dataset.key = key;
-  var th = mk('button', 'hthumb'); th.type = 'button'; th.setAttribute('aria-label', 'Watch ' + p.title);
-  if (p.thumb) { var im = new Image(); im.alt = ''; im.decoding = 'async'; im.src = p.thumb; th.appendChild(im); } else th.appendChild(mk('span', 'hnoth', 'NO PREVIEW'));
-  th.appendChild(mk('span', 'hdur', (p.len / p.fps).toFixed(1) + ' s'));
-  var pl = mk('span', 'hplay'); pl.innerHTML = IC.play; th.appendChild(pl);
-  if (mine) th.appendChild(mk('span', 'hmine', 'YOURS'));
-  th.addEventListener('click', function () { hubWatch(p); });
-  c.appendChild(th);
-
-  var m = mk('div', 'hmeta'); m.appendChild(mk('h3', 'htitle', p.title));
-  var by = mk('div', 'hby'), who = mk('span', 'hwho'); who.dataset.by = p.uid; hubWho(who); by.appendChild(who); by.appendChild(mk('span', '', p.ts ? ' · ' + hubAgo(p.ts) : '')); m.appendChild(by);
-  if (p.desc) m.appendChild(mk('p', 'hdesc', p.desc));
-  var ch = mk('div', 'hchips');
-  [p.fps + ' FPS', p.rigs + (p.rigs === 1 ? ' RIG' : ' RIGS')].concat(p.props ? [p.props + (p.props === 1 ? ' PROP' : ' PROPS')] : [], p.fx ? [p.fx + ' FX'] : [], [p.keys + ' KEYS']).forEach(function (t) { ch.appendChild(mk('span', '', t)); });
-  m.appendChild(ch); c.appendChild(m);
-
-  var b = mk('div', 'hbtns');
-  if (armed) {
-    var q = mk('p', 'hq', armed === 'del' ? 'Delete this post for everyone?' : 'Replace the animation in your editor with a copy of this one?');
-    if (armed === 'copy') q.appendChild(mk('small', '', 'Undo (Ctrl+Z) brings yours back until you reload. Export JSON first if you want to keep it.'));
-    b.appendChild(q);
-    var yes = mk('button', armed === 'del' ? 'hdanger' : 'hgo', armed === 'del' ? 'YES, DELETE' : 'YES, OPEN IT'), no = mk('button', '', 'CANCEL');
-    yes.type = 'button'; no.type = 'button';
-    yes.addEventListener('click', function () { HUB.arm = null; clearTimeout(HUB.armT); if (armed === 'del') hubDelete(p); else hubCopy(p); });
-    no.addEventListener('click', function () { hubArm(null); });
-    b.appendChild(yes); b.appendChild(no);
-  } else {
-    var w = mk('button', 'hgo'); w.type = 'button'; w.innerHTML = IC.play + ' '; w.appendChild(document.createTextNode(HUB.opening === key ? 'OPENING…' : 'WATCH')); w.disabled = !!HUB.opening;
-    w.addEventListener('click', function () { hubWatch(p); }); b.appendChild(w);
-    if (p.copy || mine) { var o = mk('button', '', 'OPEN A COPY'); o.type = 'button'; o.addEventListener('click', function () { hubArm(key, 'copy'); }); b.appendChild(o); }
-    else b.appendChild(mk('span', 'hchips', '')).appendChild(mk('span', '', 'WATCH ONLY'));
-    if (HUB.ocode && HUB.state === 'ready') { var onb = HUB.board.indexOf(key) >= 0, lb = mk('button', 'hcb' + (onb ? ' on' : ''), onb ? 'REMOVE FROM BOARD' : 'ADD TO BOARD'); lb.type = 'button'; lb.addEventListener('click', function () { hubBoardSet(key, !onb); }); b.appendChild(lb); }
-    var nc = (HUB.comments[key] || []).length, cb = mk('button', 'hcb' + (HUB.cOpen[key] ? ' on' : ''), nc ? 'COMMENTS ' + nc : 'COMMENT'); cb.type = 'button'; cb.setAttribute('aria-expanded', HUB.cOpen[key] ? 'true' : 'false');
-    cb.addEventListener('click', function () { HUB.cOpen[key] = !HUB.cOpen[key]; if (HUB.cOpen[key]) HUB.cwant = key; hubPaint(); }); b.appendChild(cb);
-    if (mine || HUB.owner) { var d = mk('button', 'hbad', 'DELETE'); d.type = 'button'; d.addEventListener('click', function () { hubArm(key, 'del'); }); b.appendChild(d); }
-  }
-  c.appendChild(b);
-  if (HUB.cOpen[key]) c.appendChild(hubComments(p));
-  return c;
-}
-function hubFormGate() {
-  var why = hubGate(), snd = $('#hubSend'), busy = HUB.busy;
-  snd.disabled = !!why || busy;
-  if (HUB.form && !busy) { var m = $('#hubFormMsg'); if (!m.dataset.keep) { m.textContent = why; m.className = 'hnote' + (why ? ' err' : ''); } }
-}
-function hubPaint() {
-  if (!HUB.open) return;
-  hubMode();
-  var all = hubPosts(), q = HUB.q.trim().toLowerCase(), people = {}, list, gate = hubGate();
-  all.forEach(function (p) { people[p.uid] = 1; });
-  list = all.filter(function (p) {
-    if (HUB.mine && p.uid !== HUB.uid) return false;
-    if (!q) return true;
-    var nm = HUB.nick[p.uid] || HUB.names[p.uid] && HUB.names[p.uid].name || '';
-    return (p.title + ' ' + p.desc + ' ' + nm).toLowerCase().indexOf(q) >= 0;
-  });
-  var pb = $('#hubPostBtn'); pb.disabled = !!gate; pb.title = gate || 'Post the animation that is in your editor';
-  $('#hubMine').disabled = !HUB.uid; $('#hubAll').classList.toggle('on', !HUB.mine); $('#hubMine').classList.toggle('on', HUB.mine);
-  var sc = $('#hubScroll'), top = sc.scrollTop, grid = $('#hubGrid'), n = Object.keys(people).length, cf = hubCFocus();
-  grid.textContent = '';
-  if (HW.on) { worldSync(all, list); worldPanel(); }
-  else list.forEach(function (p) { grid.appendChild(hubCard(p)); });
-  if (!HW.on && HUB.state === 'ready' && !list.length) grid.appendChild(mk('div', 'hempty', all.length ? 'Nothing matches that.' : 'Nothing is posted yet.' + (gate ? '' : ' Be the first: press + POST AN ANIMATION to share the one in your editor.')));
-  if (HUB.state === 'off') hubNote('The HUB isn’t available in this view. It works when this page is open on claude.ai and you are signed in.', 'err');
-  else if (HUB.state === 'error') hubNote('The HUB couldn’t be loaded' + (HUB.err ? ' (' + HUB.err + ')' : '') + '. Close it and open it again in a moment.', 'err');
-  else if (HUB.state !== 'ready') hubNote(HUB.slow ? 'Still trying to reach the HUB. Check your connection; it fills in as soon as it answers.' : 'Loading the HUB…');
-  else hubNote(all.length ? all.length + (all.length === 1 ? ' animation' : ' animations') + ' from ' + n + (n === 1 ? ' person' : ' people') + (HUB.fresh ? '' : ' (updating…)') + (gate ? '. ' + gate : '') + (HW.on && all.length > HW_MAX ? '. The ' + HW_MAX + ' newest are on the baseplate, the list has them all' : '')
-                  : (HW.on ? 'Nothing is posted yet.' + (gate ? ' ' + gate : ' Press + POST AN ANIMATION and your cube lands here.') : (gate || '')));
-  hubFormGate();
-  $('#hubView').textContent = HUB.view === 'world' ? 'LIST' : '3D VIEW'; $('#hubView').disabled = !renderer;
-  $('#hubView').title = !renderer ? 'The 3D view needs WebGL, which isn’t available here' : HUB.view === 'world' ? 'Show the animations as a list of cards' : 'Show the animations as cubes on a baseplate';
-  sc.scrollTop = top;
-  hubCRestore(cf);
-  hubNameBtn(); hubAskName(false); hubOwnerBtn(); hubBoardPaint();
-  hubResolve(hubWhoIds(people));
-}
-
-/* ---- opening and closing the HUB ---- */
-function hubOpen(withForm) {
-  closeMenu(); closePop();
-  if (watching && !watching.world) leaveWatch();
-  if (playing) pause();
-  var was = HUB.open;
-  HUB.open = true; $('#hub').hidden = false; $('#tabHub').classList.add('on');
-  try { if (location.hash !== '#hub') location.hash = 'hub'; } catch (err) {}
-  if (withForm) hubForm(true); /* posting happens in the list layout, with your own animation back in the editor */
-  hubPaint(); hubInit();
-  if (!withForm && !was) $('#hubHome').focus();
-}
-function hubClose(keepHash) {
-  if (!HUB.open) return;
-  HUB.open = false; /* first, so putting the form away does not walk back into the world */
-  hubForm(false); hubMode();
-  $('#hub').hidden = true; $('#tabHub').classList.remove('on');
-  try { $('#app').inert = false; } catch (err) {}
-  try { if (!keepHash && location.hash === '#hub') location.hash = ''; } catch (err) {}
-  hubArm(null);
-  needsRender = true; resizeStage();
-}
-/* the world is on when the HUB is open, the view is the baseplate, there is a 3D view to draw it, and nothing needs the editor */
-function hubMode() {
-  var want = HUB.open && HUB.view === 'world' && !!renderer && !HUB.form && HUB.state !== 'off' && HUB.state !== 'error';
-  if (want && !HW.on) {
-    try { worldEnter(); }
-    catch (err) {
-      if (window.console && console.error) console.error('HUB world', err);
-      if (watching && watching.world) { try { leaveWatch(); } catch (e2) {} }
-      HW.on = false; HUB.view = 'list'; toast('The 3D view could not start, so the HUB shows the list');
-    }
-  } else if (!want && HW.on) worldLeave();
-  var h = $('#hub'); h.classList.toggle('world', HW.on);
-  try { $('#app').inert = HUB.open && !HW.on; } catch (err) {}
-}
-function hubRoute() { var on = location.hash === '#hub'; if (on && !HUB.open) hubOpen(); else if (!on && HUB.open) hubClose(true); else if (!on && watching) leaveWatch(); }
-
-/* ---- posting ---- */
-function hubForm(on) {
-  HUB.form = !!on;
-  hubMode(); /* the world steps aside while the form is open: the picture and the numbers come from your animation in the editor */
-  var f = $('#hubForm'), m = $('#hubFormMsg'); f.hidden = !on; $('#hubPostBtn').classList.toggle('on', !!on);
-  delete m.dataset.keep; m.textContent = ''; m.className = 'hnote';
-  hubPaint(); /* the page changes layout between the baseplate and the list */
-  if (!on) return;
-  var c = hubShoot(), tc = $('#hubThumb'), q = tc.getContext('2d'), S = hubStats();
-  HUB.thumb = hubJpeg(c); q.clearRect(0, 0, tc.width, tc.height); q.drawImage(c, 0, 0);
-  $('#hubThumbCap').textContent = 'The picture is what the viewport shows at frame ' + Math.round(cur) + '. To pick another pose, close the HUB, scrub the timeline, and open the HUB again.';
-  $('#hubTitle').value = hubTxt(proj.name, 60); $('#hubDesc').value = ''; $('#hubCopy').checked = true;
-  $('#hubStats').textContent = (S.len / S.fps).toFixed(1) + ' s at ' + S.fps + ' FPS · ' + S.rigs + (S.rigs === 1 ? ' rig' : ' rigs') + ' · ' + S.props + (S.props === 1 ? ' prop' : ' props') + ' · ' + S.fx + (S.fx === 1 ? ' effect' : ' effects') + ' · ' + S.keys + ' keyframes';
-  $('#hubSend').textContent = 'POST IT';
-  hubFormGate();
-  setTimeout(function () { try { f.scrollIntoView({ block: 'nearest' }); $('#hubTitle').focus(); $('#hubTitle').select(); } catch (err) {} }, 0);
-}
-function hubFormMsg(txt, cls) { var m = $('#hubFormMsg'); m.textContent = txt; m.className = 'hnote' + (cls ? ' ' + cls : ''); m.dataset.keep = '1'; }
-function hubEdit(uid, fn) { /* read, change and write back one person's page, one write at a time */
-  var run = function () {
-    var ref = HUB.db.doc(HUB_COLL + '/' + uid);
-    return ref.get().then(function (s) {
-      var cur = s.exists ? s.data() : null, posts = {};
-      if (cur && cur.posts && typeof cur.posts === 'object') Object.keys(cur.posts).forEach(function (k) { posts[k] = cur.posts[k]; });
-      fn(posts);
-      var body = { v: 1, posts: posts };
-      if (JSON.stringify(body).length > HUB_PAGE_MAX) throw hubErr('full-page');
-      return ref.set(body);
-    });
-  };
-  HUB.queue = HUB.queue.then(run, run);
-  return HUB.queue;
-}
-function hubSend() {
-  if (HUB.busy || hubGate()) return;
-  var title = hubTxt($('#hubTitle').value, 60) || hubTxt(proj.name, 60) || 'Untitled', desc = hubTxt($('#hubDesc').value, 280), copy = $('#hubCopy').checked, S = hubStats();
-  var pid = 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dataRef = null, wrote = false, text;
-  HUB.busy = true; $('#hubSend').disabled = true; $('#hubSend').textContent = 'POSTING…'; hubFormMsg('Packing the animation…');
-  try { text = JSON.stringify(projectData()); } catch (err) { HUB.busy = false; hubFormMsg('Couldn’t read the animation.', 'err'); $('#hubSend').textContent = 'POST IT'; hubFormGate(); return; }
-  hubPack(text).then(function (pk) {
-    if (pk.data.length > HUB_MAX_PACKED) throw hubErr('big', Math.round(pk.data.length / 1000));
-    dataRef = HUB.db.doc(HUB_COLL + '/' + HUB.uid + '/data/' + pid);
-    hubFormMsg('Posting…');
-    return dataRef.set({ v: 1, enc: pk.enc, data: pk.data }).then(function () {
-      wrote = true;
-      return hubEdit(HUB.uid, function (posts) {
-        if (Object.keys(posts).length >= HUB_MAX_POSTS) throw hubErr('full');
-        posts[pid] = { t: title, d: desc, ts: Date.now(), th: HUB.thumb, cp: copy ? 1 : 0, fps: S.fps, len: S.len, rg: S.rigs, pt: S.props, fx: S.fx, ky: S.keys, sz: pk.data.length };
-      });
-    });
-  }).then(function () {
-    HUB.busy = false; HW.pend = HUB.uid + '/' + pid; hubForm(false); toast('Posted “' + title + '” to the HUB'); $('#hubScroll').scrollTop = 0; hubPaint();
-  }, function (e) {
-    if (wrote && dataRef) dataRef.delete().catch(function () {}); /* the list never got the post, so drop its data too */
-    HUB.busy = false; $('#hubSend').textContent = 'POST IT'; hubFormMsg(hubMsg(e, 'post'), 'err'); hubFormGate();
-  });
-}
-function hubDelete(p) {
-  if (HUB.busy) return;
-  HUB.busy = true;
-  hubEdit(p.uid, function (posts) { delete posts[p.pid]; }).then(function () {
-    return HUB.db.doc(HUB_COLL + '/' + p.uid + '/data/' + p.pid).delete().catch(function () {});
-  }).then(function () { HUB.busy = false; toast('Deleted “' + p.title + '”'); hubPaint(); }, function (e) { HUB.busy = false; hubNote(hubMsg(e, 'delete it'), 'err'); });
-}
-
-/* ---- getting an animation back out of a post ---- */
-function hubLoad(p) {
-  var ref;
-  try { ref = HUB.db.doc(HUB_COLL + '/' + p.uid + '/data/' + p.pid); } catch (err) { return Promise.reject(hubErr('bad')); }
-  return ref.get().then(function (s) {
-    var d = s.exists ? s.data() : null;
-    if (!d || typeof d.data !== 'string') throw hubErr('missing');
-    return hubUnpack(d.enc, d.data);
-  }).then(function (text) {
-    var P; try { P = normalizeProject(JSON.parse(text)); } catch (err) { throw hubErr('bad'); }
-    return { P: P, text: text };
-  });
-}
-function hubGet(p) { /* the world keeps what it already fetched, so watching a cube you are looking at does not fetch it again */
-  var c = HW.cache[p.uid + '/' + p.pid];
-  if (c) { try { return Promise.resolve({ P: normalizeProject(JSON.parse(c.text)), text: c.text }); } catch (err) {} }
-  return hubLoad(p);
-}
-function hubWatch(p) {
-  if (HUB.busy || HUB.opening) return;
-  HUB.opening = p.uid + '/' + p.pid; hubPaint();
-  hubGet(p).then(function (r) { HUB.opening = ''; if (HW.on) leaveWatch(); watchStart(p, r); }, function (e) { HUB.opening = ''; hubPaint(); hubNote(hubMsg(e, 'open that animation'), 'err'); });
-}
-function hubCopy(p) {
-  if (HUB.busy || HUB.opening) return;
-  HUB.opening = p.uid + '/' + p.pid; hubPaint();
-  hubGet(p).then(function (r) { HUB.opening = ''; copyIn(r.P); }, function (e) { HUB.opening = ''; hubPaint(); hubNote(hubMsg(e, 'open that animation'), 'err'); });
-}
-function copyIn(P) { /* the post becomes your animation, with undo to get yours back */
-  if (watching) leaveWatch();
-  if (playing) pause();
-  hubClose();
-  try { if (location.hash === '#hub') location.hash = ''; } catch (err) {}
-  pushHist(); proj = P; afterLoad(); markDirty();
-  toast('Opened a copy of “' + proj.name + '”. Undo brings your last animation back.');
-}
-
-/* ---- watching ---- */
-function watchBy() {
-  if (!watching || !watching.post) return;
-  var n = HUB.names[watching.post.uid], who = (HUB.uid && watching.post.uid === HUB.uid) ? 'you' : (n && n.name) || 'someone';
-  $('#wBy').textContent = 'by ' + who + (watching.post.ts ? ' · ' + hubAgo(watching.post.ts) : '');
-}
-function stashEditor() { /* everything about your own animation and view that has to come back exactly as it was */
-  return { saved: snapshot(), cur: cur, sel: sel, multi: Array.from(multi), hist: hist, redo: redoStack, speed: speed, muted: muted, fxOn: fxOn, gizmoOn: gizmoOn, gizmoMode: gizmoMode,
-           cam: { az: az, el: el, radius: radius, x: camPos.x, y: camPos.y, z: camPos.z }, arm: 0, pl: null };
-}
-function watchStart(p, r) {
-  if (playing) pause();
-  clearTimeout(saveTimer); saveLocal(true); /* your own animation is safely stored before anything else happens */
-  var P = r.P; P.rangeA = 0; P.rangeB = null;
-  var W = stashEditor(); W.post = p; W.text = r.text; watching = W;
-  hist = []; redoStack = []; muted = {};
-  closeMenu(); closePop(); hubClose(true);
-  document.body.classList.add('watching'); $('#watchbar').hidden = false;
-  setGizmo(false); fxOn = true; speed = 1; $('#wSpeed').value = '1';
-  proj = P; afterLoad();
-  $('#wName').textContent = p.title; watchBy(); hubResolve([p.uid]);
-  var cp = $('#wCopy'); cp.classList.remove('arm'); cp.textContent = 'OPEN A COPY'; cp.hidden = !(p.copy || (HUB.uid && p.uid === HUB.uid));
-  resizeStage(); resetCamera(); watchSync();
-  play();
-}
-function leaveWatch() {
-  var W = watching; if (!W) return;
-  if (playing) pause();
-  if (W.world) worldTeardown(W);
-  watching = null; clearTimeout(W.arm);
-  document.body.classList.remove('watching'); $('#watchbar').hidden = true;
-  try { proj = normalizeProject(JSON.parse(W.saved)); } catch (err) { proj = blankProject(); }
-  hist = W.hist; redoStack = W.redo; muted = W.muted; speed = W.speed; $('#speed').value = String(speed); fxOn = W.fxOn;
-  afterLoad();
-  var has = function (id) { return ORDER.indexOf(id) >= 0 || isExtra(id); };
-  selectPart(has(W.sel) ? W.sel : 'Torso');
-  if (W.multi.length > 1) { W.multi.forEach(function (id) { if (has(id)) multi.add(id); }); paintSel(); refreshInspector(); }
-  setCur(Math.min(W.cur, proj.length));
-  az = W.cam.az; el = W.cam.el; radius = W.cam.radius; camPos.set(W.cam.x, W.cam.y, W.cam.z); updateCamera();
-  gizmoMode = W.gizmoMode; setGizmo(W.gizmoOn); updateGizmoButton();
-  resizeStage(); resizeTL(); needTL = true; syncHeader(); needsRender = true;
-}
-function watchSync() {
-  if (!watching || watching.world) return;
-  var len = proj.length, sc = $('#wScrub'), pl = $('#wPlay');
-  if (Number(sc.max) !== len) sc.max = len;
-  var drag = false; try { drag = sc.matches(':active'); } catch (err) {}
-  if (!drag) sc.value = Math.round(cur);
-  $('#wTime').textContent = fmtTime(cur / proj.fps) + ' / ' + fmtTime(len / proj.fps);
-  if (watching.pl !== playing) { watching.pl = playing; pl.innerHTML = playing ? IC.pause : IC.play; pl.classList.toggle('on', playing); }
-  var lp = $('#wLoop'); lp.classList.toggle('on', !!proj.loop); lp.setAttribute('aria-pressed', proj.loop ? 'true' : 'false');
-}
-var WATCH_ACTS = { play: 1, stepF: 1, stepB: 1, nextKey: 1, prevKey: 1, goStart: 1, goEnd: 1, loop: 1, resetCam: 1 };
-function watchKey(e) { /* while watching, only playback and camera keys work: nothing can change anything */
-  if (watching && watching.world) { /* on the baseplate only the camera keys work */
-    var wa = bindMap[comboFromEvent(e)];
-    if (wa && wa.id === 'resetCam') { e.preventDefault(); worldFrame(true); return; }
-    if (!(e.ctrlKey || e.metaKey || e.altKey) && holdMap[e.code]) { e.preventDefault(); HW.fly = null; keysDown[holdMap[e.code].id] = true; }
-    return;
-  }
-  if (e.key === 'Escape') { e.preventDefault(); hubOpen(); return; }
-  var act = bindMap[comboFromEvent(e)];
-  if (act && WATCH_ACTS[act.id]) { e.preventDefault(); if (e.repeat && !act.repeat) return; act.run(e); return; }
-  if (!(e.ctrlKey || e.metaKey || e.altKey) && holdMap[e.code]) { e.preventDefault(); keysDown[holdMap[e.code].id] = true; }
-}
-
-/* ---- wiring ---- */
-$('#tabHub').addEventListener('click', function () { if (HUB.open) hubClose(); else hubOpen(); });
-$('#hubEditor').addEventListener('click', function () { hubClose(); });
-$('#hubClose').addEventListener('click', function () { hubClose(); });
-$('#hubHome').addEventListener('click', function () { $('#hubScroll').scrollTop = 0; });
-$('#hubQ').addEventListener('input', function () { HUB.q = this.value.slice(0, 60); hubPaint(); });
-$('#hubAll').addEventListener('click', function () { HUB.mine = false; hubPaint(); });
-$('#hubMine').addEventListener('click', function () { HUB.mine = true; hubPaint(); });
-$('#hubPostBtn').addEventListener('click', function () { hubForm(!HUB.form); });
-$('#hubView').addEventListener('click', function () {
-  HUB.view = HUB.view === 'world' ? 'list' : 'world';
-  try { localStorage.setItem('umbra-hub-view', HUB.view); } catch (err) {}
-  hubPaint();
-});
-$('#hubFit').addEventListener('click', function () { if (HW.on) worldFrame(true); });
-$('#hubCancel').addEventListener('click', function () { hubForm(false); });
-$('#hubForm').addEventListener('submit', function (e) { e.preventDefault(); hubSend(); });
-$('#hubForm').addEventListener('input', function () { delete $('#hubFormMsg').dataset.keep; hubFormGate(); });
-/* Esc works wherever the focus is: the editor blurs every button you click, so the keyboard focus is often on the page itself */
-document.addEventListener('keydown', function (e) {
-  if (!HUB.open || e.key !== 'Escape') return;
-  e.preventDefault(); e.stopPropagation();
-  var ob = $('#ownerBox'); if (ob && !ob.hidden) { ob.hidden = true; return; }
-  var nb = $('#hubNameBox'); if (nb && !nb.hidden) { if (!$('#hubNameNo').hidden) nb.hidden = true; return; }
-  if (HUB.arm) hubArm(null); else if (HUB.form) { if (!HUB.busy) hubForm(false); } else if (HW.on && HW.sel) worldSelect(''); else hubClose();
-}, true);
-$('#wBack').addEventListener('click', function () { hubOpen(); });
-$('#wEditor').addEventListener('click', function () { leaveWatch(); try { if (location.hash === '#hub') location.hash = ''; } catch (err) {} });
-$('#wCopy').addEventListener('click', function () {
-  var W = watching, b = this; if (!W) return;
-  if (!W.arm) { b.classList.add('arm'); b.textContent = 'CLICK AGAIN TO REPLACE YOURS'; W.arm = setTimeout(function () { W.arm = 0; b.classList.remove('arm'); b.textContent = 'OPEN A COPY'; }, 5000); return; }
-  var text = W.text; clearTimeout(W.arm);
-  try { copyIn(normalizeProject(JSON.parse(text))); } catch (err) { toast('Couldn’t open a copy of that'); }
-});
-$('#wPlay').addEventListener('click', function () { togglePlay(); });
-$('#wScrub').addEventListener('input', function () { if (playing) pause(); setCur(Number(this.value)); });
-$('#wSpeed').addEventListener('change', function () { speed = Number(this.value) || 1; });
-$('#wLoop').addEventListener('click', function () { proj.loop = !proj.loop; watchSync(); });
-function hubBoot() {
-  try { if (localStorage.getItem('umbra-hub-view') === 'list') HUB.view = 'list'; } catch (err) {}
-  window.addEventListener('hashchange', hubRoute); if (location.hash === '#hub') hubOpen();
-}
-
-
-/* ---------- the world: a baseplate with one cube per posted animation, every animation playing at the same time ----------
-   Entering does what watching does: your own animation is stashed (and saved), the editor is handed an empty one, and leaving puts
-   everything back exactly as it was. Every post gets its own copy of the rig on top of its cube. To pose one, the editor's own pose
-   code runs for a moment with that post in the editor's slots (hwPose), so every rig, prop and effect moves exactly as it does in the
-   editor. Posts are fetched a few at a time, the ones nearest the middle first, and kept for the rest of the visit. */
-var hubRoot = null, hubFly = 1, hubZoomMax = 60; /* what the editor's camera code reads: where "World" parts hang, how fast WASD flies, how far the wheel zooms out */
-var HW_MAX = 48, HW_PITCH = 26, HW_TOP = 0.1, HW_H = 3, HW_HEAD = 9, HW_ONE = 140, HW_ALL = 1500, HW_LOADS = 3;
-var HW_PARTS = PARTS; /* the editor's own rig, kept as the template (PARTS itself is swapped while one post is posed) */
-var HW = { on: false, I: {}, hits: [], slotOf: {}, cache: {}, sel: '', hov: '', cam: null, t: 0, busy: 0, cost: 0, frame: false, group: null, plate: null, grid: null, half: 0,
-           selBox: null, hovBox: null, geo: null, mat: null, dead: { visible: false }, down: null, mouse: null, fly: null, pend: '', noMulti: new Set(), pick: null };
-
-/* ---- cells: a square spiral around the middle, so the oldest posts sit in the middle and new ones grow the baseplate outward ---- */
-function hwSlotXY(k) {
-  var x = 0, z = 0, dx = 1, dz = 0, seg = 1, left = 1, turns = 0, i, t;
-  for (i = 0; i < k; i++) {
-    x += dx; z += dz; left--;
-    if (left === 0) { t = dx; dx = -dz; dz = t; turns++; if (turns % 2 === 0) seg++; left = seg; }
-  }
-  return [x || 0, z || 0];
-}
-function hwFreeSlot() {
-  var used = {}, k = 0; Object.keys(HW.I).forEach(function (key) { used[HW.I[key].slot] = 1; });
-  while (used[k]) k++;
-  return k;
-}
-/* one color per person, the same on every screen */
-function hwHue(uid) { var h = 7, i; for (i = 0; i < uid.length; i++) h = (h * 31 + uid.charCodeAt(i)) % 360007; return h % 360; }
-function hwHex(uid) {
-  var h = hwHue(uid) / 360, s = 0.42, l = 0.52, q = l + s - l * s, p = 2 * l - q;
-  function f(t) { t = (t + 1) % 1; if (t < 1 / 6) return p + (q - p) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6; return p; }
-  return (Math.round(f(h + 1 / 3) * 255) << 16) | (Math.round(f(h) * 255) << 8) | Math.round(f(h - 1 / 3) * 255);
-}
-
-/* ---- shared pieces: made once, kept for the visit ---- */
-function hwRes() {
-  if (HW.geo) return;
-  var box = new THREE.BoxGeometry(1, 1, 1), parts = {}, one = {};
-  HW_PARTS.forEach(function (T) {
-    if (T.id === 'Head') return; /* the head keeps its six faces, so the face texture shows; the other parts are one color, so one material and one draw will do */
-    var g = T.mesh.geometry.clone(); if (g.clearGroups) g.clearGroups(); parts[T.id] = g;
-    one[T.id] = Array.isArray(T.mesh.material) ? T.mesh.material[0] : T.mesh.material;
-  });
-  HW.geo = { box: box, edges: new THREE.EdgesGeometry(box), parts: parts, one: one };
-  HW.mat = {
-    plate: new THREE.MeshStandardMaterial({ color: 0x6b7499, roughness: 0.95, metalness: 0 }),
-    hit: new THREE.MeshBasicMaterial({ visible: false }),
-    edge: new THREE.LineBasicMaterial({ color: 0x1a1430, transparent: true, opacity: 0.5 }),
-    sel: new THREE.LineBasicMaterial({ color: 0xb9a4ff, depthTest: false, transparent: true, opacity: 1 }),
-    hov: new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: 0.85 })
-  };
-}
-function hwStage() {
-  hwRes();
-  var g = new THREE.Group(), plate = new THREE.Mesh(HW.geo.box, HW.mat.plate);
-  g.name = 'hubworld'; plate.position.set(0, HW_TOP - 1.2, 0); plate.scale.set(104, 2.4, 104); g.add(plate);
-  HW.plate = plate; HW.grid = null; HW.half = 0;
-  HW.selBox = new THREE.LineSegments(HW.geo.edges, HW.mat.sel); HW.selBox.renderOrder = 5; HW.selBox.visible = false; g.add(HW.selBox);
-  HW.hovBox = new THREE.LineSegments(HW.geo.edges, HW.mat.hov); HW.hovBox.renderOrder = 5; HW.hovBox.visible = false; g.add(HW.hovBox);
-  scene.add(g); HW.group = g;
-}
-/* the plate is as big as the cells in use, plus a margin; its grid has a line every 4 studs */
-function hwPlate() {
-  if (!HW.group) return;
-  var ring = 0; Object.keys(HW.I).forEach(function (k) { var s = hwSlotXY(HW.I[k].slot); ring = Math.max(ring, Math.abs(s[0]), Math.abs(s[1])); });
-  var half = Math.max(2, ring + 1) * HW_PITCH;
-  if (half === HW.half) return;
-  HW.half = half; HW.plate.scale.set(half * 2, 2.4, half * 2);
-  if (HW.grid) { HW.group.remove(HW.grid); if (HW.grid.geometry && HW.grid.geometry.dispose) HW.grid.geometry.dispose(); if (HW.grid.material && HW.grid.material.dispose) HW.grid.material.dispose(); }
-  var gr = new THREE.GridHelper(half * 2, half / 2, 0x9aa3c8, 0x8991b6);
-  gr.position.y = HW_TOP + 0.03; gr.material.transparent = true; gr.material.opacity = 0.5; HW.group.add(gr); HW.grid = gr;
-}
-
-/* ---- one cube per post ---- */
-function worldAdd(p) {
-  var key = p.uid + '/' + p.pid, s = HW.slotOf[key], used = false;
-  Object.keys(HW.I).forEach(function (k) { if (HW.I[k].slot === s) used = true; });
-  if (s == null || used) s = hwFreeSlot();
-  HW.slotOf[key] = s;
-  var c = hwSlotXY(s), I = { key: key, post: p, slot: s, cell: [c[0] * HW_PITCH, c[1] * HW_PITCH], state: 'wait', err: '', fw: 12, match: true, shown: false, lw: 0, lh: 0, tr: '', csel: false, chov: false,
-                             P: null, parts: null, pmap: null, x3: null, muted: {}, scratch: {}, cur: 0, fps: 60, len: 60, cost: 0, dead: false };
-  I.group = new THREE.Group(); I.group.position.set(I.cell[0], 0, I.cell[1]);
-  I.mat = new THREE.MeshStandardMaterial({ color: hwHex(p.uid), roughness: 0.62, metalness: 0.02, transparent: false, opacity: 1 });
-  I.cube = new THREE.Mesh(HW.geo.box, I.mat); I.cube.castShadow = false; I.cube.receiveShadow = false;
-  I.edges = new THREE.LineSegments(HW.geo.edges, HW.mat.edge); I.cube.add(I.edges);
-  I.hit = new THREE.Mesh(HW.geo.box, HW.mat.hit); I.hit.userData.hubKey = key; /* what a click lands on: the cube and the air above it where the animation plays */
-  I.stage = new THREE.Group(); I.content = new THREE.Group(); I.stage.add(I.content);
-  I.group.add(I.cube); I.group.add(I.hit); I.group.add(I.stage);
-  HW.group.add(I.group); HW.hits.push(I.hit);
-  I.el = mk('div', 'hlab' + (HUB.uid && p.uid === HUB.uid ? ' mine' : '')); I.el.style.display = 'none';
-  var by = mk('span', 'hlby'), who = mk('span', 'hwho');
-  who.dataset.by = p.uid; hubWho(who);
-  I.ago = mk('span', '', p.ts ? ' · ' + hubAgo(p.ts) : ''); I.st = mk('span', 'hlst', '');
-  I.ttl = mk('b', '', p.title);
-  by.appendChild(document.createTextNode('by ')); by.appendChild(who); by.appendChild(I.ago); by.appendChild(I.st);
-  I.cm = mk('span', 'hlcm', ''); I.cm.style.display = 'none';
-  I.el.appendChild(I.ttl); I.el.appendChild(by); I.el.appendChild(I.cm); $('#hubLabels').appendChild(I.el);
-  HW.I[key] = I; hwFit(I, 12); hwStateText(I); hwCount(I);
-  return I;
-}
-function hwCount(I) { var n = (HUB.comments[I.key] || []).length, r = HUB.board.indexOf(I.key) + 1, t = [r ? '★ #' + r : '', n ? n + (n === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(' · '); if (I.cm.textContent !== t) { I.cm.textContent = t; I.cm.style.display = t ? '' : 'none'; I.lw = 0; } }
-function hwFit(I, fw) {
-  I.fw = fw;
-  I.cube.scale.set(fw, HW_H, fw); I.cube.position.set(0, HW_TOP + HW_H / 2, 0);
-  I.hit.scale.set(fw, HW_H + HW_HEAD, fw); I.hit.position.set(0, HW_TOP + (HW_H + HW_HEAD) / 2, 0);
-  I.stage.position.set(0, HW_TOP + HW_H, 0);
-  hwBoxes();
-}
-function hwDispose(I) {
-  I.dead = true;
-  if (I.x3) { try { hwCtx(I, function () { Object.keys(X3).forEach(function (id) { disposeExtra(id); }); }); } catch (err) {} }
-  if (I.group && I.group.parent) I.group.parent.remove(I.group);
-  if (I.mat && I.mat.dispose) I.mat.dispose();
-  if (I.el && I.el.parentNode) I.el.parentNode.removeChild(I.el);
-}
-function worldDrop(key) {
-  var I = HW.I[key]; if (!I) return;
-  if (I.state === 'ready') HW.cost -= I.cost;
-  hwDispose(I); delete HW.I[key]; delete HW.slotOf[key]; delete HW.cache[key];
-  HW.hits = HW.hits.filter(function (h) { return h !== I.hit; });
-  if (HW.sel === key) HW.sel = '';
-  if (HW.hov === key) HW.hov = '';
-}
-function hwStateText(I) {
-  var loading = I.state === 'wait' || I.state === 'loading';
-  var t = I.state === 'bad' ? ' · can’t open it' : I.state === 'heavy' ? ' · too big to play here' : loading ? ' · loading…' : '';
-  if (I.st.textContent !== t) { I.st.textContent = t; I.lw = 0; }
-  I.el.classList.toggle('load', loading); I.el.classList.toggle('bad', I.state === 'bad' || I.state === 'heavy');
-}
-function hwMatch(I, m) { /* a cube that does not match the search or MINE stays where it is, dimmed, with its animation put away */
-  I.match = m; I.mat.transparent = !m; I.mat.opacity = m ? 1 : 0.16; I.mat.needsUpdate = true; I.edges.visible = m;
-  I.stage.visible = m && I.state === 'ready';
-}
-function hwRelabel() { Object.keys(HW.I).forEach(function (k) { HW.I[k].lw = 0; }); }
-
-/* ---- the animations: fetched a few at a time, then built onto their cube ---- */
-function worldQueue() {
-  var todo = Object.keys(HW.I).map(function (k) { return HW.I[k]; }).filter(function (I) { return I.state === 'wait'; }).sort(function (a, b) { return a.slot - b.slot; });
-  while (HW.busy < HW_LOADS && todo.length) worldLoad(todo.shift());
-}
-function worldLoad(I) {
-  var c = HW.cache[I.key];
-  if (c) { worldReady(I, c); return; }
-  I.state = 'loading'; HW.busy++;
-  hubLoad(I.post).then(function (r) {
-    HW.busy--; c = { P: r.P, text: r.text };
-    if (HW.I[I.key] === I || !HW.I[I.key]) HW.cache[I.key] = c; /* kept even if you left meanwhile, unless the post is gone */
-    if (HW.I[I.key] === I && HW.on) worldReady(I, c);
-    worldNoteRefresh(); worldQueue();
-  }, function (e) {
-    HW.busy--;
-    if (HW.I[I.key] === I && HW.on) { I.state = 'bad'; I.err = hubMsg(e, 'open that animation'); hwStateText(I); if (HW.sel === I.key) worldPanel(); }
-    worldNoteRefresh(); worldQueue();
-  });
-}
-function worldNoteRefresh() { if (HW.on) hubNote(HUB.noteText, HUB.noteCls); }
-function worldProgress() {
-  var n = 0, d = 0; Object.keys(HW.I).forEach(function (k) { n++; if (HW.I[k].state !== 'wait' && HW.I[k].state !== 'loading') d++; });
-  return (n && d < n) ? 'loading animations ' + d + '/' + n : '';
-}
-/* how far across the animation travels (the middle rig, and everything standing in the world), so the cube can be big enough and the rigs centered on it */
-function hwExtent(P) {
-  var x0 = 0, x1 = 0, z0 = 0, z1 = 0;
-  function see(x, z) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
-  (P.tracks.Torso || []).forEach(function (k) { see(k.p[0], k.p[2]); });
-  (P.extras || []).forEach(function (x) {
-    if (x.attach !== 'World') return;
-    var ks = P.tracks[x.id] || []; if (!ks.length) see(x.rest.p[0], x.rest.p[2]);
-    ks.forEach(function (k) { see(k.p[0], k.p[2]); });
-  });
-  return { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0 };
-}
-/* runs f with one post's animation in the editor's own slots (animation, rig parts, props, mutes, playhead), then puts the editor's back */
-function hwCtx(I, f) {
-  var a = proj, b = PARTS, c = PART, d = X3, e = muted, g = scratch, h = cur, i = sel, j = multi, k = hubRoot;
-  proj = I.P; PARTS = I.parts; PART = I.pmap; X3 = I.x3; muted = I.muted; scratch = I.scratch; cur = I.cur; sel = 'Torso'; multi = HW.noMulti; hubRoot = I.content;
-  try { return f(); }
-  finally { proj = a; PARTS = b; PART = c; X3 = d; muted = e; scratch = g; cur = h; sel = i; multi = j; hubRoot = k; }
-}
-function worldReady(I, c) {
-  var P = c.P, cost = 6 + (P.extras ? P.extras.length : 0);
-  if (cost > HW_ONE || HW.cost + cost > HW_ALL) { I.state = 'heavy'; I.err = 'This one has too many parts to play on the baseplate with the others. WATCH plays it in full.'; hwStateText(I); if (HW.sel === I.key) worldPanel(); return; }
-  try {
-    I.P = P; I.x3 = {}; I.parts = []; I.pmap = {};
-    var torso = null;
-    HW_PARTS.forEach(function (T) {
-      var head = T.id === 'Head', g = new THREE.Group(), mesh = new THREE.Mesh(head ? T.mesh.geometry : HW.geo.parts[T.id], head ? T.mesh.material : HW.geo.one[T.id]);
-      mesh.position.set(T.off[0], T.off[1], T.off[2]); g.add(mesh); g.position.set(T.pivot[0], T.pivot[1], T.pivot[2]);
-      var q = { id: T.id, size: T.size, pivot: T.pivot, off: T.off, isRoot: !!T.isRoot, g: g, mesh: mesh, edges: HW.dead, joint: HW.dead };
-      I.parts.push(q); I.pmap[T.id] = q;
-      if (T.isRoot) { torso = g; I.content.add(g); } else torso.add(g);
-    });
-    hwCtx(I, function () {
-      syncExtras();
-      (proj.extras || []).forEach(function (x) { /* rig parts are one color too (only the head has a face): one material, one draw each */
-        var r = X3[x.id], m = r && r.mesh.material;
-        if (!r || !r.rig || x.name === 'Head' || !Array.isArray(m) || m.length < 2) return;
-        r.mesh.material = m[0]; for (var n = 1; n < m.length; n++) if (m[n].dispose) m[n].dispose();
-        if (r.mesh.geometry.clearGroups) r.mesh.geometry.clearGroups();
-      });
-    });
-    var ex = hwExtent(P);
-    I.content.position.set(-ex.cx, 0, -ex.cz);
-    hwFit(I, Math.max(10, Math.min(24, Math.max(ex.w, ex.d) + 7)));
-    I.fps = P.fps; I.len = Math.max(1, P.length); I.cost = cost; HW.cost += cost;
-    I.state = 'ready'; I.stage.visible = I.match; hwPose(I, 0);
-  } catch (err) {
-    if (window.console && console.error) console.error('HUB world: could not build', I.key, err);
-    I.state = 'bad'; I.err = 'This animation could not be drawn here.';
-  }
-  hwStateText(I); if (HW.sel === I.key) worldPanel();
-}
-function hwPose(I, f) {
-  I.cur = f;
-  try { hwCtx(I, applyPoseBody); }
-  catch (err) { if (window.console && console.error) console.error('HUB world: could not pose', I.key, err); I.state = 'bad'; I.err = 'This animation could not be drawn here.'; I.stage.visible = false; hwStateText(I); }
-}
-
-/* ---- entering and leaving ---- */
-function worldEnter() {
-  if (HW.on || watching || !renderer) return;
-  if (playing) pause();
-  clearTimeout(saveTimer); saveLocal(true); /* your own animation is safely stored before anything else happens */
-  var W = stashEditor(); W.world = true; W.post = null; W.text = ''; W.near = camera.near; W.far = camera.far;
-  watching = W; HW.on = true;
-  hist = []; redoStack = []; muted = {};
-  closeMenu(); closePop();
-  document.body.classList.add('watching'); document.body.classList.add('hubworld');
-  setGizmo(false); fxOn = true; speed = 1;
-  var P = blankProject(); P.name = 'HUB'; P.env = { map: 'slate', light: 'classic', bright: 1, rot: 0, shadow: false, grid: 'off' };
-  proj = P; afterLoad();
-  torsoGroup.visible = false; /* your own rig stays out of the HUB */
-  camera.near = 0.5; camera.far = 800; camera.updateProjectionMatrix();
-  scene.fog.near = 150; scene.fog.far = 640;
-  hubFly = 3; hubZoomMax = 220;
-  hwStage(); HW.t = 0; HW.hov = ''; HW.frame = !HW.cam;
-  resizeStage();
-  if (HW.cam) { az = HW.cam.az; el = HW.cam.el; radius = Math.min(hubZoomMax, HW.cam.radius); camPos.set(HW.cam.x, HW.cam.y, HW.cam.z); updateCamera(); }
-  needsRender = true;
-}
-function worldLeave() { if (watching && watching.world) leaveWatch(); }
-/* called by leaveWatch before it puts your animation back */
-function worldTeardown(W) {
-  if (!HW.on) return;
-  HW.on = false;
-  HW.cam = { az: az, el: el, radius: radius, x: camPos.x, y: camPos.y, z: camPos.z }; /* coming back from watching one, the view is where you left it */
-  Object.keys(HW.I).forEach(function (k) { hwDispose(HW.I[k]); });
-  HW.I = {}; HW.hits = []; HW.cost = 0; HW.fly = null; HW.hov = ''; HW.mouse = null; HW.down = null; HW.frame = false;
-  if (HW.group) {
-    scene.remove(HW.group);
-    if (HW.grid) { if (HW.grid.geometry && HW.grid.geometry.dispose) HW.grid.geometry.dispose(); if (HW.grid.material && HW.grid.material.dispose) HW.grid.material.dispose(); }
-    HW.group = null; HW.plate = null; HW.grid = null; HW.selBox = null; HW.hovBox = null; HW.half = 0;
-  }
-  var lab = $('#hubLabels'), box = $('#hubSel'); lab.textContent = ''; box.textContent = ''; box.hidden = true;
-  camera.near = W.near; camera.far = W.far; camera.updateProjectionMatrix();
-  hubFly = 1; hubZoomMax = 60; hubRoot = null;
-  torsoGroup.visible = true;
-  document.body.classList.remove('hubworld'); gl.classList.remove('hot');
-}
-
-/* ---- keeping the cubes in step with the list of posts ---- */
-function worldSync(all, list) {
-  var vis = all.slice(0, HW_MAX), keys = {}, ok = {};
-  vis.forEach(function (p) { keys[p.uid + '/' + p.pid] = p; });
-  Object.keys(HW.slotOf).forEach(function (k) { if (!keys[k]) delete HW.slotOf[k]; });
-  Object.keys(HW.I).forEach(function (k) { if (!keys[k]) worldDrop(k); });
-  vis.slice().reverse().forEach(function (p) { /* oldest first: they take the cells nearest the middle */
-    var I = HW.I[p.uid + '/' + p.pid];
-    if (!I) worldAdd(p); else { I.post = p; I.ago.textContent = p.ts ? ' · ' + hubAgo(p.ts) : ''; hwCount(I); }
-  });
-  list.forEach(function (p) { ok[p.uid + '/' + p.pid] = 1; });
-  Object.keys(HW.I).forEach(function (k) { var I = HW.I[k], m = !!ok[k]; if (I.match !== m) hwMatch(I, m); });
-  hwPlate();
-  if (HW.sel && !HW.I[HW.sel]) HW.sel = '';
-  if (HW.frame && (vis.length || HUB.state === 'ready')) { HW.frame = false; worldFrame(false); }
-  if (HW.pend && HW.I[HW.pend]) { var pk = HW.pend; HW.pend = ''; HW.sel = pk; worldFly(pk); }
-  hwBoxes(); worldQueue();
-}
-
-/* ---- camera ---- */
-function hwGo(x, y, z, r, e, animate) {
-  r = Math.max(8, Math.min(hubZoomMax, r));
-  if (!animate) { target.set(x, y, z); radius = r; el = e; placeFromTarget(); updateCamera(); HW.fly = null; return; }
-  HW.fly = { t: 0, d: 0.55, f: { x: target.x, y: target.y, z: target.z, r: radius, e: el }, to: { x: x, y: y, z: z, r: r, e: e } };
-}
-function worldFrame(animate) { /* everything in view */
-  var x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, n = 0;
-  Object.keys(HW.I).forEach(function (k) { var I = HW.I[k]; x0 = Math.min(x0, I.cell[0] - 12); x1 = Math.max(x1, I.cell[0] + 12); z0 = Math.min(z0, I.cell[1] - 12); z1 = Math.max(z1, I.cell[1] + 12); n++; });
-  if (!n) { x0 = -HW_PITCH; x1 = HW_PITCH; z0 = -HW_PITCH; z1 = HW_PITCH; }
-  var span = Math.max(x1 - x0, z1 - z0);
-  hwGo((x0 + x1) / 2, 2, (z0 + z1) / 2, span * 1.45 + 26, 0.58, animate);
-  if (!animate) az = 0.5, placeFromTarget(), updateCamera();
-}
-function worldFly(key) {
-  var I = HW.I[key]; if (!I) return;
-  hwGo(I.cell[0], HW_TOP + HW_H + 2.5, I.cell[1], Math.max(24, I.fw * 1.9 + 14), 0.4, true);
-}
-
-/* ---- picking, hovering, the selected cube ---- */
-function hwPick(cx, cy) {
-  var rc = gl.getBoundingClientRect();
-  camera.updateMatrixWorld(true);
-  ndc.set(((cx - rc.left) / rc.width) * 2 - 1, -((cy - rc.top) / rc.height) * 2 + 1);
-  ray.setFromCamera(ndc, camera);
-  var hit = ray.intersectObjects(HW.hits, false)[0], k = hit && hit.object && hit.object.userData && hit.object.userData.hubKey;
-  return (typeof k === 'string' && HW.I[k]) ? k : '';
-}
-HW.pick = hwPick;
-function hwBox(box, I) {
-  if (!box) return;
-  if (!I) { box.visible = false; return; }
-  box.visible = true; box.position.set(I.cell[0], HW_TOP + HW_H / 2, I.cell[1]); box.scale.set(I.fw + 0.7, HW_H + 0.7, I.fw + 0.7);
-}
-function hwBoxes() { hwBox(HW.selBox, HW.I[HW.sel]); hwBox(HW.hovBox, (HW.hov && HW.hov !== HW.sel) ? HW.I[HW.hov] : null); needsRender = true; }
-function worldHover(k) { if (k === HW.hov) return; HW.hov = k; hwBoxes(); gl.classList.toggle('hot', !!k); }
-function worldSelect(key) {
-  if (key && !HW.I[key]) key = '';
-  HW.sel = key;
-  if (HUB.arm && HUB.arm.key !== key) { HUB.arm = null; clearTimeout(HUB.armT); }
-  hwBoxes(); worldPanel();
-}
-/* the card of the selected cube: the same card as the list, so watching, copying and deleting work the same way */
-function worldPanel() {
-  var box = $('#hubSel'), I = HW.I[HW.sel];
-  box.textContent = '';
-  if (!HW.on || !I) { box.hidden = true; return; }
-  var card = hubCard(I.post), row = card.querySelector('.hbtns');
-  if (row && !(HUB.arm && HUB.arm.key === I.key)) {
-    var f = mk('button', '', 'FLY TO IT'); f.type = 'button'; f.addEventListener('click', function () { worldFly(I.key); });
-    row.insertBefore(f, row.children[1] || null);
-  }
-  if (I.state === 'bad' || I.state === 'heavy') card.appendChild(mk('p', 'hq hqerr', I.err || 'This one can’t be shown on the baseplate.'));
-  var x = mk('button', 'hsx'); x.type = 'button'; x.innerHTML = IC.close; x.setAttribute('aria-label', 'Close the details'); x.title = 'Close (Esc)';
-  x.addEventListener('click', function () { worldSelect(''); });
-  card.appendChild(x); box.appendChild(card); box.hidden = false;
-}
-
-/* ---- the names over the cubes: as many as fit without covering each other, the nearest first ---- */
-var _hv = new THREE.Vector3();
-function hwMeasure(I) { I.el.style.display = ''; I.lw = I.el.offsetWidth || 120; I.lh = I.el.offsetHeight || 34; if (!I.shown) I.el.style.display = 'none'; }
-function hwShow(I, on, x, y, pr) {
-  var el = I.el;
-  if (!on) { if (I.shown) { el.style.display = 'none'; I.shown = false; } return; }
-  if (!I.shown) { el.style.display = ''; I.shown = true; }
-  var tr = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px) translate(-50%,-100%)';
-  if (I.tr !== tr) { el.style.transform = tr; I.tr = tr; }
-  var s = pr === 0, h = pr === 1;
-  if (I.csel !== s) { el.classList.toggle('sel', s); I.csel = s; }
-  if (I.chov !== h) { el.classList.toggle('hov', h); I.chov = h; }
-}
-function hwLabels() {
-  var rc = gl.getBoundingClientRect(), W = rc.width, H = rc.height, cp = camera.position, list = [], placed = [];
-  camera.updateMatrixWorld(true);
-  Object.keys(HW.I).forEach(function (key) {
-    var I = HW.I[key];
-    if (!I.match) { hwShow(I, false); return; }
-    _hv.set(I.cell[0], HW_TOP + HW_H + 6.5, I.cell[1]);
-    var d = Math.hypot(cp.x - _hv.x, cp.y - _hv.y, cp.z - _hv.z);
-    _hv.project(camera);
-    if (!(_hv.z > -1 && _hv.z < 1) || _hv.x < -1.1 || _hv.x > 1.1 || _hv.y < -1.1 || _hv.y > 1.25) { hwShow(I, false); return; }
-    list.push({ I: I, x: rc.left + (_hv.x * 0.5 + 0.5) * W, y: rc.top + (-_hv.y * 0.5 + 0.5) * H, d: d, pr: key === HW.sel ? 0 : key === HW.hov ? 1 : 2 });
-  });
-  list.sort(function (a, b) { return (a.pr - b.pr) || (a.d - b.d); });
-  list.forEach(function (c) {
-    var I = c.I; if (!I.lw) hwMeasure(I);
-    var r = { x0: c.x - I.lw / 2, x1: c.x + I.lw / 2, y0: c.y - I.lh, y1: c.y }, hide = false, i, q;
-    if (c.pr > 1) for (i = 0; i < placed.length; i++) { q = placed[i]; if (r.x0 < q.x1 + 3 && r.x1 > q.x0 - 3 && r.y0 < q.y1 + 3 && r.y1 > q.y0 - 3) { hide = true; break; } }
-    if (hide) { hwShow(I, false); return; }
-    placed.push(r); hwShow(I, true, c.x, c.y, c.pr);
-  });
-}
-
-/* ---- every frame: the clock, the camera fly, the poses, the names ---- */
-function hwSees(I) { /* a cube far away or behind the camera is not posed this frame */
-  var cp = camera.position, dx = I.cell[0] - cp.x, dy = HW_TOP + HW_H + 3 - cp.y, dz = I.cell[1] - cp.z;
-  if (dx * dx + dy * dy + dz * dz > 450 * 450) return false;
-  return dx * camFwd.x + dy * camFwd.y + dz * camFwd.z > -(I.fw * 0.75 + 8);
-}
-function hubWorldTick(dt) {
-  if (!HW.on) return;
-  HW.t += dt;
-  if (HW.fly) {
-    var F = HW.fly, k, s; F.t += dt; k = Math.min(1, F.t / F.d); s = k * k * (3 - 2 * k);
-    target.set(F.f.x + (F.to.x - F.f.x) * s, F.f.y + (F.to.y - F.f.y) * s, F.f.z + (F.to.z - F.f.z) * s);
-    radius = F.f.r + (F.to.r - F.f.r) * s; el = F.f.e + (F.to.e - F.f.e) * s;
-    placeFromTarget(); updateCamera();
-    if (k >= 1) HW.fly = null;
-  }
-  if (HW.mouse && !HW.down) worldHover(HW.pick(HW.mouse.x, HW.mouse.y));
-  Object.keys(HW.I).forEach(function (key) {
-    var I = HW.I[key];
-    if (I.state !== 'ready' || !I.match || !hwSees(I)) return;
-    hwPose(I, (HW.t * I.fps) % I.len);
-  });
-  hwLabels();
-  needsRender = true;
-}
-
-/* ---- the mouse: a click picks a cube, a double-click flies to it, dragging turns the view (the editor's own camera code does that) ---- */
-gl.addEventListener('pointerdown', function (e) {
-  if (!HW.on) return;
-  HW.fly = null; HW.down = e.button === 0 ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
-});
-gl.addEventListener('pointerup', function (e) {
-  var d = HW.down; HW.down = null;
-  if (!HW.on || !d || e.pointerId !== d.id || e.button !== 0) return;
-  if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
-  worldSelect(HW.pick(e.clientX, e.clientY));
-});
-gl.addEventListener('pointercancel', function () { HW.down = null; });
-gl.addEventListener('pointermove', function (e) { if (HW.on && e.pointerType !== 'touch') HW.mouse = { x: e.clientX, y: e.clientY }; });
-gl.addEventListener('pointerleave', function () { if (HW.on) { HW.mouse = null; worldHover(''); } });
-gl.addEventListener('dblclick', function (e) {
-  if (!HW.on) return;
-  var k = HW.pick(e.clientX, e.clientY); if (k) { worldSelect(k); worldFly(k); }
-});
-gl.addEventListener('wheel', function () { if (HW.on) HW.fly = null; }, { passive: true });
 /* ---------- main loop ---------- */
 function frameLoop(now) {
   requestAnimationFrame(frameLoop); /* ask for the next frame first, so one bad frame never stops the loop */
   var dtf = Math.min(0.1, (now - prevFrame) / 1000); prevFrame = now;
   for (var kd in keysDown) { moveCamera(dtf); break; }
   if (playing) { var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now; advance(dt); }
-  if (watching && watching.world) { try { hubWorldTick(dtf); } catch (err) { if (!HW.warned) { HW.warned = true; if (window.console && console.error) console.error('HUB world', err); } } }
   if (needTL) { needTL = false; drawTL(); if (curvesOpen()) drawCV(); }
   if (needsRender) { needsRender = false; fxDraw(); if (renderer) renderScene(); }
 }
+
+/* ---------- MULTIPLAYER: animate together through a share code ----------
+   Everyone who types the same code lands in the same room (the page's "room" ability). The animation travels as small
+   cells: one keyframe, one part, one setting each. A player only sends the cells they changed, so two people editing
+   different keys at the same moment never overwrite each other. A newcomer is handed the whole animation by a player who
+   is already in the room, and keeps their own animation safe until they leave. */
+var MP_COLORS = ['#ff6b81', '#ffa94d', '#ffd43b', '#69db7c', '#38d9a9', '#4dabf7', '#748ffc', '#da77f2', '#f783ac', '#a9e34b'];
+var MP_ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', MP_MAXPKT = 3400, MP_SETTINGS = ['name', 'fps', 'length', 'loop', 'priority', 'rangeA', 'rangeB'];
+var MP_ENC = window.TextEncoder ? new TextEncoder() : null;
+function mpUtf8(s) { return MP_ENC ? MP_ENC.encode(s).length : s.length * 3; }
+function mpHas(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function mpMap() { return Object.create(null); }
+function mpCopy(c) { var o = mpMap(), k; for (k in c) o[k] = c[k]; return o; }
+function mpClone(v) { return JSON.parse(JSON.stringify(v)); }
+function mpNow() { return Date.now(); }
+function mpR2(x) { return Math.round(x * 100) / 100; }
+function mpText(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff9-\ufffb]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); }
+function mpName(s) { return mpText(s, 20); }
+function mpStore(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { } return ''; }
+function mpMakeCode() {
+  var a = [], i, u;
+  try { u = new Uint8Array(10); (window.crypto || window.msCrypto).getRandomValues(u); for (i = 0; i < 10; i++) a.push(MP_ALPHA.charAt(u[i] % MP_ALPHA.length)); }
+  catch (e) { a = []; for (i = 0; i < 10; i++) a.push(MP_ALPHA.charAt(Math.floor(Math.random() * MP_ALPHA.length))); }
+  return a.join('');
+}
+function mpParseCode(s) {
+  var c = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), i;
+  if (c.length !== 10) return '';
+  for (i = 0; i < 10; i++) if (MP_ALPHA.indexOf(c.charAt(i)) < 0) return '';
+  return c;
+}
+function mpFmtCode(c) { return c.slice(0, 5) + '-' + c.slice(5); }
+function mpOwnCode() { var c = mpParseCode(mpStore('umbra-mp-code')); if (!c) { c = mpMakeCode(); mpStore('umbra-mp-code', c); } return c; }
+
+/* ---- the animation as cells ---- */
+function mpEase(e) { return typeof e === 'string' && mpHas(EASES, e) ? e : 'linear'; }
+function mpNum3(a, d) { a = Array.isArray(a) ? a : [d, d, d]; return [num(a[0], d), num(a[1], d), num(a[2], d)]; }
+function mpCleanKey(k, t) {
+  if (!k || typeof k !== 'object' || Array.isArray(k)) return null;
+  var o = { t: t != null ? t : Math.max(0, Math.round(num(k.t, 0))), r: mpNum3(k.r, 0), p: mpNum3(k.p, 0), e: mpEase(k.e) };
+  if (Array.isArray(k.s)) o.s = [clampSize(num(k.s[0], 1)), clampSize(num(k.s[1], 1)), clampSize(num(k.s[2], 1))];
+  if (k.a != null) o.a = clamp01(num(k.a, 0));
+  return o;
+}
+function mpCleanS(f, v) {
+  switch (f) {
+    case 'name': return String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').slice(0, 60) || 'Untitled';
+    case 'fps': v = Number(v); return (v === 24 || v === 30 || v === 60) ? v : undefined;
+    case 'length': v = Math.round(Number(v)); return isFinite(v) ? Math.max(1, Math.min(3000, v)) : undefined;
+    case 'loop': return v !== false;
+    case 'priority': return PRIOS.indexOf(v) >= 0 ? v : undefined;
+    case 'rangeA': v = Math.round(Number(v)); return isFinite(v) ? Math.max(0, Math.min(3000, v)) : undefined;
+    case 'rangeB': if (v == null) return null; v = Math.round(Number(v)); return isFinite(v) ? Math.max(1, Math.min(3000, v)) : undefined;
+  }
+  return undefined;
+}
+function mpNormExtras(list) {
+  var P = { tracks: {}, extras: [] };
+  try { normExtras({ extras: list, tracks: {} }, P); } catch (e) { P.extras = []; }
+  return P.extras;
+}
+function mpBuildCells() {
+  var c = mpMap(), ne = mpNormExtras(proj.extras || []), ids = ORDER.slice(), cnt = mpMap();
+  MP_SETTINGS.forEach(function (f) { var v = mpCleanS(f, proj[f]); if (v !== undefined) c['s:' + f] = JSON.stringify(v); });
+  ORDER.forEach(function (id) { if (id !== 'Torso' && proj.world && proj.world[id] === true) c['w:' + id] = 'true'; });
+  ne.forEach(function (x) { c['x:' + x.id] = JSON.stringify(x); ids.push(x.id); });
+  c.xo = JSON.stringify(ne.map(function (x) { return x.id; }));
+  ids.forEach(function (id) {
+    var arr = proj.tracks && proj.tracks[id], i, k;
+    if (!Array.isArray(arr)) return;
+    for (i = 0; i < arr.length; i++) { k = mpCleanKey(arr[i]); if (k) c['k:' + id + ':' + k.t] = JSON.stringify(k); }
+  });
+  (proj.events || []).forEach(function (e) { if (!e || typeof e !== 'object') return; var s = JSON.stringify(normEvent(e, 3000)); cnt[s] = (cnt[s] || 0) + 1; });
+  Object.keys(cnt).forEach(function (s) { c['v:' + s] = String(cnt[s]); });
+  (proj.envKeys || []).forEach(function (q) { if (q && typeof q === 'object') c['e:' + Math.max(0, Math.min(3000, Math.round(num(q.t, 0))))] = JSON.stringify(envNorm(q.env)); });
+  if (proj.envBase && typeof proj.envBase === 'object') c.eb = JSON.stringify(envNorm(proj.envBase));
+  if (!(proj.envKeys && proj.envKeys.length)) c.env = JSON.stringify(envNorm(envState)); /* with map keys, the look on screen follows each player's playhead, so only the keys and the base look are shared */
+  return c;
+}
+function mpRank(k) { var c = k.charAt(0); return c === 's' ? 0 : c === 'w' ? 1 : c === 'x' ? 2 : c === 'k' ? 3 : c === 'v' ? 4 : k === 'env' ? 6 : 5; }
+/* parts first, then the parts attached to them, so a part never arrives before the thing it hangs from */
+function mpSortKeys(keys, cells) {
+  function dep(id, n) {
+    var s = cells['x:' + id], x, a;
+    if (!s || n > 30) return 0;
+    try { x = JSON.parse(s); } catch (e) { return 0; }
+    a = x && x.attach;
+    if (typeof a !== 'string' || a === 'World' || ORDER.indexOf(a) >= 0 || !cells['x:' + a]) return 0;
+    return 1 + dep(a, n + 1);
+  }
+  return keys.map(function (k) { return { k: k, r: mpRank(k), d: k.slice(0, 2) === 'x:' ? dep(k.slice(2), 0) : 0 }; })
+    .sort(function (a, b) { return a.r - b.r || a.d - b.d || (a.k < b.k ? -1 : a.k > b.k ? 1 : 0); })
+    .map(function (o) { return o.k; });
+}
+function mpHash(cells) {
+  var ks = Object.keys(cells).sort(), h = 0x811c9dc5, i, j, s;
+  for (i = 0; i < ks.length; i++) {
+    s = ks[i] + '\u0001' + cells[ks[i]] + '\u0002';
+    for (j = 0; j < s.length; j++) { h ^= s.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; }
+  }
+  return h.toString(16) + '.' + ks.length;
+}
+
+/* ---- what we hear from other players is untrusted: every cell is checked before it touches the animation ---- */
+var MP_ID = /^[A-Za-z][\w-]{0,15}$/;
+function mpCleanOp(op) {
+  if (!Array.isArray(op) || op.length < 1 || op.length > 2 || typeof op[0] !== 'string' || op[0].length > 700) return null;
+  var key = op[0], del = op.length === 1, v = op[1], p = key.slice(0, 2), m, f, id, t, n, o, ev, j;
+  if (p === 's:') {
+    f = key.slice(2); if (MP_SETTINGS.indexOf(f) < 0 || del) return null;
+    v = mpCleanS(f, v); return v === undefined ? null : { key: key, val: v };
+  }
+  if (p === 'w:') { id = key.slice(2); if (ORDER.indexOf(id) < 1) return null; return { key: key, del: del || v !== true, val: true }; }
+  if (p === 'x:') {
+    id = key.slice(2); if (!MP_ID.test(id) || ORDER.indexOf(id) >= 0 || id === 'World') return null;
+    if (del) return { key: key, del: true };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    return { key: key, val: v };
+  }
+  if (key === 'xo') {
+    if (del || !Array.isArray(v) || v.length > 400) return null;
+    return { key: key, val: v.filter(function (s) { return typeof s === 'string' && MP_ID.test(s); }) };
+  }
+  if (p === 'k:') {
+    m = /^k:([A-Za-z][\w -]{0,15}):(\d{1,4})$/.exec(key); if (!m) return null;
+    t = Number(m[2]); if (t > 3000) return null;
+    if (del) return { key: key, del: true, id: m[1], t: t };
+    o = mpCleanKey(v, t); return o ? { key: key, val: o, id: m[1], t: t } : null;
+  }
+  if (p === 'v:') {
+    try { j = JSON.parse(key.slice(2)); } catch (e) { return null; }
+    if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+    ev = normEvent(j, 3000);
+    if ('v:' + JSON.stringify(ev) !== key) return null;
+    if (del) return { key: key, del: true, n: 0 };
+    n = Math.round(Number(v)); if (!isFinite(n) || n < 1) return { key: key, del: true, n: 0 };
+    n = Math.min(n, 50); return { key: key, val: n, n: n };
+  }
+  if (p === 'e:') {
+    m = /^e:(\d{1,4})$/.exec(key); if (!m) return null;
+    t = Number(m[1]); if (t > 3000) return null;
+    if (del) return { key: key, del: true, t: t };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    return { key: key, val: envNorm(v), t: t };
+  }
+  if (key === 'eb') { if (del) return { key: key, del: true }; if (!v || typeof v !== 'object' || Array.isArray(v)) return null; return { key: key, val: envNorm(v) }; }
+  if (key === 'env') { if (del) return { key: key, del: true }; if (!v || typeof v !== 'object' || Array.isArray(v)) return null; return { key: key, val: envNorm(v) }; }
+  return null;
+}
+
+/* put cleaned cells into a project: the live one (in place, so selections keep working) or a saved copy of it */
+function mpApplyExtras(P, xs, sh, fl, live) {
+  var oldList = Array.isArray(P.extras) ? P.extras : [], byId = mpMap(), oldIds = [], order = [], want, ne, neIds;
+  oldList.forEach(function (x) { byId[x.id] = x; oldIds.push(x.id); });
+  Object.keys(xs.del).forEach(function (id) { delete byId[id]; });
+  Object.keys(xs.set).forEach(function (id) { var v = mpClone(xs.set[id]); v.id = id; byId[id] = v; });
+  want = xs.order || oldIds;
+  want.forEach(function (id) { if (byId[id] && order.indexOf(id) < 0) order.push(id); });
+  Object.keys(byId).forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+  ne = mpNormExtras(order.map(function (id) { return byId[id]; }));
+  neIds = ne.map(function (x) { return x.id; });
+  P.extras = ne;
+  ne.forEach(function (x) { if (!Array.isArray(P.tracks[x.id])) P.tracks[x.id] = []; });
+  oldIds.forEach(function (id) { if (neIds.indexOf(id) < 0) { delete P.tracks[id]; if (live) { multi.delete(id); delete muted[id]; } } });
+  Object.keys(xs.set).concat(Object.keys(xs.del)).forEach(function (id) {
+    var x = null; ne.forEach(function (y) { if (y.id === id) x = y; });
+    sh['x:' + id] = x ? JSON.stringify(x) : null;
+  });
+  sh.xo = JSON.stringify(neIds);
+  fl.extras = true;
+}
+function mpApplyCells(P, ops, live) {
+  var fl = {}, sh = {}, xs = null, evIdx = null, evSort = false, i, o, k, p;
+  if (!P.tracks) P.tracks = {};
+  ops = ops.slice().sort(function (a, b) { return mpRank(a.key) - mpRank(b.key); });
+  function evIndex() {
+    if (evIdx) return evIdx;
+    evIdx = mpMap(); if (!Array.isArray(P.events)) P.events = [];
+    P.events.forEach(function (e) { if (!e || typeof e !== 'object') return; var s = JSON.stringify(normEvent(e, 3000)); (evIdx[s] || (evIdx[s] = [])).push(e); });
+    return evIdx;
+  }
+  for (i = 0; i < ops.length; i++) {
+    o = ops[i]; k = o.key; p = k.slice(0, 2);
+    if (p === 's:') { P[k.slice(2)] = o.val; sh[k] = JSON.stringify(o.val); fl.head = true; if (k === 's:length') fl.len = true; }
+    else if (p === 'w:') { if (!P.world) P.world = {}; if (o.del) delete P.world[k.slice(2)]; else P.world[k.slice(2)] = true; sh[k] = o.del ? null : 'true'; fl.world = true; }
+    else if (k.charAt(0) === 'x') {
+      xs = xs || { set: mpMap(), del: mpMap(), order: null };
+      if (k === 'xo') xs.order = o.val; else if (o.del) { xs.del[k.slice(2)] = true; delete xs.set[k.slice(2)]; } else { xs.set[k.slice(2)] = o.val; delete xs.del[k.slice(2)]; }
+    }
+  }
+  if (xs) mpApplyExtras(P, xs, sh, fl, live);
+  for (i = 0; i < ops.length; i++) {
+    o = ops[i]; k = o.key; p = k.slice(0, 2);
+    if (p === 'k:') {
+      var arr = P.tracks[o.id], ix = -1, j, kk, nk;
+      if (!Array.isArray(arr)) continue;
+      for (j = 0; j < arr.length; j++) if (Math.round(arr[j].t) === o.t) { ix = j; break; }
+      if (o.del) { if (ix >= 0) { if (live) selKeys.delete(arr[ix]); arr.splice(ix, 1); } sh[k] = null; }
+      else if (ix >= 0) {
+        kk = arr[ix]; kk.t = o.val.t; kk.r = o.val.r.slice(); kk.p = o.val.p.slice(); kk.e = o.val.e;
+        if (o.val.s) kk.s = o.val.s.slice(); else delete kk.s;
+        if (o.val.a != null) kk.a = o.val.a; else delete kk.a;
+        sh[k] = JSON.stringify(o.val);
+      } else {
+        nk = mpClone(o.val); for (j = 0; j < arr.length && arr[j].t < nk.t; j++);
+        arr.splice(j, 0, nk); sh[k] = JSON.stringify(o.val);
+      }
+      fl.keys = true;
+    } else if (p === 'v:') {
+      var es = k.slice(2), have = evIndex()[es] || (evIdx[es] = []), want = o.del ? 0 : o.n, ne2, gone, gi;
+      while (have.length < want) { ne2 = JSON.parse(es); P.events.push(ne2); have.push(ne2); }
+      while (have.length > want) { gone = have.pop(); gi = P.events.indexOf(gone); if (gi >= 0) P.events.splice(gi, 1); if (live) { selEvs.delete(gone); if (selEvent === gone) selEvent = null; } }
+      sh[k] = want ? String(want) : null; fl.ev = true; evSort = true;
+    } else if (p === 'e:') {
+      var ks = P.envKeys || (P.envKeys = []), ei = -1, q;
+      for (q = 0; q < ks.length; q++) if (Math.round(ks[q].t) === o.t) { ei = q; break; }
+      if (o.del) { if (ei >= 0) { if (live && selEnvKey === ks[ei]) selEnvKey = null; ks.splice(ei, 1); } sh[k] = null; }
+      else { if (ei >= 0) ks[ei].env = mpClone(o.val); else { ks.push({ t: o.t, env: mpClone(o.val) }); ks.sort(function (a, b) { return a.t - b.t; }); } sh[k] = JSON.stringify(o.val); }
+      fl.env = true;
+    } else if (k === 'eb') {
+      if (o.del) delete P.envBase; else P.envBase = mpClone(o.val);
+      sh[k] = o.del ? null : JSON.stringify(o.val); fl.env = true;
+    } else if (k === 'env') {
+      if (o.del) sh[k] = null;
+      else if (!(P.envKeys && P.envKeys.length)) { if (live) envShow(o.val); else P.env = mpClone(o.val); sh[k] = JSON.stringify(o.val); fl.env = true; }
+    }
+  }
+  if (evSort && Array.isArray(P.events)) P.events.sort(function (a, b) { return a.t - b.t; });
+  return { fl: fl, sh: sh };
+}
+/* ---- remote changes arriving ---- */
+function mpStruct() { /* what the track list is built from: the parts and the world flags, without where each part sits */
+  var s = (proj.extras || []).map(function (x) { var o = {}, k; for (k in x) if (k !== 'rest') o[k] = x[k]; return o; });
+  return JSON.stringify(s) + JSON.stringify(proj.world || {});
+}
+function mpRefresh(fl) {
+  if (fl.extras || fl.world) { syncExtras(); buildTracks(); } else if (fl.x3) syncExtras();
+  if (fl.head) { if (cur > proj.length) cur = proj.length; syncHeader(); if (fl.len) fitTimeline(); }
+  if (fl.ev && popKey === 'events') refreshPop();
+  if (fl.env) envKeyApply();
+  applyPose(); updateReadouts(); needTL = true; needsRender = true; markDirty();
+}
+function mpApplyLive(ops, force) {
+  var mine, r, before;
+  /* a cell I have just changed myself and not sent yet stays mine; mine goes out on the next tick */
+  if (!force && (MP.more || MP.force || snapshot() !== MP.lastStr)) {
+    mine = mpBuildCells();
+    ops = ops.filter(function (o) { return mine[o.key] === MP.shadow[o.key]; });
+  }
+  if (!ops.length) return;
+  before = mpStruct();
+  r = mpApplyCells(proj, ops, true);
+  if ((r.fl.extras || r.fl.world) && mpStruct() === before) { r.fl.extras = false; r.fl.world = false; r.fl.x3 = true; }
+  MP.rc++;
+  ops.forEach(function (o) { MP.last[o.key] = { rc: MP.rc, op: o }; });
+  Object.keys(r.sh).forEach(function (k) { if (r.sh[k] === null) delete MP.shadow[k]; else MP.shadow[k] = r.sh[k]; });
+  mpRefresh(r.fl);
+}
+function mpRecvOps(raw, force) {
+  var ops = [], i, c;
+  for (i = 0; i < raw.length && i < 400; i++) { c = mpCleanOp(raw[i]); if (c) ops.push(c); }
+  if (!ops.length) return;
+  if (MP.ptr) { ops.forEach(function (o) { MP.pend[o.key] = o; }); MP.pendOn = true; return; } /* never move things under a drag in progress */
+  mpApplyLive(ops, force);
+}
+function mpFlushPend() {
+  if (MP.ptr || !MP.pendOn) return;
+  var ops = Object.keys(MP.pend).map(function (k) { return MP.pend[k]; });
+  MP.pend = {}; MP.pendOn = false;
+  if (ops.length && MP.on && MP.phase === 'live') mpApplyLive(ops, false);
+}
+/* undo that keeps other people's work: take the saved state back and lay everything others changed since then on top of it */
+function mpRebase(str, rc) {
+  if (!MP.on || rc >= MP.rc) return str;
+  var ops = [], k, P;
+  for (k in MP.last) if (MP.last[k].rc > rc) ops.push(MP.last[k].op);
+  if (!ops.length) return str;
+  try { P = JSON.parse(str); mpApplyCells(P, ops, false); return JSON.stringify(P); } catch (e) { return str; }
+}
+
+/* ---- sending what I changed ---- */
+function mpEmit(topic, data) {
+  if (!MP.nr) return;
+  try { MP.nr.emit(topic, data).then(null, mpEmitErr); } catch (e) { }
+}
+function mpEmitErr(e) {
+  /* a viewer the page owner has not given edit access to can see the room but cannot send: end it plainly instead of leaving them waiting */
+  if (e && e.code === 'not_permitted' && MP.on) mpFail('You can open this page but not edit it, so you cannot take part in a live session. Ask the page owner to give you contributor or editor access from the Share menu, then try again.');
+}
+function mpSend() {
+  var cur = MP.cur, sh = MP.shadow, keys = [], k, i, pk = [], used = 64, op, len, has;
+  for (k in cur) if (sh[k] !== cur[k]) keys.push(k);
+  for (k in sh) if (!(k in cur)) keys.push(k);
+  if (!keys.length) return false;
+  MP.chAt = mpNow();
+  if (!MP.nr || !MP.nr.connected()) return true; /* offline: keep it until we are back */
+  keys = mpSortKeys(keys, cur);
+  for (i = 0; i < keys.length; i++) {
+    k = keys[i]; has = k in cur; op = has ? [k, JSON.parse(cur[k])] : [k]; len = mpUtf8(JSON.stringify(op)) + 1;
+    if (len > MP_MAXPKT - 64) { if (has) sh[k] = cur[k]; else delete sh[k]; continue; } /* too big to share: stays on this screen */
+    if (used + len > MP_MAXPKT && pk.length) break;
+    pk.push(op); used += len;
+    if (has) sh[k] = cur[k]; else delete sh[k];
+  }
+  if (pk.length) mpEmit('mp_op', { v: 1, q: ++MP.seq, o: pk });
+  return i < keys.length;
+}
+function mpPoll(now) {
+  if (!(MP.force || MP.more || MP.ptr || now - MP.act < 2500 || now >= MP.slowAt)) return;
+  MP.slowAt = now + 1000;
+  var s = snapshot();
+  if (s !== MP.lastStr || MP.force) { MP.lastStr = s; MP.cur = mpBuildCells(); MP.force = false; MP.more = true; }
+  if (MP.more) MP.more = mpSend();
+}
+function mpIdle() { return !MP.force && !MP.more && !MP.ptr && !MP.pendOn && mpNow() - MP.chAt > 800; }
+function mpEnvTouched() { if (MP.on) { MP.act = mpNow(); MP.force = true; } }
+
+/* ---- who is here ---- */
+function mpMe() {
+  var ps = MP.nr ? MP.nr.peers() : [], i;
+  for (i = 0; i < ps.length; i++) if (ps[i].isMe && ps[i].sameTab) return ps[i].peer;
+  return null;
+}
+function mpColorIdx(c) { c = Math.round(Number(c)); return isFinite(c) && c >= 0 && c < MP_COLORS.length ? c : 0; }
+function mpV3(a) { return Array.isArray(a) && a.length === 3 && isFinite(a[0]) && isFinite(a[1]) && isFinite(a[2]) ? [Number(a[0]), Number(a[1]), Number(a[2])] : null; }
+function mpRoster() {
+  var out = [], ps = MP.nr ? MP.nr.peers() : [], i, p, pr;
+  for (i = 0; i < ps.length; i++) {
+    p = ps[i]; pr = p.presence || {};
+    if (p.kind !== 'viewer' || pr.v !== 1 || typeof pr.n !== 'string') continue;
+    out.push({ peer: p.peer, isMe: !!(p.isMe && p.sameTab), other: !!(p.isMe && !p.sameTab), name: mpName(pr.n) || 'Player', c: mpColorIdx(pr.c),
+      ready: pr.rd === 1, fd: pr.fd === 1, cp: mpV3(pr.cp), ct: mpV3(pr.ct), fr: isFinite(pr.fr) ? Math.round(pr.fr) : null, sl: typeof pr.sl === 'string' ? mpText(pr.sl, 24) : '' });
+  }
+  return out;
+}
+function mpLeaderId() {
+  var best = null;
+  mpRoster().forEach(function (r) { if (r.ready && (best === null || r.peer < best)) best = r.peer; });
+  return best;
+}
+function mpPickColor(ros) {
+  var used = {}, i;
+  ros.forEach(function (r) { if (!r.isMe) used[r.c] = true; });
+  if (!used[MP.color]) return MP.color;
+  for (i = 0; i < MP_COLORS.length; i++) if (!used[i]) return i;
+  return MP.color;
+}
+function mpSetReady(on) {
+  MP.ready = !!on;
+  if (MP.nr) { try { MP.nr.presence({ rd: on ? 1 : null, fd: (on && MP.founder) ? 1 : null }).then(null, function () { }); } catch (e) { } }
+}
+function mpPresence(now) {
+  if (!MP.nr || now < MP.presAt) return;
+  var patch = {}, n = 0;
+  function put(k, v) { if (JSON.stringify(MP.lp[k]) !== JSON.stringify(v)) { patch[k] = v; n++; } }
+  put('v', 1); put('n', MP.name); put('c', MP.color);
+  put('cp', [mpR2(camPos.x), mpR2(camPos.y), mpR2(camPos.z)]); put('ct', [mpR2(target.x), mpR2(target.y), mpR2(target.z)]);
+  put('sl', mpText(sel, 24)); if (!playing) put('fr', Math.round(cur));
+  if (!n) return;
+  MP.presAt = now + 200;
+  Object.keys(patch).forEach(function (k) { MP.lp[k] = patch[k]; });
+  try { MP.nr.presence(patch).then(null, function () { }); } catch (e) { }
+}
+
+/* ---- getting the animation from someone who has it ---- */
+function mpRequest(to, rs) {
+  var prev = MP.req ? MP.req.tries : 0, sid = Math.random().toString(36).slice(2, 12) + mpNow().toString(36);
+  MP.req = { sid: sid, to: to, rs: !!rs, at: mpNow(), tries: prev + 1, parts: [], n: 0, got: 0, sq: null, from: null };
+  mpEmit('mp_need', { v: 1, to: to, sid: sid, rs: rs ? 1 : 0 });
+  mpStatus();
+}
+function mpOnNeed(m) {
+  if (!MP.on || !MP.ready || MP.phase !== 'live' || (m.isMe && m.sameTab)) return;
+  var d = m.data, now = mpNow(), cells, keys, parts = [], part = [], used, sq = {}, p;
+  if (!d || d.v !== 1 || d.to !== mpMe() || typeof d.sid !== 'string' || d.sid.length > 40) return;
+  if (MP.needAt[m.peer] && now - MP.needAt[m.peer] < 1500) return;
+  MP.needAt[m.peer] = now;
+  mpRoster().forEach(function (r) { if (!r.isMe && MP.seen[r.peer] !== undefined) sq[r.peer] = MP.seen[r.peer]; });
+  sq[mpMe()] = MP.seq;
+  used = 160 + mpUtf8(JSON.stringify(sq));
+  cells = mpBuildCells(); keys = mpSortKeys(Object.keys(cells), cells);
+  keys.forEach(function (k) {
+    var op = [k, JSON.parse(cells[k])], len = mpUtf8(JSON.stringify(op)) + 1;
+    if (len > MP_MAXPKT - 800) return;
+    if (used + len > MP_MAXPKT && part.length) { parts.push(part); part = []; used = 160; }
+    part.push(op); used += len;
+  });
+  parts.push(part);
+  if (d.rs !== 1) MP.served = true;
+  MP.xfers = MP.xfers.filter(function (x) { return x.to !== m.peer; });
+  MP.xfers.push({ to: m.peer, sid: d.sid, rs: d.rs === 1, parts: parts, i: 0, q: MP.seq, sq: sq });
+}
+function mpXfer() {
+  if (!MP.xfers.length || !MP.nr || !MP.nr.connected()) return;
+  var x = MP.xfers[0], n = 0, d;
+  while (n < 2 && x.i < x.parts.length) {
+    d = { v: 1, to: x.to, sid: x.sid, rs: x.rs ? 1 : 0, i: x.i, n: x.parts.length, o: x.parts[x.i] };
+    if (x.i === 0) { d.q = x.q; d.sq = x.sq; }
+    mpEmit('mp_state', d); x.i++; n++;
+  }
+  if (x.i >= x.parts.length) MP.xfers.shift();
+}
+function mpOnState(m) {
+  var rq = MP.req, d = m.data, i;
+  if (!MP.on || !rq || (m.isMe && m.sameTab) || !d || d.v !== 1 || d.sid !== rq.sid || d.to !== mpMe()) return;
+  if (!Array.isArray(d.o) || typeof d.i !== 'number' || typeof d.n !== 'number' || d.n < 1 || d.n > 600 || d.i < 0 || d.i >= d.n || d.o.length > 400) return;
+  if (rq.from && rq.from !== m.peer) return;
+  rq.from = m.peer; rq.n = d.n; rq.at = mpNow();
+  if (!rq.parts[d.i]) { rq.parts[d.i] = d.o; rq.got++; }
+  if (d.i === 0) { rq.sq = (d.sq && typeof d.sq === 'object' && !Array.isArray(d.sq)) ? d.sq : {}; }
+  if (rq.got < rq.n || !rq.sq) return;
+  for (i = 0; i < rq.n; i++) if (!rq.parts[i]) return;
+  mpStateDone();
+}
+function mpDrain(sq) { /* play back what arrived while we waited, skipping what the refresh already contains */
+  var buf = MP.buf; MP.buf = [];
+  buf.forEach(function (b) { if (!sq || sq[b.peer] === undefined || b.q > sq[b.peer]) mpRecvOps(b.o, false); });
+}
+function mpStateDone() {
+  var rq = MP.req, all = [], ops = [], i;
+  MP.req = null;
+  for (i = 0; i < rq.n; i++) all = all.concat(rq.parts[i]);
+  all.forEach(function (raw) { var c = mpCleanOp(raw); if (c && !c.del) ops.push(c); });
+  if (rq.rs) { mpResyncApply(ops); mpDrain(rq.sq); mpSetReady(true); mpStatus(); return; }
+  mpInstall(ops, rq);
+}
+/* what a cell looks like on this side once it is applied, to compare with the other side's */
+function mpCanon(ops) {
+  var c = mpMap(), by = mpMap(), order = [], xo = null, ne;
+  ops.forEach(function (o) {
+    var k = o.key;
+    if (k === 'xo') xo = o.val;
+    else if (k.slice(0, 2) === 'x:') { var v = mpClone(o.val); v.id = k.slice(2); by[v.id] = v; }
+    else c[k] = JSON.stringify(o.val);
+  });
+  (xo || []).forEach(function (id) { if (by[id] && order.indexOf(id) < 0) order.push(id); });
+  Object.keys(by).forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
+  ne = mpNormExtras(order.map(function (id) { return by[id]; }));
+  ne.forEach(function (x) { c['x:' + x.id] = JSON.stringify(x); });
+  c.xo = JSON.stringify(ne.map(function (x) { return x.id; }));
+  return c;
+}
+function mpResyncApply(ops) {
+  var remote = mpCanon(ops), mine = mpBuildCells(), by = mpMap(), out = [], k, d;
+  ops.forEach(function (o) { by[o.key] = o; });
+  for (k in remote) if (mine[k] !== remote[k] && by[k]) out.push(by[k]);
+  for (k in mine) if (!(k in remote)) { d = mpCleanOp([k]); if (d) out.push(d); }
+  if (!out.length) return;
+  if (!MP.stash && out.length > 12) { try { saveLocal(true); } catch (e) { } MP.stash = snapshot(); MP.guard = true; MP.founder = false; mpShow(); }
+  if (MP.ptr) { out.forEach(function (o) { MP.pend[o.key] = o; }); MP.pendOn = true; return; }
+  mpApplyLive(out, true);
+}
+function mpSession() { /* start counting remote changes from zero; older undo steps then predate the whole session */
+  MP.rc = 0; MP.last = {}; MP.seen = {}; MP.served = false; MP.buf = []; MP.pend = {}; MP.pendOn = false; MP.xfers = []; MP.needAt = {}; MP.skip = {}; MP.known = {};
+  MP.lp = {}; MP.presAt = 0; MP.req = null; MP.mm = 0; MP.rsAt = 0; MP.chAt = 0; MP.act = mpNow(); MP.slowAt = 0; MP.force = false; MP.more = false;
+  MP.shadow = mpMap(); MP.cur = mpMap(); MP.lastStr = '';
+  var i; for (i = 0; i < histRC.length; i++) histRC[i] = 0; for (i = 0; i < redoRC.length; i++) redoRC[i] = 0;
+}
+function mpSyncBase() { MP.cur = mpBuildCells(); MP.shadow = mpCopy(MP.cur); MP.lastStr = snapshot(); MP.more = false; MP.force = false; }
+function mpGoLive() {
+  MP.phase = 'live'; MP.liveAt = mpNow(); MP.hbAt = mpNow() + 2500;
+  mpSetReady(true); mpStatus(); mpTab(); mpRenderPlayers(); mpShow();
+}
+/* nobody else has the animation yet, so mine is the one everyone will get */
+function mpFound() {
+  MP.founder = true; MP.served = false; MP.stash = null; MP.guard = false; MP.buf = [];
+  mpSyncBase(); mpGoLive();
+}
+function mpInstall(ops, rq) {
+  var P = { name: 'Shared animation', fps: 60, length: 60, loop: true, tracks: {}, world: {}, extras: [], events: [], priority: 'Action', rangeA: 0, rangeB: null, envKeys: [] }, N, p, buf;
+  ORDER.forEach(function (id) { P.tracks[id] = []; });
+  try { mpApplyCells(P, ops, false); N = normalizeProject(P); } catch (e) { mpFail('The animation from the other player could not be read. Try joining again.'); return; }
+  if (!MP.stash) { try { saveLocal(true); } catch (e) { } MP.stash = snapshot(); }
+  MP.guard = true; MP.founder = false;
+  hist.length = 0; histRC.length = 0; redoStack.length = 0; redoRC.length = 0;
+  proj = N; afterLoad();
+  MP.rc = 0; MP.last = {};
+  for (p in rq.sq) if (typeof rq.sq[p] === 'number') MP.seen[p] = Math.max(MP.seen[p] === undefined ? -1 : MP.seen[p], rq.sq[p]);
+  buf = MP.buf; MP.buf = [];
+  mpSyncBase(); mpGoLive();
+  buf.forEach(function (b) { if (rq.sq[b.peer] === undefined || b.q > rq.sq[b.peer]) mpRecvOps(b.o, false); });
+  toast('Joined. You are animating together.');
+}
+function mpYield(to) { /* two players started the room alone at once: the one the room already knows wins */
+  MP.founder = false; mpSetReady(false); MP.phase = 'sync'; MP.req = null; mpRequest(to, false);
+}
+function mpDecide() {
+  var ros = mpRoster(), me = mpMe(), ready, ids;
+  MP.color = mpPickColor(ros);
+  ready = ros.filter(function (r) { return !r.isMe && r.ready && !MP.skip[r.peer]; }).sort(function (a, b) { return a.peer < b.peer ? -1 : 1; });
+  if (ready.length) { MP.phase = 'sync'; mpRequest(ready[0].peer, false); return; }
+  ids = ros.map(function (r) { return r.peer; }).sort();
+  if (!ids.length || ids[0] === me || mpNow() - MP.t0 > 7000) { mpFound(); return; }
+  MP.settleAt = mpNow() + 500;
+}
+function mpReqTimeout() {
+  var rq = MP.req, rs = rq.rs, ros, me = mpMe();
+  MP.skip[rq.to] = true;
+  function pick() { return mpRoster().filter(function (r) { return !r.isMe && r.peer !== me && r.ready && !MP.skip[r.peer]; }).sort(function (a, b) { return a.peer < b.peer ? -1 : 1; }); }
+  if (rq.tries >= 3) { MP.req = null; if (rs) { mpDrain(null); mpSetReady(true); mpStatus(); } else mpFail('Nobody sent the animation. Try joining again.'); return; }
+  ros = pick(); if (!ros.length) { MP.skip = {}; ros = pick(); }
+  if (!ros.length) { MP.req = null; if (rs) { mpDrain(null); mpSetReady(true); mpStatus(); } else mpFound(); return; }
+  mpRequest(ros[0].peer, rs);
+}
+function mpGap(peer) { /* a packet from this player never reached us: ask them for the whole animation again */
+  var now = mpNow(), r = mpRoster().filter(function (x) { return x.peer === peer; })[0];
+  if (MP.req || !MP.ready || !r || !r.ready || now - MP.rsAt < 3000) return;
+  MP.rsAt = now; mpRequest(peer, true);
+}
+function mpHb() {
+  if (!MP.ready || !MP.nr || !MP.nr.connected()) return;
+  var cells = mpBuildCells();
+  mpEmit('mp_hb', { v: 1, h: mpHash(cells), i: mpIdle() ? 1 : 0, q: MP.seq });
+}
+function mpOnHb(m) {
+  var d = m.data;
+  if (!MP.on || MP.phase !== 'live' || !MP.ready || MP.req || (m.isMe && m.sameTab) || !d || d.v !== 1 || typeof d.h !== 'string') return;
+  if (typeof d.q === 'number' && MP.seen[m.peer] !== undefined && d.q > MP.seen[m.peer]) { mpGap(m.peer); return; }
+  if (m.peer !== mpLeaderId() || !d.i || !mpIdle()) { MP.mm = 0; return; }
+  if (mpHash(mpBuildCells()) === d.h) { MP.mm = 0; return; }
+  if (++MP.mm >= 2 && mpNow() - MP.rsAt > 8000) { MP.mm = 0; MP.rsAt = mpNow(); mpRequest(m.peer, true); }
+}
+function mpOnOp(m) {
+  var d = m.data, last;
+  if (!MP.on || (m.isMe && m.sameTab) || !d || d.v !== 1 || !Array.isArray(d.o) || typeof d.q !== 'number' || d.o.length > 400) return;
+  last = MP.seen[m.peer];
+  if (last !== undefined) { if (d.q <= last) return; if (d.q > last + 1 && MP.phase === 'live') mpGap(m.peer); }
+  MP.seen[m.peer] = d.q;
+  if (MP.phase !== 'live' || (MP.req && MP.req.rs)) { MP.buf.push({ peer: m.peer, q: d.q, o: d.o }); if (MP.buf.length > 500) MP.buf.shift(); return; }
+  mpRecvOps(d.o, false);
+}
+function mpAnnounce(ros) {
+  var cur = {}, quiet = MP.phase !== 'live' || mpNow() - MP.liveAt < 2500;
+  ros.forEach(function (r) { cur[r.peer] = true; if (!r.isMe && !MP.known[r.peer]) { MP.known[r.peer] = r.name; if (!quiet) toast(r.name + ' joined'); } });
+  Object.keys(MP.known).forEach(function (id) { if (!cur[id]) { if (!quiet) toast(MP.known[id] + ' left'); delete MP.known[id]; } });
+}
+function mpOnPeers(ch) {
+  if (!MP.on) return;
+  var ros = mpRoster(), me = mpMe(), better = null;
+  mpAnnounce(ros);
+  if (MP.phase === 'live' && MP.ready && MP.founder && !MP.served && !MP.req) {
+    ros.forEach(function (r) { if (!r.isMe && r.ready && (!r.fd || (me && r.peer < me)) && (!better || r.peer < better.peer)) better = r; });
+    if (better) mpYield(better.peer);
+  }
+  if (MP.req && ch.left.some(function (p) { return p.peer === MP.req.to; })) MP.req.at = 0; /* the one who was sending it left: try someone else now */
+  mpRenderPlayers(); mpOrbSync(); mpStatus(); mpTab();
+}
+function mpOnConn(c) {
+  if (!MP.on) return;
+  if (!c) { if (!MP.offAt) MP.offAt = mpNow(); mpStatus(); return; }
+  var was = MP.offAt; MP.offAt = 0;
+  if (was && mpNow() - was > 2000 && MP.phase === 'live' && !MP.req) { /* we may have missed things: get the animation again before anyone trusts ours */
+    mpSetReady(false); MP.rsWait = mpNow() + 800;
+  }
+  mpStatus();
+}
+function mpOnErr(e) {
+  var c = e && e.code;
+  if (c === 'revoked' || c === 'not_granted' || c === 'capability_disabled' || c === 'capability_removed' || c === 'transform_error') mpFail('Live sessions stopped (' + c + '). Your animation is safe. You may need access to this page from its owner.');
+  else if (c === 'not_permitted' || c === 'limit_reached' || c === 'upstream_error') mpFail('The room closed (' + c + '). Join again to come back.');
+}
+function mpTick() {
+  if (!MP.on) return;
+  var now = mpNow(), rr;
+  if (MP.ptr && now - MP.ptrAt > 4000) mpPtrUp(); /* a pointer that never reported being released */
+  if (MP.phase === 'settle' && now >= MP.settleAt) mpDecide();
+  if (MP.rsWait && now >= MP.rsWait && MP.phase === 'live') {
+    MP.rsWait = 0;
+    rr = mpRoster().filter(function (r) { return !r.isMe && r.ready; }).sort(function (a, b) { return a.peer < b.peer ? -1 : 1; });
+    if (rr.length) mpRequest(rr[0].peer, true); else mpSetReady(true);
+  }
+  if (MP.req && now - MP.req.at > 6000) mpReqTimeout();
+  if (MP.phase === 'live') {
+    mpPoll(now); mpXfer();
+    if (now >= MP.hbAt) { MP.hbAt = now + 3000 + Math.random() * 600; mpHb(); }
+    if (now >= MP.pruneAt) { MP.pruneAt = now + 5000; if (!hist.length && !redoStack.length) MP.last = {}; }
+  }
+  mpPresence(now);
+  if (now >= MP.statAt) { MP.statAt = now + (MP.offAt ? 250 : 1000); mpStatus(); mpTab(); }
+}
+
+/* ---- starting, joining and leaving ---- */
+function mpGetRoom(cb) {
+  if (MP.api) { cb(MP.api); return; }
+  var done = false;
+  function fin(r) { if (done) return; done = true; if (r) MP.api = r; cb(r || null); }
+  try { if (window.claude && window.claude.use) window.claude.use('room').then(fin, function () { fin(null); }); else fin(null); } catch (e) { fin(null); }
+}
+function mpStart(code) {
+  if (MP.phase !== 'off') return;
+  if (!MP.name) { mpShow(); return; }
+  var g = ++MP.gen;
+  MP.code = code; MP.left = false; MP.err = ''; MP.phase = 'joining'; mpStatus(); mpTab(); mpShow();
+  mpGetRoom(function (api) {
+    var p;
+    if (g !== MP.gen) return;
+    if (!api) { MP.phase = 'off'; MP.err = 'unavailable'; mpStatus(); mpTab(); mpShow(); return; }
+    try { p = api.join('umbra-' + code.toLowerCase()); } catch (e) { p = Promise.reject(e); }
+    p.then(function (nr) { if (g !== MP.gen) { try { nr.leave(); } catch (e) { } return; } mpJoined(nr); },
+      function (e) { if (g !== MP.gen) return; MP.phase = 'off'; MP.err = 'join:' + ((e && e.code) || 'error'); mpStatus(); mpTab(); mpShow(); });
+  });
+}
+function mpJoined(nr) {
+  mpSession();
+  MP.nr = nr; MP.on = true; MP.phase = 'settle'; MP.t0 = mpNow(); MP.settleAt = MP.t0 + 2200; MP.founder = false; MP.ready = false; MP.stash = null; MP.guard = false;
+  MP.rsWait = 0; MP.offAt = 0; MP.pruneAt = mpNow() + 5000; MP.hbAt = 0; MP.statAt = 0; MP.liveAt = 0; MP.color = Math.floor(Math.random() * MP_COLORS.length);
+  MP.unsubs = [nr.on('mp_op', mpOnOp, mpOnErr), nr.on('mp_need', mpOnNeed, mpOnErr), nr.on('mp_state', mpOnState, mpOnErr), nr.on('mp_hb', mpOnHb, mpOnErr),
+    nr.onPeers(mpOnPeers, mpOnErr), nr.onConnection(mpOnConn, mpOnErr)];
+  MP.lp = { v: 1, n: MP.name, c: MP.color };
+  nr.presence({ v: 1, n: MP.name, c: MP.color }).then(null, function () { });
+  MP.timer = setInterval(mpTick, 100);
+  mpStatus(); mpTab(); mpShow();
+}
+function mpTeardown() {
+  MP.gen++;
+  if (MP.timer) { clearInterval(MP.timer); MP.timer = 0; }
+  (MP.unsubs || []).forEach(function (u) { try { u(); } catch (e) { } });
+  MP.unsubs = [];
+  var nr = MP.nr; MP.nr = null;
+  if (nr) { try { nr.leave().then(null, function () { }); } catch (e) { } }
+  Object.keys(MP.orbs).forEach(mpDropOrb);
+  MP.on = false; MP.phase = 'off'; MP.ready = false; MP.req = null; MP.xfers = []; MP.buf = []; MP.pend = {}; MP.pendOn = false;
+  MP.shadow = mpMap(); MP.cur = mpMap(); MP.known = {}; MP.offAt = 0; MP.rsWait = 0; MP.code = '';
+  needsRender = true; mpStatus(); mpTab(); mpRenderPlayers();
+}
+function mpRestoreOwn(stash) {
+  try { proj = normalizeProject(JSON.parse(stash)); } catch (e) { proj = blankProject(); }
+  afterLoad(); hist.length = 0; histRC.length = 0; redoStack.length = 0; redoRC.length = 0;
+}
+function mpFail(msg) {
+  var stash = MP.stash;
+  mpTeardown();
+  if (stash) mpRestoreOwn(stash);
+  MP.stash = null; MP.guard = false; MP.err = msg; MP.left = true; MP.rc = 0; MP.last = {};
+  mpStatus(); mpShow(); mpTab();
+}
+function mpLeave(keep, quiet) {
+  var stash = MP.stash;
+  mpTeardown();
+  MP.stash = null; MP.guard = false; MP.left = true; MP.err = ''; MP.rc = 0; MP.last = {};
+  if (stash) {
+    if (keep) { hist.length = 0; histRC.length = 0; redoStack.length = 0; redoRC.length = 0; hist.push(stash); histRC.push(0); if (!quiet) toast('Kept the shared animation. Undo brings your own back.'); }
+    else { mpRestoreOwn(stash); if (!quiet) toast('Back to your own animation'); }
+  } else if (!quiet) toast('Left the session');
+  markDirty(); mpShow(); mpTab();
+}
+function mpSwitch(code) { if (MP.on || MP.phase !== 'off') mpLeave(false, true); mpStart(code); }
+function mpBlock() {
+  if (MP.on) { toast('Leave the multiplayer session first (MULTIPLAYER tab).'); return true; }
+  return false;
+}
+
+/* ---- the panel ---- */
+function mpErrText(e) {
+  if (e === 'unavailable') return 'Live sessions are not available here. They need this page opened on claude.ai while you are signed in, and the page owner has to share it with you from the Share menu.';
+  if (e === 'join:not_permitted') return 'Live sessions are not open to you on this page. The page owner needs to share it with you from the Share menu.';
+  if (e === 'join:limit_reached') return 'Too many live rooms are open right now. Try again in a moment.';
+  if (e.indexOf('join:') === 0) return 'Could not reach the live service (' + e.slice(5) + '). Try again in a moment.';
+  return e;
+}
+function mpPlace() {
+  var p = $('#mp'), app = $('#app'), bar = $('#menubar'), ar, br, avail;
+  if (!p || p.hidden || !app) return;
+  ar = app.getBoundingClientRect(); br = bar ? bar.getBoundingClientRect() : null;
+  avail = br && br.height ? br.top - ar.top - 8 - 56 : 0;
+  if (avail >= 190) { p.style.top = 'auto'; p.style.bottom = Math.round(ar.bottom - br.top + 8) + 'px'; p.style.maxHeight = Math.round(avail) + 'px'; }
+  else { p.style.bottom = 'auto'; p.style.top = '56px'; p.style.maxHeight = 'calc(100% - 64px)'; }
+}
+function mpShow() {
+  var panel = $('#mp'); if (!panel) return;
+  mpPlace();
+  var named = !!MP.name && !MP.renaming, busy = MP.phase !== 'off', msg = $('#mpmsg'), txt = '', err = false;
+  $('#mpname').hidden = named; $('#mpmain').hidden = !named;
+  if (MP.err) { txt = mpErrText(MP.err); err = true; }
+  msg.textContent = txt; msg.hidden = !txt; msg.classList.toggle('err', err);
+  if (!named) return;
+  $('#mpplaying').textContent = 'Playing as ' + MP.name;
+  $('#mpcode').textContent = mpFmtCode(MP.code || mpOwnCode());
+  $('#mpplayers').hidden = !MP.on;
+  $('#mpstart').hidden = busy; $('#mpleave').hidden = !busy; $('#mpkeep').hidden = !(MP.on && MP.stash);
+  $('#mpleave').textContent = MP.stash ? 'LEAVE, BACK TO MY ANIMATION' : 'LEAVE SESSION';
+  $('#mpcodehelp').textContent = MP.stash ? 'You are in someone else’s session. Share this code to bring more friends in.' : 'Send this code to a friend. They type it under JOIN and you animate together.';
+  $('#mpnote').textContent = MP.stash ? 'Your own animation is safe. It comes back when you leave.' : (MP.on ? 'Everyone who joins gets the animation you have open. Undo only takes back your own edits.' : '');
+  mpRenderPlayers();
+}
+function mpStatus() {
+  var el = $('#mpstat'), t = '', n;
+  if (!el) return;
+  if (MP.phase === 'joining') t = 'CONNECTING…';
+  else if (MP.phase === 'settle') t = 'LOOKING FOR PLAYERS…';
+  else if (MP.phase === 'sync') t = 'GETTING THE ANIMATION…';
+  else if (MP.phase === 'live') {
+    n = mpRoster().length;
+    t = (MP.offAt && mpNow() - MP.offAt > 2000) ? 'OFFLINE, RECONNECTING…' : '● LIVE · ' + n + (n === 1 ? ' PLAYER' : ' PLAYERS');
+  }
+  el.textContent = t; el.classList.toggle('live', MP.phase === 'live');
+}
+function mpTab() {
+  var t = $('#tabMP'), n;
+  if (!t) return;
+  n = MP.on && MP.phase === 'live' ? mpRoster().length : 0;
+  t.textContent = 'MULTIPLAYER' + (MP.on ? ' · ' + (n || '…') : '');
+  t.classList.toggle('live', !!MP.on); t.classList.toggle('open', !$('#mp').hidden);
+  mpPlace();
+}
+function mpRenderPlayers() {
+  var box = $('#mplist'), ros, seen = {};
+  if (!box) return;
+  if (!MP.on) { box.innerHTML = ''; MP.rows = {}; return; }
+  ros = mpRoster();
+  ros.forEach(function (r) {
+    var w = MP.rows[r.peer], meta = [], lab = r.name + (r.isMe ? ' (you)' : r.other ? ' (your other tab)' : ''), cam = !r.isMe && !!(r.cp && r.ct), col = MP_COLORS[r.c], txt;
+    seen[r.peer] = true;
+    if (!w) { /* rows are kept and updated in place: a rebuilt button would swallow a click */
+      w = MP.rows[r.peer] = { id: r.peer, row: document.createElement('div'), dot: document.createElement('i'), nm: document.createElement('span'), mt: document.createElement('span'), btn: null, col: '' };
+      w.row.className = 'mprow'; w.dot.className = 'dot'; w.nm.className = 'nm'; w.mt.className = 'mt';
+      w.row.appendChild(w.dot); w.row.appendChild(w.nm); w.row.appendChild(w.mt); box.appendChild(w.row);
+    }
+    if (w.col !== col) { w.col = col; w.dot.style.background = col; }
+    if (w.nm.textContent !== lab) w.nm.textContent = lab;
+    if (r.fr != null) meta.push('f' + r.fr);
+    if (r.sl) meta.push(attachLabel(r.sl));
+    txt = meta.join(' · ');
+    if (w.mt.textContent !== txt) w.mt.textContent = txt;
+    if (cam && !w.btn) {
+      w.btn = document.createElement('button'); w.btn.type = 'button'; w.btn.textContent = 'VIEW';
+      w.btn.addEventListener('click', function () { mpViewOf(w.id); }); w.row.appendChild(w.btn);
+    }
+    if (!cam && w.btn) { w.row.removeChild(w.btn); w.btn = null; }
+    if (w.btn) w.btn.title = 'Look through ' + r.name + '’s camera';
+  });
+  Object.keys(MP.rows).forEach(function (id) { var w = MP.rows[id]; if (!seen[id]) { if (w.row.parentNode) w.row.parentNode.removeChild(w.row); delete MP.rows[id]; } });
+}
+function mpViewOf(id) {
+  var r = mpRoster().filter(function (x) { return x.peer === id; })[0], dx, dy, dz, d;
+  if (!r || !r.cp || !r.ct) return;
+  dx = r.ct[0] - r.cp[0]; dy = r.ct[1] - r.cp[1]; dz = r.ct[2] - r.cp[2]; d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
+  radius = Math.max(0.5, Math.min(60, d)); az = Math.atan2(-dx, dz); el = Math.asin(Math.max(-1, Math.min(1, -dy / d)));
+  camPos.set(r.cp[0], r.cp[1], r.cp[2]); updateCamera(); toast('Looking through ' + r.name + '’s camera');
+}
+function mpOpen() {
+  $('#mp').hidden = false; mpTab();
+  if (!MP.name) MP.name = mpName(mpStore('umbra-mp-name'));
+  mpShow();
+  if (!MP.name) { $('#mpnin').focus(); return; }
+  if (MP.phase === 'off' && !MP.left) mpStart(mpOwnCode());
+}
+function mpClosePanel() { $('#mp').hidden = true; MP.renaming = false; if (MP.phase === 'off') MP.left = false; mpShow(); mpTab(); }
+function mpToggle() { if ($('#mp').hidden) mpOpen(); else mpClosePanel(); }
+function mpOpenPanel() { if ($('#mp').hidden) mpOpen(); }
+function mpSetName() {
+  var v = mpName($('#mpnin').value);
+  if (!v) { MP.err = 'You need a player name to go on. Other players see it next to your orb.'; mpShow(); $('#mpnin').focus(); return; }
+  MP.name = v; MP.renaming = false; MP.err = ''; mpStore('umbra-mp-name', v);
+  mpShow();
+  if (MP.phase === 'off' && !MP.left) mpStart(mpOwnCode());
+  else { mpRenderPlayers(); mpOrbSync(); }
+}
+function mpJoinClick() {
+  var c = mpParseCode($('#mpjin').value);
+  if (!MP.name) { mpShow(); return; }
+  if (!c) { MP.err = 'That code does not look right. Codes are 10 letters and numbers, like ' + mpFmtCode(mpOwnCode()) + '.'; mpShow(); return; }
+  if (MP.on && c === MP.code) { MP.err = ''; mpShow(); toast('You are already in that session'); return; }
+  MP.err = ''; $('#mpjin').value = '';
+  mpSwitch(c);
+}
+function mpCopyCode() {
+  var txt = mpFmtCode(MP.code || mpOwnCode());
+  function pick() { try { var r = document.createRange(); r.selectNodeContents($('#mpcode')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { } toast('Press Ctrl+C to copy the code'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast('Code copied'); }, pick); else pick();
+}
+
+/* ---- the other players: an orb where their camera is, with their name ---- */
+function mpMakeOrb(r) {
+  var col = MP_COLORS[r.c], o = { peer: r.peer, c: r.c, to: null, tg: null, pos: null, tpos: null, mesh: null, line: null, halo: null }, lab = document.createElement('div'), g;
+  lab.className = 'mplabel'; lab.style.background = col; lab.hidden = true; lab.textContent = r.name;
+  $('#app').insertBefore(lab, $('#nogl')); o.label = lab;
+  try {
+    if (!MP.group) { MP.group = new THREE.Group(); scene.add(MP.group); }
+    g = MP.group;
+    o.mesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.95, depthTest: false, fog: false }));
+    o.mesh.renderOrder = 20; o.mesh.frustumCulled = false;
+    o.halo = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.22, depthTest: false, depthWrite: false, fog: false }));
+    o.halo.scale.set(1.9, 1.9, 1.9); o.halo.renderOrder = 19; o.halo.frustumCulled = false; o.mesh.add(o.halo);
+    o.line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 1)]), new THREE.LineBasicMaterial({ color: new THREE.Color(col), transparent: true, opacity: 0.55, depthTest: false, fog: false }));
+    o.line.renderOrder = 18; o.line.frustumCulled = false;
+    g.add(o.mesh); g.add(o.line);
+  } catch (e) { o.mesh = null; o.line = null; o.halo = null; }
+  return o;
+}
+function mpDropOrb(id) {
+  var o = MP.orbs[id];
+  if (!o) return;
+  delete MP.orbs[id];
+  try { if (o.label && o.label.parentNode) o.label.parentNode.removeChild(o.label); } catch (e) { }
+  try {
+    if (MP.group && o.mesh) MP.group.remove(o.mesh);
+    if (MP.group && o.line) MP.group.remove(o.line);
+    [o.mesh, o.halo, o.line].forEach(function (m) { if (m) { if (m.geometry && m.geometry.dispose) m.geometry.dispose(); if (m.material && m.material.dispose) m.material.dispose(); } });
+  } catch (e) { }
+  needsRender = true;
+}
+function mpOrbSync() {
+  var ros = mpRoster().filter(function (r) { return !r.isMe; }), seen = {};
+  ros.forEach(function (r) {
+    var o = MP.orbs[r.peer], col = MP_COLORS[r.c];
+    seen[r.peer] = true;
+    if (!o) o = MP.orbs[r.peer] = mpMakeOrb(r);
+    if (o.c !== r.c) {
+      o.c = r.c; o.label.style.background = col;
+      try { [o.mesh, o.halo, o.line].forEach(function (m) { if (m && m.material && m.material.color && m.material.color.set) m.material.color.set(col); }); } catch (e) { }
+    }
+    if (o.label.textContent !== r.name) o.label.textContent = r.name;
+    o.to = r.cp; o.tg = r.ct;
+    if (!r.cp) o.label.hidden = true;
+  });
+  Object.keys(MP.orbs).forEach(function (id) { if (!seen[id]) mpDropOrb(id); });
+  needsRender = true;
+}
+function mpBeforeRender() {
+  if (!MP.on) return;
+  try {
+    var id, o, i, d, s, dx, dy, dz, moving = false, pa;
+    for (id in MP.orbs) {
+      o = MP.orbs[id];
+      if (!o.to) { if (o.mesh) o.mesh.visible = false; if (o.line) o.line.visible = false; continue; }
+      if (!o.pos) { o.pos = o.to.slice(); o.tpos = (o.tg || o.to).slice(); }
+      for (i = 0; i < 3; i++) {
+        d = o.to[i] - o.pos[i]; if (Math.abs(d) > 0.004) { o.pos[i] += d * 0.35; moving = true; } else o.pos[i] = o.to[i];
+        if (o.tg) { d = o.tg[i] - o.tpos[i]; if (Math.abs(d) > 0.004) { o.tpos[i] += d * 0.35; moving = true; } else o.tpos[i] = o.tg[i]; }
+      }
+      dx = o.pos[0] - camPos.x; dy = o.pos[1] - camPos.y; dz = o.pos[2] - camPos.z; d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      o.dist = d;
+      if (o.mesh) {
+        s = Math.max(0.5, d * 0.038);
+        o.mesh.position.set(o.pos[0], o.pos[1], o.pos[2]); o.mesh.scale.set(s, s, s);
+        o.mesh.visible = d > 1 && !MP.snap;
+      }
+      if (o.line) {
+        pa = o.line.geometry.attributes.position;
+        pa.setXYZ(0, o.pos[0], o.pos[1], o.pos[2]); pa.setXYZ(1, o.tpos[0], o.tpos[1], o.tpos[2]); pa.needsUpdate = true;
+        o.line.visible = !!o.tg && d > 1 && !MP.snap;
+      }
+    }
+    if (moving) needsRender = true;
+  } catch (e) { MP.rerr = e; }
+}
+function mpAfterRender() {
+  if (!MP.on) return;
+  try {
+    var id, o, v, show;
+    for (id in MP.orbs) {
+      o = MP.orbs[id]; show = false;
+      if (o.pos && o.dist > 1) {
+        if (!MP.tmp) MP.tmp = new THREE.Vector3();
+        v = MP.tmp.set(o.pos[0], o.pos[1], o.pos[2]);
+        if (typeof v.project === 'function') {
+          v.project(camera);
+          if (v.z > -1 && v.z < 1 && Math.abs(v.x) < 1.15 && Math.abs(v.y) < 1.15) {
+            o.label.style.left = ((v.x * 0.5 + 0.5) * stageW).toFixed(1) + 'px'; o.label.style.top = ((-v.y * 0.5 + 0.5) * stageH).toFixed(1) + 'px'; show = true;
+          }
+        }
+      }
+      o.label.hidden = !show;
+    }
+  } catch (e) { MP.rerr = e; }
+}
+
+/* ---- wiring ---- */
+document.addEventListener('pointerdown', function () { MP.ptr = true; MP.ptrAt = mpNow(); MP.act = MP.ptrAt; }, true);
+document.addEventListener('pointermove', function () { if (MP.ptr) MP.ptrAt = mpNow(); }, true);
+function mpPtrUp() { MP.ptr = false; MP.act = mpNow(); if (MP.pendOn) setTimeout(mpFlushPend, 0); }
+document.addEventListener('pointerup', mpPtrUp, true);
+document.addEventListener('pointercancel', mpPtrUp, true);
+window.addEventListener('blur', mpPtrUp);
+window.addEventListener('resize', mpPlace);
+['keydown', 'input', 'change', 'wheel', 'paste', 'cut'].forEach(function (ev) { document.addEventListener(ev, function () { MP.act = mpNow(); }, true); });
+$('#tabMP').addEventListener('click', mpToggle);
+$('#mpx').addEventListener('click', mpClosePanel);
+$('#mpnok').addEventListener('click', mpSetName);
+$('#mpnin').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); mpSetName(); } });
+$('#mpjoin').addEventListener('click', mpJoinClick);
+$('#mpjin').addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); mpJoinClick(); } });
+$('#mpcopy').addEventListener('click', mpCopyCode);
+$('#mprename').addEventListener('click', function () { MP.renaming = true; MP.err = ''; mpShow(); $('#mpnin').value = MP.name; $('#mpnin').focus(); });
+$('#mpstart').addEventListener('click', function () { MP.left = false; MP.err = ''; mpStart(mpOwnCode()); });
+$('#mpleave').addEventListener('click', function () { mpLeave(false); });
+$('#mpkeep').addEventListener('click', function () { mpLeave(true); });
+MP.name = mpName(mpStore('umbra-mp-name'));
 
 /* ---------- boot ---------- */
 fillIcons(); buildInspector(); buildTracks(); loadBinds(); rebuildMaps(); updateBindUI(); loadPoses();
@@ -6331,7 +5781,6 @@ if (window.ResizeObserver) {
   new ResizeObserver(function () { resizeTL(); }).observe($('#tlwrap'));
   new ResizeObserver(function () { if (curvesOpen()) resizeCV(); }).observe($('#cvwrap'));
 } else { window.addEventListener('resize', function () { resizeStage(); resizeTL(); }); }
-hubBoot();
 requestAnimationFrame(frameLoop);
 })();
 </script>
