@@ -578,6 +578,18 @@ canvas.spread{cursor:ew-resize}
 #hubBoard .hbmv{flex:none;width:26px;padding:0;border-radius:7px;font-size:12px}
 #hubBoard .hbmv[disabled]{opacity:.35}
 #hubBoard .hbnone{margin:4px 4px 2px;color:var(--dim);font-size:11px;line-height:1.5}
+.hpod{display:grid;grid-template-columns:1fr 1.25fr .85fr;align-items:end;gap:4px;margin:4px 0 8px}
+.hps{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;height:auto;padding:0;background:none;border:0;color:var(--fg);white-space:normal}
+.hps:hover{background:none}
+.hps:hover .hpp{border-color:#fff}
+.hpp{width:100%;aspect-ratio:16/9;border-radius:7px;overflow:hidden;border:2px solid #54466a;background:#0e0a16}
+.hpp img{display:block;width:100%;height:100%;object-fit:cover}
+.hpt,.hpw{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700}
+.hpw{font-size:10px;font-weight:500;color:var(--dim)}
+.hpb{display:flex;align-items:center;justify-content:center;width:100%;margin-top:3px;border-radius:6px 6px 0 0;font:900 34px/1 var(--font-head);color:#fff;text-shadow:0 2px 0 rgba(40,26,10,.5)}
+.hps.s1 .hpb{height:104px;font-size:52px;background:linear-gradient(#f7d068,#c7932b)}
+.hps.s2 .hpb{height:68px;background:linear-gradient(#dbe3ee,#8f9cb0)}
+.hps.s3 .hpb{height:42px;font-size:26px;background:linear-gradient(#d99a63,#935c31)}
 #hubOwnerBtn.on{background:linear-gradient(#e6c76e,#c7a24a);border-color:#f3dc9a;color:#2a2008}
 .hbtns .hcb{background:#2f2742;border-color:#54466a;color:#d8cff0}
 .hbtns .hcb.on{background:#4a3d70;border-color:#b9a4ff;color:#fff}
@@ -6567,8 +6579,10 @@ function hubBoardPaint() {
   b.appendChild(hd);
   if (!bo) { b.classList.add('shut'); return; }
   if (!keys.length) { b.appendChild(mk('p', 'hbnone', 'Nothing here yet. Press ADD TO BOARD on an animation to put it up.')); return; }
+  if (!HW.on) podList(b, keys, byKey);
   ol = mk('ol');
   keys.forEach(function (k, i) {
+    if (!HW.on && !HUB.ocode && i < 3) return;
     var p = byKey[k], li = mk('li', 'hbr'), go = mk('button', 'hbgo'), tx = mk('span', 'hbtx'), by = mk('span', 'hbby'), w = mk('span', 'hwho');
     w.dataset.by = p.uid; hubWho(w); by.appendChild(document.createTextNode('by ')); by.appendChild(w);
     tx.appendChild(mk('span', 'hbt', p.title)); tx.appendChild(by);
@@ -7089,7 +7103,7 @@ function hwSlotXY(k) {
 }
 function hwFreeSlot() {
   var used = {}, k = 0; Object.keys(HW.I).forEach(function (key) { used[HW.I[key].slot] = 1; });
-  while (used[k]) k++;
+  while (used[k] || hwPodSlot(k)) k++;
   return k;
 }
 /* one color per person, the same on every screen */
@@ -7125,7 +7139,7 @@ function hwStage() {
   HW.plate = plate; HW.grid = null; HW.half = 0;
   HW.selBox = new THREE.LineSegments(HW.geo.edges, HW.mat.sel); HW.selBox.renderOrder = 5; HW.selBox.visible = false; g.add(HW.selBox);
   HW.hovBox = new THREE.LineSegments(HW.geo.edges, HW.mat.hov); HW.hovBox.renderOrder = 5; HW.hovBox.visible = false; g.add(HW.hovBox);
-  scene.add(g); HW.group = g;
+  worldPodStage(g); scene.add(g); HW.group = g;
 }
 /* the plate is as big as the cells in use, plus a margin; its grid has a line every 4 studs */
 function hwPlate() {
@@ -7166,12 +7180,13 @@ function worldAdd(p) {
   HW.I[key] = I; hwFit(I, 12); hwStateText(I); hwCount(I);
   return I;
 }
-function hwCount(I) { var n = (HUB.comments[I.key] || []).length, r = HUB.board.indexOf(I.key) + 1, t = [r ? '★ #' + r : '', n ? n + (n === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(' · '); if (I.cm.textContent !== t) { I.cm.textContent = t; I.cm.style.display = t ? '' : 'none'; I.lw = 0; } }
+function hwCount(I) { var n = (HUB.comments[I.key] || []).length, r = (HW.brd || []).indexOf(I.key) + 1, t = [r ? '★ #' + r : '', n ? n + (n === 1 ? ' comment' : ' comments') : ''].filter(Boolean).join(' · '); if (I.cm.textContent !== t) { I.cm.textContent = t; I.cm.style.display = t ? '' : 'none'; I.lw = 0; } }
 function hwFit(I, fw) {
-  I.fw = fw;
-  I.cube.scale.set(fw, HW_H, fw); I.cube.position.set(0, HW_TOP + HW_H / 2, 0);
-  I.hit.scale.set(fw, HW_H + HW_HEAD, fw); I.hit.position.set(0, HW_TOP + (HW_H + HW_HEAD) / 2, 0);
-  I.stage.position.set(0, HW_TOP + HW_H, 0);
+  var pd = I.rank >= 0 ? HW_POD[I.rank] : null, k = pd ? Math.min(pd.k, (pd.w - 3) / Math.max(1, fw - 5)) : 1, h = I.h = pd ? pd.h : HW_H, hd = HW_HEAD * k;
+  I.raw = fw; I.k = k; if (pd) fw = pd.w; I.fw = fw; I.cube.visible = !pd;
+  I.cube.scale.set(fw, h, fw); I.cube.position.set(0, HW_TOP + h / 2, 0);
+  I.hit.scale.set(fw, h + hd, fw); I.hit.position.set(0, HW_TOP + (h + hd) / 2, 0);
+  I.stage.position.set(0, HW_TOP + h, 0); I.stage.scale.set(k, k, k);
   hwBoxes();
 }
 function hwDispose(I) {
@@ -7335,6 +7350,8 @@ function worldTeardown(W) {
 /* ---- keeping the cubes in step with the list of posts ---- */
 function worldSync(all, list) {
   var vis = all.slice(0, HW_MAX), keys = {}, ok = {};
+  var live = {}; all.forEach(function (p) { live[p.uid + '/' + p.pid] = p; });
+  HW.brd = HUB.board.filter(function (k) { return live[k]; }); HW.pod = HW.brd.slice(0, 3); HW.pod.forEach(function (k) { if (vis.indexOf(live[k]) < 0) vis.push(live[k]); });
   vis.forEach(function (p) { keys[p.uid + '/' + p.pid] = p; });
   Object.keys(HW.slotOf).forEach(function (k) { if (!keys[k]) delete HW.slotOf[k]; });
   Object.keys(HW.I).forEach(function (k) { if (!keys[k]) worldDrop(k); });
@@ -7344,7 +7361,7 @@ function worldSync(all, list) {
   });
   list.forEach(function (p) { ok[p.uid + '/' + p.pid] = 1; });
   Object.keys(HW.I).forEach(function (k) { var I = HW.I[k], m = !!ok[k]; if (I.match !== m) hwMatch(I, m); });
-  hwPlate();
+  worldPodium(); hwPlate();
   if (HW.sel && !HW.I[HW.sel]) HW.sel = '';
   if (HW.frame && (vis.length || HUB.state === 'ready')) { HW.frame = false; worldFrame(false); }
   if (HW.pend && HW.I[HW.pend]) { var pk = HW.pend; HW.pend = ''; HW.sel = pk; worldFly(pk); }
@@ -7358,16 +7375,17 @@ function hwGo(x, y, z, r, e, animate) {
   HW.fly = { t: 0, d: 0.55, f: { x: target.x, y: target.y, z: target.z, r: radius, e: el }, to: { x: x, y: y, z: z, r: r, e: e } };
 }
 function worldFrame(animate) { /* everything in view */
-  var x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, n = 0;
+  var x0 = -28, x1 = 33, z0 = -14, z1 = 14, n = 1; /* the podium is always there */
   Object.keys(HW.I).forEach(function (k) { var I = HW.I[k]; x0 = Math.min(x0, I.cell[0] - 12); x1 = Math.max(x1, I.cell[0] + 12); z0 = Math.min(z0, I.cell[1] - 12); z1 = Math.max(z1, I.cell[1] + 12); n++; });
   if (!n) { x0 = -HW_PITCH; x1 = HW_PITCH; z0 = -HW_PITCH; z1 = HW_PITCH; }
   var span = Math.max(x1 - x0, z1 - z0);
-  hwGo((x0 + x1) / 2, 2, (z0 + z1) / 2, span * 1.45 + 26, 0.58, animate);
+  if (!animate && camera.aspect < 1) hwGo(1, 6, 0, 34 / (Math.tan(camera.fov * Math.PI / 360) * camera.aspect), 0.5, false); /* a phone opens on the podium; VIEW ALL shows the rest */
+  else hwGo((x0 + x1) / 2, 2, (z0 + z1) / 2, span * 1.45 + 26, 0.58, animate);
   if (!animate) az = 0.5, placeFromTarget(), updateCamera();
 }
 function worldFly(key) {
   var I = HW.I[key]; if (!I) return;
-  hwGo(I.cell[0], HW_TOP + HW_H + 2.5, I.cell[1], Math.max(24, I.fw * 1.9 + 14), 0.4, true);
+  hwGo(I.cell[0], HW_TOP + I.h + 2.5 * I.k, I.cell[1], Math.max(24, I.fw * 1.9 + 14), 0.4, true);
 }
 
 /* ---- picking, hovering, the selected cube ---- */
@@ -7383,7 +7401,7 @@ HW.pick = hwPick;
 function hwBox(box, I) {
   if (!box) return;
   if (!I) { box.visible = false; return; }
-  box.visible = true; box.position.set(I.cell[0], HW_TOP + HW_H / 2, I.cell[1]); box.scale.set(I.fw + 0.7, HW_H + 0.7, I.fw + 0.7);
+  box.visible = true; box.position.set(I.cell[0], HW_TOP + I.h / 2, I.cell[1]); box.scale.set(I.fw + 0.7, I.h + 0.7, I.fw + 0.7);
 }
 function hwBoxes() { hwBox(HW.selBox, HW.I[HW.sel]); hwBox(HW.hovBox, (HW.hov && HW.hov !== HW.sel) ? HW.I[HW.hov] : null); needsRender = true; }
 function worldHover(k) { if (k === HW.hov) return; HW.hov = k; hwBoxes(); gl.classList.toggle('hot', !!k); }
@@ -7428,7 +7446,7 @@ function hwLabels() {
   Object.keys(HW.I).forEach(function (key) {
     var I = HW.I[key];
     if (!I.match) { hwShow(I, false); return; }
-    _hv.set(I.cell[0], HW_TOP + HW_H + 6.5, I.cell[1]);
+    _hv.set(I.cell[0], HW_TOP + I.h + 6.5 * I.k, I.cell[1]);
     var d = Math.hypot(cp.x - _hv.x, cp.y - _hv.y, cp.z - _hv.z);
     _hv.project(camera);
     if (!(_hv.z > -1 && _hv.z < 1) || _hv.x < -1.1 || _hv.x > 1.1 || _hv.y < -1.1 || _hv.y > 1.25) { hwShow(I, false); return; }
@@ -8463,6 +8481,46 @@ function camLuau() {
     '\tlocal function stop()', '\t\tif link then link:Disconnect() link = nil cam.CameraType = oldType cam.FieldOfView = oldFov end', '\tend', '\tlink = RunService.RenderStepped:Connect(function()', '\t\tlocal at = (os.clock() - started) * RATE + 1', '\t\tlocal i = math.floor(at)', '\t\tif i >= #PATH then stop() return end', '\t\tlocal a, b, k = PATH[i], PATH[i + 1], at - i', '\t\tif a[9] then k = 0 end', '\t\tlocal from = CFrame.new(a[1], a[2], a[3], a[4], a[5], a[6], a[7])', '\t\tlocal to = CFrame.new(b[1], b[2], b[3], b[4], b[5], b[6], b[7])', '\t\tcam.CFrame = origin * from:Lerp(to, k)', '\t\tcam.FieldOfView = a[8] + (b[8] - a[8]) * k', '\tend)', '\treturn stop', 'end', '', 'return Module']).join('\n');
 }
 function camExport() { if (!camX()) return; if (playing) pause(); var t = camLuau(); openModal({ title: 'Camera for Roblox', hint: 'Paste this into a ModuleScript in Studio. The first lines say how to start it. I haven’t been able to test this inside Studio, so try it in a copy of your place first.', text: t, readonly: true, buttons: [{ label: 'Copy', fn: function () { copyText(t); } }, { label: 'Download .txt', fn: function () { saveFile(safeName() + ' camera.txt', t); } }] }); }
+
+
+/* ---------- THE PODIUM ----------
+   The first three of the leaderboard stand on three pedestals in the middle of the HUB, each bigger than the next: gold in the
+   centre, silver and bronze beside it. h and w are a pedestal's height and width, k how much bigger the animation on it is. */
+var HW_POD = [{ h: 10, w: 24, k: 1.7, x: 0, c: '#f2c14e' }, { h: 6.5, w: 19, k: 1.35, x: 21.5, c: '#cdd6e2' }, { h: 4, w: 15, k: 1.1, x: -19.5, c: '#c98a55' }], podMats = null;
+/* the cells under the podium, and in front of it, stay free */
+function hwPodSlot(k) { var s = hwSlotXY(k); return Math.abs(s[0]) <= 1 && (s[1] === 0 || s[1] === -1); }
+function podNumber(n, col) {
+  var c = document.createElement('canvas'), q = c.getContext('2d'); c.width = c.height = 256; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '900 220px Arial, sans-serif'; q.lineWidth = 14; q.lineJoin = 'round'; q.strokeStyle = 'rgba(40,26,10,.55)'; q.strokeText(n, 128, 138); q.fillStyle = col; q.fillText(n, 128, 138);
+  return new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false });
+}
+function worldPodStage(g) {
+  if (!podMats) podMats = HW_POD.map(function (p, i) { return { a: new THREE.MeshStandardMaterial({ color: new THREE.Color(p.c), roughness: 0.45, metalness: 0.1 }), b: new THREE.MeshStandardMaterial({ color: new THREE.Color(lkDark(p.c, -0.35)), roughness: 0.6, metalness: 0.1 }), n: podNumber(String(i + 1), '#ffffff'), g: new THREE.PlaneGeometry(1, 1) }; });
+  HW_POD.forEach(function (p, i) {
+    var M = podMats[i]; function box(w, h, y, m) { var b = new THREE.Mesh(HW.geo.box, m); b.scale.set(w, h, w); b.position.set(p.x, y, 0); g.add(b); }
+    box(p.w, 1, HW_TOP + 0.5, M.b); box(p.w - 1.6, p.h - 1.8, HW_TOP + 1 + (p.h - 1.8) / 2, M.a); box(p.w - 0.4, 0.8, HW_TOP + p.h - 0.4, M.b);
+    [-1, 1].forEach(function (s) { var t = new THREE.Mesh(M.g, M.n), z = Math.min(p.h - 1.9, p.w * 0.6); t.scale.set(z, z, 1); t.position.set(p.x, HW_TOP + 0.1 + p.h / 2, s * ((p.w - 1.6) / 2 + 0.06)); if (s < 0) t.rotation.y = Math.PI; g.add(t); });
+  });
+}
+/* moves posts onto the podium, off it, or to another step when the leaderboard changes */
+function worldPodium() {
+  Object.keys(HW.I).forEach(function (key) {
+    var I = HW.I[key], r = (HW.pod || []).indexOf(key), c; if ((I.rank == null ? -1 : I.rank) === r) return;
+    I.rank = r; c = hwSlotXY(I.slot); I.cell = r < 0 ? [c[0] * HW_PITCH, c[1] * HW_PITCH] : [HW_POD[r].x, 0]; I.group.position.set(I.cell[0], 0, I.cell[1]); hwFit(I, I.raw); I.lw = 0;
+  });
+}
+/* the same three steps, for the list */
+function podList(b, keys, byKey) {
+  var box = mk('div', 'hpod');
+  [1, 0, 2].forEach(function (i) {
+    var p = byKey[keys[i]], s = mk(p ? 'button' : 'div', 'hps s' + (i + 1)), pic = mk('span', 'hpp'), st = mk('span', 'hpb', String(i + 1)), w;
+    if (p) {
+      s.type = 'button'; s.setAttribute('aria-label', 'Number ' + (i + 1) + ': ' + p.title); if (p.thumb) { var im = new Image(); im.alt = ''; im.src = p.thumb; pic.appendChild(im); }
+      s.appendChild(pic); s.appendChild(mk('span', 'hpt', p.title)); w = mk('span', 'hpw hwho'); w.dataset.by = p.uid; hubWho(w); s.appendChild(w); s.addEventListener('click', function () { hubBoardGo(keys[i]); });
+    }
+    s.appendChild(st); box.appendChild(s);
+  });
+  b.appendChild(box);
+}
 
 
 /* ---------- main loop ---------- */
