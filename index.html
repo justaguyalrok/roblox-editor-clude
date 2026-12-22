@@ -1,7 +1,4 @@
-<!doctype html><html><head><meta charset=utf8>
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=60be5255-b62e-49b5-8dea-c7bc2460b162
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Umbra Animator</title>
 <meta name="description" content="Umbra Animator: a free 3D animation editor for blocky R6 and R15 characters, with multiplayer, physics and Roblox Luau export.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
@@ -412,7 +409,29 @@ canvas.spread{cursor:ew-resize}
 .hempty{grid-column:1 / -1;padding:36px 12px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6;border:1px dashed var(--line);border-radius:12px}
 
 /* watching someone else's animation: the editor steps aside and only the playback bar stays */
-body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp{display:none!important}
+body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp,body.watching #propsbtn{display:none!important}
+/* the props button and its menu */
+#propsbtn{left:8px;top:54px;height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:18px;background:rgba(27,21,39,.94);border-color:#54466a;color:#e9e4f6;font-size:10.5px;font-weight:600;letter-spacing:.09em;z-index:4}
+#propsbtn:hover{background:#352b52}
+#propsbtn.open{background:#4a3d66;border-color:#8b78bd}
+#propsbtn .mi{display:inline-flex;width:17px;height:17px}
+#propsbtn svg{width:17px;height:17px}
+#hint{left:112px;max-width:min(430px,calc(100% - 372px))}
+@media (max-width:819px){ #propsbtn{left:104px;top:8px;height:40px;border-radius:20px} #hint{left:10px;max-width:calc(100% - 270px)} }
+@media (max-width:520px){ #mapsbtn{width:40px;padding:0;justify-content:center} #mapsbtn .ml{display:none} #propsbtn{left:54px;width:40px;padding:0;justify-content:center} #propsbtn span:last-child{display:none} }
+@media (max-width:360px){ #propsbtn{left:54px} }
+#pop.pprops{width:min(436px,calc(100% - 12px));max-width:calc(100% - 12px);max-height:min(78vh,600px);overflow:hidden}
+#pop.pprops > input{width:100%;height:30px}
+#pop .ptabs{display:flex;flex-wrap:wrap;gap:4px}
+#pop .ptabs button{height:24px;padding:0 8px;font-size:10px;letter-spacing:.02em}
+#pop .ptabs button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#pop > .plist{flex:1 1 auto;min-height:90px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5b496d #241c36;padding-right:2px}
+#pop .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:4px 0 6px}
+#pop .pcard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-width:0;padding:3px 3px 5px;gap:3px;border-radius:7px;white-space:normal}
+#pop .pcard:hover{border-color:var(--accent)}
+#pop .pcard canvas{display:block;width:100%;height:auto;aspect-ratio:132 / 100;border-radius:5px;background:radial-gradient(circle at 50% 40%,#3b3058,#1c1529)}
+#pop .pcard span{font-size:10px;letter-spacing:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* one more tab in the menu bar: everything sits a little closer so it stays on one row */
 .menubar .tab{padding:0 9px}
 .menubar .m{padding:0 7px;letter-spacing:.06em}
@@ -579,6 +598,7 @@ canvas.spread{cursor:ew-resize}
   <div id="hint"><b>Drag a part</b> to rotate it</div>
   <button id="fxchip" class="panel" type="button" hidden></button>
   <button id="mapsbtn" class="panel" type="button" aria-haspopup="dialog"><span class="mi" data-ic="map"></span><span class="ml">MAPS</span></button>
+  <button id="propsbtn" class="panel" type="button" aria-haspopup="dialog" title="Props: swords, hats, food, furniture, cars and more (O)"><span class="mi" data-ic="cube"></span><span>PROPS</span></button>
   <div id="mp" class="panel" hidden role="dialog" aria-label="Multiplayer">
     <div class="mph"><b>MULTIPLAYER</b><span class="mps" id="mpstat"></span><button id="mpx" class="icon" type="button" title="Close" aria-label="Close">&times;</button></div>
     <div class="mpb">
@@ -2507,6 +2527,7 @@ function slashGeo() {
 }
 function geoFor(shape) {
   if (GEO[shape]) return GEO[shape];
+  if (PROPS[shape]) return GEO[shape] = propBuild(PROPS[shape]).geo;
   var g;
   if (shape === 'ball') g = new THREE.SphereGeometry(0.5, 32, 20);
   else if (shape === 'cyl') g = new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
@@ -2518,7 +2539,8 @@ function geoFor(shape) {
   else g = new THREE.BoxGeometry(1, 1, 1);
   GEO[shape] = g; return g;
 }
-function exMaterial(x) {
+function exMaterial(x) { var m = exMaterial0(x); if (PROPS[x.shape]) { m.vertexColors = true; m.side = THREE.DoubleSide; } return m; }
+function exMaterial0(x) {
   var col = new THREE.Color(x.color);
   if (x.mat === 'neon') return new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
   if (x.mat === 'glass') return new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: 0.5, roughness: 0.12, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false });
@@ -3542,6 +3564,7 @@ function addPop(kind) {
       g.appendChild(b);
     });
     box.appendChild(g);
+    if (kind !== 'fx') { var pp = mk('button', 'pb', 'READY-MADE PROPS…'); pp.type = 'button'; pp.id = 'addProps'; pp.addEventListener('click', function (e) { e.stopPropagation(); closePop(); openProps(); }); box.appendChild(pp); }
   };
 }
 function openAdd(kind) {
@@ -3716,7 +3739,7 @@ function buildExtraPanel(body) {
   });
   sh.addEventListener('change', function () {
     var x = exOf(sel); if (!x || sh.value === x.shape) return;
-    pushHist(); x.shape = sh.value;
+    pushHist(); if (PROPS[x.shape] && PROPS[sh.value]) propSwap(x, sh.value); else x.shape = sh.value;
     if (UNIFORM[x.shape]) {
       var uni = function (s) { var m = Math.max(s[0], s[1], s[2]); return [m, m, m]; };
       x.rest.s = uni(x.rest.s); proj.tracks[x.id].forEach(function (k) { if (k.s) k.s = uni(k.s); });
@@ -3737,7 +3760,7 @@ function refreshExtraPanel() {
   var sig = [x.id, x.kind, x.shape, x.attach, (proj.extras || []).map(function (e) { return e.id + ':' + e.name + ':' + e.attach + ':' + (e.rigName || ''); }).join(',')].join('|');
   if (XUI.sig !== sig) {
     XUI.sig = sig;
-    var shapes = (x.kind === 'fx' ? FX_SHAPE_KEYS : PART_SHAPE_KEYS).slice(); if (shapes.indexOf(x.shape) < 0) shapes.push(x.shape);
+    var shapes = (x.kind === 'fx' ? FX_SHAPE_KEYS : PROPS[x.shape] ? Object.keys(PROPS) : PART_SHAPE_KEYS).slice(); if (shapes.indexOf(x.shape) < 0) shapes.push(x.shape);
     fillSelect(XUI.sh, shapes.map(function (k) { return [k, SHAPE_NAMES[k]]; }));
     fillSelect(XUI.at, exAttachOptions(x).map(function (t) { return [t, t === 'World' ? 'World (stays put)' : attachLabel(t)]; }));
   }
@@ -3790,8 +3813,9 @@ function exLuauNotes(owner) {
   if (!l.length) return out;
   out.push('-- Props and effects: add each one to the rig as a Part, with a Motor6D named exactly like the part.');
   out.push('-- Set Part0 to what it follows and leave C0 and C1 at their defaults. Size and transparency cannot be stored in a KeyframeSequence, so they are only in the JSON export.');
+  if (l.some(function (x) { return PROPS[x.shape]; })) out.push('-- Ready-made props (Sword, Top hat, ...) are drawn by Umbra Animator and are not Roblox models. Use your own mesh or model for them: give it one main part of the size below, with the Motor6D on that part.');
   l.forEach(function (x) {
-    out.push('--   ' + x.name.replace(/[\r\n]/g, ' ') + ' (' + x.kind + ', ' + x.shape + ', ' + x.rest.s.map(fnum).join(' x ') + ' studs) follows ' + (x.attach === 'World' ? 'HumanoidRootPart' : attachLabel(x.attach).replace(/[\r\n]/g, ' ')));
+    out.push('--   ' + x.name.replace(/[\r\n]/g, ' ') + ' (' + x.kind + ', ' + (PROPS[x.shape] ? PROPS[x.shape].label : x.shape) + ', ' + x.rest.s.map(fnum).join(' x ') + ' studs) follows ' + (x.attach === 'World' ? 'HumanoidRootPart' : attachLabel(x.attach).replace(/[\r\n]/g, ' ')));
   });
   return out;
 }
@@ -4506,7 +4530,7 @@ var MENUS = {
     { l: 'Multiplayer…', f: mpOpenPanel }, { l: 'Open the HUB…', k: 'hub', f: function () { hubOpen(); } }, { l: 'Post this animation to the HUB…', f: function () { hubOpen(true); } }
   ]; },
   ITEM: function () { return [
-    { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
+    { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Props…', k: 'props', f: openProps }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
     { l: 'Duplicate selected part', k: 'dupPart', dis: !isExtra(sel), f: function () { duplicateExtra(sel); } }, { l: 'Delete selected part', k: 'delPart', dis: !isExtra(sel), f: function () { deleteExtra(sel); } }, '-', { h: 'KEYFRAMES' },
     { l: 'Add keyframe', k: 'addKey', f: addKey }, { l: 'Delete keyframes', k: 'delKeys', f: delKeys }, '-',
     { l: 'Copy keys', k: 'copy', f: copyKeys }, { l: 'Paste keys', k: 'paste', f: function () { pasteKeys(); } }, { l: 'Paste keys mirrored', k: 'pasteMirror', f: pasteMirrored }, '-',
@@ -4749,7 +4773,7 @@ document.addEventListener('click', function (e) {
   /* a button inside the panel can rebuild the panel while it handles the click, so judge by where the click started */
   function inside(el) { return !!el && (el.contains(t) || path.indexOf(el) >= 0); }
   if (menuEl && !inside(menuEl)) closeMenu();
-  if (popEl && !inside(popEl) && !envPopDown && !(t.closest && (t.closest('.tool') || t.closest('#mapsbtn')))) closePop();
+  if (popEl && !inside(popEl) && !envPopDown && !(t.closest && (t.closest('.tool') || t.closest('#mapsbtn') || t.closest('#propsbtn')))) closePop();
   envPopDown = false;
   var b = t.closest && t.closest('button'); if (b) b.blur();
 });
@@ -5311,6 +5335,7 @@ var ACTIONS = [
   { id: 'toolPin', group: 'POSING', label: 'Pin tool (P/W)', def: ['KeyP'], run: function () { setTool(tool === 'pin' ? 'select' : 'pin'); } },
   { id: 'physics', group: 'POSING', label: 'Physics preview on or off', def: ['Shift+KeyP'], run: function () { setPhysOn(!physOn); } },
   { id: 'addRig', group: 'PARTS AND EFFECTS', label: 'Add a rig (R6 or R15)', def: ['Shift+KeyR'], run: function () { openAddRig(); } },
+  { id: 'props', group: 'PARTS AND EFFECTS', label: 'Props menu (swords, hats, furniture, cars…)', def: ['KeyO'], run: function () { openProps(); } },
   { id: 'addPart', group: 'PARTS AND EFFECTS', label: 'Add a part (block, ball, cylinder, wedge)', def: ['Shift+KeyB'], run: function () { openAdd('part'); } },
   { id: 'addFx', group: 'PARTS AND EFFECTS', label: 'Add an effect (orb, ring, shockwave, slash, beam, aura)', def: ['Shift+KeyX'], run: function () { openAdd('fx'); } },
   { id: 'dupPart', group: 'PARTS AND EFFECTS', label: 'Duplicate the selected part, effect or selection', def: ['Ctrl+KeyD'], run: function () { if (multi.size > 1) duplicateGroup(selIds(), 1); else if (ORDER.indexOf(sel) >= 0) duplicateGroup([sel], 1); else if (isExtra(sel)) { if (exOf(sel).kind === 'rig') duplicateGroup([sel], 1); else duplicateExtra(sel); } else toast('Select a part or effect you added first'); } },
@@ -5661,7 +5686,7 @@ function physPoints(S, n) {
     [-1, 1].forEach(function (i) { [-1, 1].forEach(function (j) { if (lim === 2) { if (j < 0) put(i, j, 0); else { put(i, j, -1); put(i, j, 1); } } else if (lim) { put(i, j, 0); if (hy > hz) { put(i, j * 0.6, -1); put(i, j * 0.6, 1); } } else { put(i, j, -1); put(i, j, 1); } }); });
   }
   n.round = 0;
-  if (x && x.shape === 'ball') { n.round = n.a1.s.x / 2; pts.push(new PV()); n.I = 0.4 * n.round * n.round; }
+  if (x && (x.shape === 'ball' || PROP_BALL[x.shape])) { n.round = n.a1.s.x / 2; pts.push(new PV()); n.I = 0.4 * n.round * n.round; }
   else box(null, null, n.a1, n.body && _pa.set(0, 1, 0).applyQuaternion(n.q).y > 0.7);
   n.rq = null;
   S.nodes.forEach(function (m) {
@@ -7174,6 +7199,335 @@ gl.addEventListener('dblclick', function (e) {
   var k = HW.pick(e.clientX, e.clientY); if (k) { worldSelect(k); worldFly(k); }
 });
 gl.addEventListener('wheel', function () { if (HW.on) HW.fly = null; }, { passive: true });
+/* ---------- READY-MADE PROPS ----------
+   Each prop is one part (one track, one gizmo) whose shape is built from simple pieces, so it moves, resizes, fades, tints
+   and gets physics like any part you add. A piece is [type, x, y, z, width, height, depth, color, turnX, turnY, turnZ].
+   Types: b block, c cylinder, k tapered cylinder (narrow at the top), n cone, o ball, d dome, w wedge (high at the back),
+   t ring (width = across, height = thickness). The front is -z, like the rig's face.
+   go: where it lands. world = on the floor, hand = gripped at g, rest = resting on the hand, hang = hanging from the hand,
+   side = on the outside of the arm, head / torso = worn, built around the middle of that part. */
+var PM = { steel: '#cfd8e4', iron: '#8592a3', dark: '#3f4553', black: '#2a2c36', gold: '#f2c14e', wood: '#a06a3f', wood2: '#7c4e2c', red: '#e14b4b', blue: '#4a86e8', green: '#4fae5b', white: '#f4f5f8', pink: '#f58bb8', orange: '#f28a33', yellow: '#ffd84d', purple: '#9a6bf0', brown: '#5a3a24', grey: '#a5adb8', glass: '#9fd8f5', skin: '#f0c08a', leaf: '#3f9a4c' };
+var PROP_CATS = [['weapon', 'Weapons'], ['tool', 'Tools and items'], ['food', 'Food'], ['wear', 'To wear'], ['home', 'Furniture'], ['out', 'Outdoors'], ['fun', 'Fun and sport'], ['ride', 'Vehicles']];
+var PROP_LIST = (function () {
+  var m = PM, L = [], cat = '';
+  function C(c) { cat = c; }
+  function P(key, label, go, parts, g) { L.push({ key: key, shape: 'p_' + key, label: label, cat: cat, go: go, parts: parts, g: g || [0, 0, 0] }); }
+
+  C('weapon');
+  P('sword', 'Sword', 'hand', [['c', 0, 0, 0, .22, .95, .22, m.brown], ['o', 0, -.55, 0, .32, .32, .32, m.gold], ['b', 0, .55, 0, .26, .18, 1.2, m.gold], ['b', 0, 2.2, 0, .12, 3.2, .42, m.steel], ['b', 0, 3.8, 0, .119, .297, .297, m.steel, 45], ['b', 0, 2, 0, .15, 2.6, .1, m.grey]]);
+  P('greatsword', 'Greatsword', 'hand', [['c', 0, 0, 0, .26, 1.6, .26, m.brown], ['o', 0, -.9, 0, .42, .42, .42, m.iron], ['b', 0, .88, 0, .34, .24, 1.9, m.iron], ['b', 0, 3.3, 0, .18, 4.6, .85, m.steel], ['b', 0, 5.6, 0, .179, .6, .6, m.steel, 45], ['b', 0, 3, 0, .22, 3.8, .2, m.grey]]);
+  P('katana', 'Katana', 'hand', [['c', 0, 0, 0, .2, 1.3, .2, m.black], ['c', 0, -.3, 0, .22, .1, .22, m.red], ['c', 0, 0, 0, .22, .1, .22, m.red], ['c', 0, .3, 0, .22, .1, .22, m.red], ['c', 0, .7, 0, .62, .08, .62, m.gold], ['b', 0, 1.7, 0, .08, 2, .26, m.steel], ['b', 0, 3.45, .06, .079, 1.6, .25, m.steel, 4], ['w', 0, 4.4, .12, .078, .34, .24, m.steel, 4]]);
+  P('dagger', 'Dagger', 'hand', [['c', 0, 0, 0, .2, .8, .2, m.brown], ['b', 0, .46, 0, .24, .12, .7, m.iron], ['b', 0, 1.1, 0, .1, 1.2, .32, m.steel], ['b', 0, 1.7, 0, .099, .226, .226, m.steel, 45]]);
+  P('axe', 'Battle axe', 'hand', [['c', 0, .8, 0, .22, 3.6, .22, m.wood], ['b', 0, 2.1, -.05, .3, .7, .55, m.iron], ['b', 0, 2.1, -.5, .18, 1.1, .5, m.iron], ['b', 0, 2.1, -.82, .1, 1.45, .2, m.steel], ['n', 0, 2.1, .5, .3, .6, .3, m.iron, 90], ['c', 0, -.95, 0, .28, .2, .28, m.iron]]);
+  P('warhammer', 'War hammer', 'hand', [['c', 0, .9, 0, .24, 3.8, .24, m.wood2], ['b', 0, 2.6, 0, .95, .95, 1.6, m.iron], ['b', 0, 2.6, -.85, 1.1, 1.1, .3, m.dark], ['b', 0, 2.6, .85, 1.1, 1.1, .3, m.dark], ['b', 0, 2.6, 0, 1, 1, .24, m.gold]]);
+  P('spear', 'Spear', 'hand', [['c', 0, .6, 0, .16, 5.4, .16, m.wood], ['c', 0, 3.25, 0, .24, .25, .24, m.gold], ['b', 0, 3.7, 0, .1, .7, .4, m.steel], ['n', 0, 4.3, 0, .1, .6, .4, m.steel]]);
+  P('bow', 'Bow', 'hand', [['b', 0, 0, -.03, .2, .75, .24, m.brown], ['b', 0, .98, .18, .15, 1.45, .2, m.wood, 20], ['b', 0, 2, .7, .12, 1.15, .16, m.wood, 38], ['b', 0, -.98, .18, .15, 1.45, .2, m.wood, -20], ['b', 0, -2, .7, .12, 1.15, .16, m.wood, -38], ['c', 0, 0, 1.03, .035, 4.86, .035, m.white]]);
+  P('arrow', 'Arrow', 'hand', [['c', 0, .6, 0, .08, 3, .08, m.wood], ['n', 0, 2.25, 0, .22, .4, .22, m.steel], ['b', 0, -.7, 0, .03, .5, .34, m.red], ['b', 0, -.7, 0, .34, .5, .03, m.red]]);
+  P('shield', 'Shield', 'side', [['c', 0, 0, 0, 2.6, .18, 2.6, m.blue, 90], ['t', 0, 0, 0, 2.75, .24, 0, m.steel], ['b', 0, 0, -.11, .3, 2.3, .06, m.white], ['b', 0, 0, -.11, 2.3, .3, .06, m.white], ['d', 0, 0, -.1, .75, .32, .75, m.gold, -90]]);
+  P('staff', 'Magic staff', 'hand', [['c', 0, .7, 0, .2, 5, .2, m.wood2], ['o', 0, 3.75, 0, .75, .75, .75, m.purple], ['b', 0, 3.4, -.36, .14, .8, .14, m.gold, -18], ['b', 0, 3.4, .36, .14, .8, .14, m.gold, 18], ['b', .36, 3.4, 0, .14, .8, .14, m.gold, 0, 0, -18], ['b', -.36, 3.4, 0, .14, .8, .14, m.gold, 0, 0, 18], ['c', 0, 3.05, 0, .36, .18, .36, m.gold]]);
+  P('wand', 'Star wand', 'hand', [['c', 0, .5, 0, .12, 2, .12, m.white], ['b', 0, 1.85, 0, .16, .62, .62, m.yellow], ['b', 0, 1.85, 0, .159, .62, .62, m.yellow, 45], ['c', 0, 1.45, 0, .2, .1, .2, m.pink]]);
+  P('pistol', 'Pistol', 'hand', [['b', 0, .32, -.4, .28, .32, 1.35, m.dark], ['b', 0, -.12, .08, .24, .7, .36, m.black, -12], ['b', 0, .02, -.42, .08, .06, .42, m.black], ['b', 0, .1, -.62, .08, .2, .06, m.black], ['c', 0, .34, -1.12, .14, .12, .14, m.iron, 90], ['b', 0, .51, -.95, .06, .08, .1, m.orange]], [0, -.42, .12]);
+  P('rifle', 'Rifle', 'hand', [['b', 0, .3, -.35, .32, .42, 1.8, m.dark], ['c', 0, .36, -2, .15, 1.7, .15, m.iron, 90], ['b', 0, .3, -1.45, .28, .3, .8, m.wood], ['b', 0, .14, 1.05, .24, .5, 1.2, m.wood], ['b', 0, -.22, -.6, .2, .75, .36, m.black, 12], ['b', 0, -.14, .2, .22, .6, .3, m.black, -15], ['b', 0, .6, -.3, .12, .16, .6, m.iron], ['b', 0, .52, -2.7, .06, .2, .06, m.iron]], [0, -.42, .25]);
+  P('raygun', 'Ray gun', 'hand', [['o', 0, .4, -.1, .6, .6, 1.1, m.red], ['c', 0, .4, -.95, .2, .9, .2, m.steel, 90], ['c', 0, .4, -.7, .55, .08, .55, m.yellow, 90], ['c', 0, .4, -.95, .45, .08, .45, m.yellow, 90], ['o', 0, .4, -1.45, .3, .3, .3, '#7dffb0'], ['b', 0, -.12, .15, .24, .75, .34, m.white, -14], ['w', 0, .78, .25, .1, .3, .5, m.yellow]], [0, -.42, .18]);
+  P('bat', 'Baseball bat', 'hand', [['c', 0, -.5, 0, .32, .1, .32, m.wood], ['c', 0, 0, 0, .2, 1, .2, m.black], ['k', 0, 1.2, 0, .44, 1.5, .44, m.wood, 180], ['c', 0, 2.65, 0, .44, 1.4, .44, m.wood], ['o', 0, 3.35, 0, .44, .24, .44, m.wood]]);
+  P('bomb', 'Bomb', 'rest', [['o', 0, 0, 0, 1.3, 1.3, 1.3, m.black], ['c', 0, .68, 0, .36, .2, .36, m.dark], ['c', .06, .92, 0, .08, .4, .08, m.skin, 0, 0, -18], ['o', .14, 1.14, 0, .22, .22, .22, m.orange], ['o', .14, 1.14, 0, .14, .3, .14, m.yellow]]);
+
+  C('tool');
+  P('pickaxe', 'Pickaxe', 'hand', [['c', 0, .8, 0, .22, 3.4, .22, m.wood], ['b', 0, 2.3, 0, .32, .4, .5, m.iron], ['b', 0, 2.2, -.75, .24, .28, 1.2, m.iron, -16], ['b', 0, 2.2, .75, .24, .28, 1.2, m.iron, 16], ['n', 0, 1.95, -1.5, .22, .5, .26, m.steel, -112], ['n', 0, 1.95, 1.5, .22, .5, .26, m.steel, 112]]);
+  P('shovel', 'Shovel', 'hand', [['c', 0, .8, 0, .16, 3.4, .16, m.wood], ['b', 0, -.95, 0, .16, .16, .7, m.red], ['c', 0, 2.55, 0, .24, .4, .24, m.iron], ['b', 0, 3.2, 0, .12, 1.1, .95, m.iron], ['b', 0, 3.75, 0, .119, .672, .672, m.iron, 45]]);
+  P('hammer', 'Hammer', 'hand', [['c', 0, .4, 0, .2, 2, .2, m.red], ['b', 0, 1.5, -.12, .36, .4, .8, m.iron], ['c', 0, 1.5, -.62, .5, .24, .5, m.steel, 90], ['w', 0, 1.46, .5, .3, .3, .6, m.iron, 180]]);
+  P('wrench', 'Wrench', 'hand', [['b', 0, .4, 0, .16, 2.2, .3, m.steel], ['b', 0, 1.6, 0, .18, .42, .7, m.steel], ['b', 0, 1.95, -.27, .18, .5, .18, m.steel], ['b', 0, 1.95, .27, .18, .5, .18, m.steel], ['c', 0, -.8, 0, .55, .17, .55, m.steel, 0, 0, 90]]);
+  P('flashlight', 'Flashlight', 'hand', [['c', 0, 0, .1, .34, 1.3, .34, m.dark, 90], ['k', 0, 0, -.78, .62, .5, .62, m.dark, 90], ['c', 0, 0, -1.04, .52, .06, .52, m.yellow, 90], ['b', 0, .18, 0, .14, .08, .24, m.red]], [0, -.7, .1]);
+  P('torch', 'Torch', 'hand', [['c', 0, .3, 0, .24, 2, .24, m.wood2], ['k', 0, 1.45, 0, .5, .5, .5, m.brown, 180], ['n', 0, 2.15, 0, .6, 1.1, .6, m.orange], ['o', 0, 1.8, 0, .6, .5, .6, m.orange], ['n', 0, 2, .02, .34, .7, .38, m.yellow], ['o', 0, 1.82, 0, .4, .55, .64, m.yellow]]);
+  P('lantern', 'Lantern', 'hang', [['b', 0, .1, 0, .9, .2, .9, m.dark], ['c', 0, .65, 0, .6, .9, .6, m.yellow], ['b', .36, .65, .36, .1, 1, .1, m.dark], ['b', -.36, .65, .36, .1, 1, .1, m.dark], ['b', .36, .65, -.36, .1, 1, .1, m.dark], ['b', -.36, .65, -.36, .1, 1, .1, m.dark], ['b', 0, 1.2, 0, .9, .14, .9, m.dark], ['n', 0, 1.42, 0, .8, .36, .8, m.dark], ['t', 0, 1.72, 0, .5, .08, 0, m.iron]]);
+  P('phone', 'Phone', 'rest', [['b', 0, .6, 0, .64, 1.2, .1, m.black], ['b', 0, .6, .05, .56, 1.06, .03, '#58a6ff'], ['b', 0, .85, .06, .4, .2, .03, m.white], ['b', -.18, 1.02, -.06, .18, .22, .04, m.dark]]);
+  P('mic', 'Microphone', 'hand', [['k', 0, .25, 0, .28, 1.4, .28, m.dark, 180], ['c', 0, .98, 0, .36, .12, .36, m.gold], ['o', 0, 1.25, 0, .52, .56, .52, m.grey]]);
+  P('book', 'Book', 'rest', [['b', 0, .65, 0, 1, 1.3, .34, m.red], ['b', .05, .65, 0, .96, 1.2, .26, m.white], ['b', -.5, .65, 0, .08, 1.3, .36, '#a83232'], ['b', .02, .85, -.18, .6, .16, .02, m.gold], ['b', .02, .6, -.18, .4, .08, .02, m.gold]]);
+  P('umbrella', 'Umbrella', 'hand', [['c', 0, 1, 0, .1, 3.8, .1, m.iron], ['d', 0, 2.3, 0, 4.2, 1.1, 4.2, m.red], ['n', 0, 3.5, 0, .16, .4, .16, m.iron], ['c', 0, -.6, 0, .2, .7, .2, m.wood], ['b', 0, -.95, .2, .19, .19, .5, m.wood]]);
+  P('rod', 'Fishing rod', 'hand', [['c', 0, 0, 0, .2, 1.2, .2, m.skin], ['c', 0, 2.6, 0, .09, 4, .09, m.dark], ['c', 0, .7, -.18, .34, .2, .34, m.iron, 0, 0, 90], ['c', 0, 3.6, -.78, .03, 2.5, .03, m.white, 38.5], ['o', 0, 2.65, -1.55, .22, .22, .22, m.red], ['o', 0, 2.58, -1.55, .2, .18, .2, m.white]]);
+  P('broom', 'Broom', 'hand', [['c', 0, .6, 0, .16, 4, .16, m.wood], ['b', 0, 2.65, 0, .3, .2, 1, m.red], ['b', 0, 3.1, 0, .3, .8, 1.15, m.yellow], ['b', 0, 3.45, 0, .34, .2, 1.3, '#e0b83a']]);
+  P('key', 'Big key', 'hand', [['t', 0, -.2, 0, .95, .2, 0, m.gold, 0, 90], ['c', 0, 1.1, 0, .2, 1.8, .2, m.gold], ['b', 0, 1.8, -.3, .16, .2, .45, m.gold], ['b', 0, 1.45, -.25, .16, .2, .35, m.gold], ['c', 0, .3, 0, .3, .14, .3, m.gold]]);
+  P('camera', 'Camera', 'rest', [['b', 0, .45, 0, 1.3, .85, .5, m.dark], ['c', 0, .42, -.4, .62, .4, .62, m.black, 90], ['c', 0, .42, -.61, .46, .04, .46, m.glass, 90], ['b', 0, .94, 0, .5, .2, .4, m.dark], ['b', .42, .92, 0, .22, .1, .22, m.red], ['b', 0, .75, -.26, 1.3, .1, .02, m.grey]]);
+  P('magnifier', 'Magnifying glass', 'hand', [['c', 0, 0, 0, .22, 1.2, .22, m.wood2], ['c', 0, .66, 0, .16, .2, .16, m.gold], ['t', 0, 1.35, 0, 1.3, .16, 0, m.gold], ['c', 0, 1.35, 0, 1.08, .05, 1.08, m.glass, 90]]);
+  P('briefcase', 'Briefcase', 'hang', [['b', 0, .65, 0, .5, 1.3, 1.9, m.wood2], ['b', 0, .95, 0, .52, .08, 1.92, m.brown], ['b', 0, 1.42, .3, .14, .3, .12, m.black], ['b', 0, 1.42, -.3, .14, .3, .12, m.black], ['b', 0, 1.56, 0, .15, .12, .72, m.black], ['b', -.26, .95, .5, .04, .2, .2, m.gold], ['b', -.26, .95, -.5, .04, .2, .2, m.gold]]);
+  P('bucket', 'Bucket', 'hang', [['k', 0, .5, 0, 1.2, 1, 1.2, m.iron, 180], ['t', 0, 1, 0, 1.26, .1, 0, m.steel, 90], ['c', 0, .96, 0, 1.1, .06, 1.1, m.blue], ['t', 0, 1, 0, 1.24, .06, 0, m.dark]]);
+  P('guitar', 'Guitar', 'torso', [['c', .45, -.55, -.78, 1.7, .32, 1.7, m.orange, 90], ['c', -.35, -.1, -.78, 1.3, .32, 1.3, m.orange, 90], ['c', .1, -.35, -.96, .5, .04, .5, m.black, 90], ['b', -1.5, .55, -.84, 2.1, .24, .14, m.brown, 0, 0, -29], ['b', -2.58, 1.16, -.84, .55, .36, .13, m.black, 0, 0, -29], ['b', .62, -.65, -.97, .5, .1, .06, m.brown, 0, 0, 61], ['b', -.85, .18, -.93, 3.2, .05, .03, m.white, 0, 0, -29]]);
+
+  C('food');
+  P('burger', 'Burger', 'rest', [['c', 0, .12, 0, 1.2, .24, 1.2, m.skin], ['c', 0, .32, 0, 1.28, .2, 1.28, m.brown], ['b', 0, .45, 0, 1.12, .06, 1.12, m.yellow, 0, 45], ['c', 0, .52, 0, 1.34, .1, 1.34, m.green], ['c', 0, .61, 0, 1.18, .1, 1.18, m.red], ['d', 0, .65, 0, 1.26, .5, 1.26, '#e0a458'], ['o', .2, 1.08, -.2, .08, .05, .08, m.white], ['o', -.22, 1.09, -.12, .08, .05, .08, m.white], ['o', .05, 1.11, .22, .08, .05, .08, m.white]]);
+  P('pizza', 'Pizza', 'rest', [['c', 0, .08, 0, 2, .16, 2, m.skin], ['c', 0, .16, 0, 1.75, .06, 1.75, m.yellow], ['c', .4, .2, .2, .36, .05, .36, m.red], ['c', -.35, .2, .4, .36, .05, .36, m.red], ['c', -.4, .2, -.3, .36, .05, .36, m.red], ['c', .25, .2, -.45, .36, .05, .36, m.red], ['c', 0, .2, 0, .36, .05, .36, m.red]]);
+  P('hotdog', 'Hot dog', 'rest', [['o', 0, .2, 0, .8, .42, 1.8, '#e0a458'], ['c', 0, .38, 0, .32, 1.7, .32, '#b5482f', 90], ['o', 0, .38, -.85, .32, .32, .32, '#b5482f'], ['o', 0, .38, .85, .32, .32, .32, '#b5482f'], ['b', 0, .55, .4, .1, .06, .5, m.yellow, 0, 25], ['b', 0, .55, 0, .1, .06, .5, m.yellow, 0, -25], ['b', 0, .55, -.4, .1, .06, .5, m.yellow, 0, 25]]);
+  P('drink', 'Soda cup', 'rest', [['k', 0, .6, 0, .85, 1.2, .85, m.red, 180], ['c', 0, 1.24, 0, .92, .1, .92, m.white], ['c', .1, 1.55, 0, .09, .8, .09, m.white, 0, 0, -10], ['c', 0, .7, 0, .79, .3, .79, m.white]]);
+  P('icecream', 'Ice cream', 'hand', [['n', 0, .5, 0, .62, 1.3, .62, '#e0a458', 180], ['o', 0, 1.3, 0, .85, .8, .85, m.pink], ['o', 0, 1.85, 0, .68, .65, .68, m.white], ['o', 0, 2.22, 0, .22, .22, .22, m.red]], [0, .1, 0]);
+  P('donut', 'Donut', 'rest', [['t', 0, .24, 0, 1.4, .46, 0, '#e0a458', 90], ['t', 0, .32, 0, 1.36, .4, 0, m.pink, 90], ['b', .45, .52, .1, .05, .05, .16, m.white, 0, 30], ['b', -.3, .52, .35, .05, .05, .16, m.yellow, 0, 80], ['b', -.35, .52, -.3, .05, .05, .16, m.blue, 0, 10], ['b', .2, .52, -.42, .05, .05, .16, m.green, 0, 60]]);
+  P('apple', 'Apple', 'rest', [['o', 0, .45, 0, .95, .88, .95, m.red], ['c', 0, .95, 0, .07, .3, .07, m.brown, 0, 0, -12], ['o', .2, 1, 0, .36, .08, .2, m.green, 0, 0, 20]]);
+  P('mug', 'Mug', 'rest', [['c', 0, .45, 0, .75, .9, .75, m.white], ['c', 0, .89, 0, .6, .05, .6, m.brown], ['t', .48, .46, 0, .55, .13, 0, m.white], ['c', 0, .3, 0, .77, .14, .77, m.blue]]);
+  P('drumstick', 'Drumstick', 'hand', [['c', 0, 0, 0, .2, 1, .2, m.white], ['o', 0, -.5, .08, .26, .26, .26, m.white], ['o', 0, -.5, -.08, .26, .26, .26, m.white], ['o', 0, 1, 0, .95, 1.35, .95, '#b5652f'], ['k', 0, .5, 0, .6, .5, .6, '#b5652f', 180]]);
+  P('lollipop', 'Lollipop', 'hand', [['c', 0, .3, 0, .1, 1.8, .1, m.white], ['c', 0, 1.55, 0, 1.15, .26, 1.15, m.red, 0, 0, 90], ['t', 0, 1.55, 0, .85, .28, 0, m.white, 0, 90], ['c', 0, 1.55, 0, .3, .3, .3, m.red, 0, 0, 90]]);
+  P('cake', 'Birthday cake', 'world', [['c', 0, .06, 0, 2.6, .12, 2.6, m.grey], ['c', 0, .55, 0, 2.2, .9, 2.2, m.pink], ['c', 0, 1.02, 0, 2.26, .14, 2.26, m.white], ['c', 0, 1.35, 0, 1.4, .6, 1.4, m.pink], ['c', 0, 1.68, 0, 1.46, .12, 1.46, m.white], ['c', .3, 2, 0, .1, .5, .1, m.blue], ['c', -.3, 2, 0, .1, .5, .1, m.yellow], ['c', 0, 2, .3, .1, .5, .1, m.green], ['o', .3, 2.33, 0, .12, .2, .12, m.orange], ['o', -.3, 2.33, 0, .12, .2, .12, m.orange], ['o', 0, 2.33, .3, .12, .2, .12, m.orange]]);
+
+  C('wear');
+  P('tophat', 'Top hat', 'head', [['c', 0, .68, 0, 1.9, .1, 1.9, m.black], ['c', 0, 1.35, 0, 1.2, 1.3, 1.2, m.black], ['c', 0, .86, 0, 1.23, .24, 1.23, m.red]]);
+  P('crown', 'Crown', 'head', [['c', 0, .78, 0, 1.35, .3, 1.35, m.gold]].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return ['n', Math.sin(a) * .56, 1.08, Math.cos(a) * .56, .3, .42, .3, m.gold]; }), [['o', 0, .78, -.68, .18, .18, .1, m.red], ['o', .48, .78, -.48, .16, .16, .16, m.blue], ['o', -.48, .78, -.48, .16, .16, .16, m.blue]]));
+  P('partyhat', 'Party hat', 'head', [['n', 0, 1.2, 0, 1.05, 1.3, 1.05, m.purple], ['o', 0, 1.88, 0, .32, .32, .32, m.yellow], ['o', .3, .95, -.32, .16, .16, .16, m.yellow], ['o', -.18, 1.2, -.28, .16, .16, .16, m.pink], ['t', 0, .62, 0, 1.12, .1, 0, m.yellow, 90]]);
+  P('cap', 'Baseball cap', 'head', [['d', 0, .42, .02, 1.42, .72, 1.42, m.blue], ['b', 0, .47, -.92, 1.05, .08, .62, m.blue, 6], ['o', 0, 1.13, .02, .16, .1, .16, m.white], ['b', 0, .72, -.63, .4, .24, .06, m.white, 28]]);
+  P('santahat', 'Santa hat', 'head', [['t', 0, .6, 0, 1.6, .34, 0, m.white, 90], ['n', .08, 1.2, 0, 1.25, 1.2, 1.25, m.red, 0, 0, -8], ['n', .5, 1.62, 0, .5, .9, .5, m.red, 0, 0, -70], ['o', .95, 1.72, 0, .4, .4, .4, m.white]]);
+  P('headphones', 'Headphones', 'head', [['t', 0, .1, 0, 1.6, .14, 0, m.dark], ['c', .73, 0, 0, .75, .26, .75, m.red, 0, 0, 90], ['c', -.73, 0, 0, .75, .26, .75, m.red, 0, 0, 90], ['c', .87, 0, 0, .5, .06, .5, m.dark, 0, 0, 90], ['c', -.87, 0, 0, .5, .06, .5, m.dark, 0, 0, 90]]);
+  P('shades', 'Sunglasses', 'head', [['b', .31, .14, -.67, .52, .34, .1, m.black], ['b', -.31, .14, -.67, .52, .34, .1, m.black], ['b', 0, .22, -.67, .2, .08, .09, m.black], ['b', .65, .22, -.32, .07, .08, .72, m.black], ['b', -.65, .22, -.32, .07, .08, .72, m.black]]);
+  P('halo', 'Halo', 'head', [['t', 0, 1.15, 0, 1.4, .16, 0, m.yellow, 90]]);
+  P('horns', 'Horns', 'head', [['c', .42, .68, -.1, .32, .3, .32, m.red, 0, 0, -30], ['n', .55, 1.08, -.1, .3, .62, .3, m.red, 0, 0, -12], ['c', -.42, .68, -.1, .32, .3, .32, m.red, 0, 0, 30], ['n', -.55, 1.08, -.1, .3, .62, .3, m.red, 0, 0, 12]]);
+  P('bunny', 'Bunny ears', 'head', [['o', .3, 1.3, 0, .36, 1.4, .22, m.white, 0, 0, -8], ['o', -.3, 1.3, 0, .36, 1.4, .22, m.white, 0, 0, 8], ['o', .3, 1.3, -.07, .2, 1.05, .16, m.pink, 0, 0, -8], ['o', -.3, 1.3, -.07, .2, 1.05, .16, m.pink, 0, 0, 8]]);
+  P('backpack', 'Backpack', 'torso', [['b', 0, 0, .95, 1.5, 1.7, .85, m.blue], ['b', 0, -.3, 1.45, 1.1, .8, .3, '#3a6cc0'], ['b', 0, .8, .95, 1.3, .2, .7, '#3a6cc0'], ['b', .55, .15, -.52, .24, 1.6, .06, m.dark], ['b', -.55, .15, -.52, .24, 1.6, .06, m.dark], ['b', .55, .98, 0, .24, .06, 1.06, m.dark], ['b', -.55, .98, 0, .24, .06, 1.06, m.dark], ['b', 0, -.15, 1.62, .3, .1, .04, m.gold]]);
+  P('cape', 'Cape', 'torso', [['b', 0, .92, .52, 2, .2, .14, m.gold], ['b', 0, -.75, .76, 2.1, 3.3, .1, m.red, -7]]);
+  P('wings', 'Wings', 'torso', [['b', .95, .7, .72, 1.7, .4, .12, m.white, 0, -14, 28], ['b', 1.15, .32, .74, 1.8, .34, .11, m.white, 0, -14, 14], ['b', 1.1, -.02, .74, 1.55, .3, .1, m.white, 0, -14, 0], ['b', .9, -.3, .7, 1.15, .28, .1, m.white, 0, -14, -14], ['b', -.95, .7, .72, 1.7, .4, .12, m.white, 0, 14, -28], ['b', -1.15, .32, .74, 1.8, .34, .11, m.white, 0, 14, -14], ['b', -1.1, -.02, .74, 1.55, .3, .1, m.white, 0, 14, 0], ['b', -.9, -.3, .7, 1.15, .28, .1, m.white, 0, 14, 14]]);
+  P('jetpack', 'Jetpack', 'torso', [['c', .42, .05, .95, .75, 1.6, .75, m.steel], ['c', -.42, .05, .95, .75, 1.6, .75, m.steel], ['d', .42, .85, .95, .75, .4, .75, m.red], ['d', -.42, .85, .95, .75, .4, .75, m.red], ['k', .42, -.95, .95, .6, .4, .6, m.dark], ['k', -.42, -.95, .95, .6, .4, .6, m.dark], ['n', .42, -1.55, .95, .45, .9, .45, m.orange, 180], ['n', -.42, -1.55, .95, .45, .9, .45, m.orange, 180], ['b', 0, .1, .62, .9, .9, .24, m.dark]]);
+  P('scarf', 'Scarf', 'torso', [['t', 0, 1, 0, 1.75, .42, 0, m.red, 90], ['b', .45, .25, -.62, .42, 1.3, .14, m.red, 4], ['b', .45, -.28, -.66, .43, .12, .15, m.white, 4], ['b', .45, 0, -.64, .43, .12, .15, m.white, 4]]);
+
+  C('home');
+  P('chair', 'Chair', 'world', [['b', 0, 1.5, 0, 1.8, .24, 1.8, m.wood], ['b', .74, .75, .74, .22, 1.5, .22, m.wood2], ['b', -.74, .75, .74, .22, 1.5, .22, m.wood2], ['b', .74, .75, -.74, .22, 1.5, .22, m.wood2], ['b', -.74, .75, -.74, .22, 1.5, .22, m.wood2], ['b', 0, 3.1, .78, 1.8, .6, .2, m.wood], ['b', 0, 2.3, .78, 1.8, .3, .18, m.wood], ['b', .76, 2.4, .8, .2, 1.9, .2, m.wood2], ['b', -.76, 2.4, .8, .2, 1.9, .2, m.wood2]]);
+  P('stool', 'Stool', 'world', [['c', 0, 1.9, 0, 1.5, .26, 1.5, m.red], ['c', .45, .9, .45, .16, 1.9, .16, m.iron, 8, 0, -8], ['c', -.45, .9, .45, .16, 1.9, .16, m.iron, 8, 0, 8], ['c', .45, .9, -.45, .16, 1.9, .16, m.iron, -8, 0, -8], ['c', -.45, .9, -.45, .16, 1.9, .16, m.iron, -8, 0, 8], ['t', 0, .75, 0, 1.4, .1, 0, m.iron, 90]]);
+  P('sofa', 'Sofa', 'world', [['b', 0, .75, 0, 5.4, 1, 2.4, m.blue], ['b', 1.18, 1.4, -.15, 2.2, .4, 2, '#6aa0f0'], ['b', -1.18, 1.4, -.15, 2.2, .4, 2, '#6aa0f0'], ['b', 0, 1.9, 1.05, 5.4, 1.9, .6, m.blue], ['b', 2.5, 1.35, 0, .6, 1.5, 2.5, '#3a6cc0'], ['b', -2.5, 1.35, 0, .6, 1.5, 2.5, '#3a6cc0'], ['b', 2.4, .13, -.9, .2, .26, .2, m.dark], ['b', -2.4, .13, -.9, .2, .26, .2, m.dark], ['b', 2.4, .13, .9, .2, .26, .2, m.dark], ['b', -2.4, .13, .9, .2, .26, .2, m.dark]]);
+  P('bed', 'Bed', 'world', [['b', 0, .6, 0, 3.6, .5, 6, m.wood], ['b', 0, 1.1, 0, 3.4, .6, 5.8, m.white], ['b', 0, 1.3, -1.1, 3.5, .5, 3.7, m.blue], ['b', 0, 1.6, 2.1, 2.2, .4, 1, m.white], ['b', 0, 1.5, 3, 3.8, 3, .26, m.wood2], ['b', 0, .95, -3, 3.8, 1.9, .26, m.wood2]]);
+  P('table', 'Table', 'world', [['b', 0, 2.5, 0, 4.6, .24, 2.6, m.wood], ['b', 2, 1.2, 1, .28, 2.4, .28, m.wood2], ['b', -2, 1.2, 1, .28, 2.4, .28, m.wood2], ['b', 2, 1.2, -1, .28, 2.4, .28, m.wood2], ['b', -2, 1.2, -1, .28, 2.4, .28, m.wood2]]);
+  P('desk', 'Computer desk', 'world', [['b', 0, 2.5, 0, 4.6, .2, 2.2, m.wood], ['b', 2.1, 1.2, 0, .24, 2.4, 2, m.wood2], ['b', -1.75, 1.2, 0, 1, 2.4, 2, m.wood2], ['b', -1.75, 1.8, -1.02, .8, .7, .06, m.wood], ['b', -1.75, .9, -1.02, .8, .7, .06, m.wood], ['b', 0, 3.6, .3, 2.2, 1.35, .14, m.black], ['b', 0, 3.6, .37, 2.05, 1.2, .03, '#58a6ff'], ['b', 0, 2.8, .2, .2, .5, .14, m.dark], ['b', 0, 2.63, .2, .9, .06, .5, m.dark], ['b', 0, 2.65, .75, 1.5, .08, .45, m.dark]]);
+  P('lamp', 'Floor lamp', 'world', [['c', 0, .08, 0, 1.3, .16, 1.3, m.dark], ['c', 0, 2.2, 0, .12, 4.2, .12, m.iron], ['k', 0, 4.6, 0, 1.7, 1.1, 1.7, '#fff0c2'], ['o', 0, 4.15, 0, .4, .4, .4, m.yellow]]);
+  P('tv', 'TV', 'world', [['b', 0, .5, 0, 4.2, 1, 1.3, m.wood2], ['b', 0, .5, -.66, 3.8, .7, .04, m.wood], ['b', 0, 1.1, 0, 1.4, .16, .6, m.dark], ['b', 0, 2.5, 0, 4.4, 2.6, .2, m.black], ['b', 0, 2.5, -.1, 4.15, 2.35, .03, '#3f78d8'], ['w', .6, 2, -.13, 2, .9, .02, '#5fc46a', 0, 90], ['c', -1.2, 3.1, -.12, .6, .03, .6, m.yellow, 90]]);
+  P('door', 'Door', 'world', [['b', 0, 2.9, 0, 2.6, 5.6, .24, m.wood], ['b', 1.45, 3, 0, .3, 6, .4, m.white], ['b', -1.45, 3, 0, .3, 6, .4, m.white], ['b', 0, 5.9, 0, 3.2, .3, .4, m.white], ['b', 0, 4.2, -.13, 1.8, 1.9, .06, m.wood2], ['b', 0, 1.6, -.13, 1.8, 2, .06, m.wood2], ['o', 1, 2.8, -.26, .28, .28, .28, m.gold], ['o', 1, 2.8, .26, .28, .28, .28, m.gold]]);
+  P('bookshelf', 'Bookshelf', 'world', [['b', 1.6, 2.6, 0, .2, 5.2, 1.1, m.wood2], ['b', -1.6, 2.6, 0, .2, 5.2, 1.1, m.wood2], ['b', 0, 2.6, .5, 3.2, 5.2, .1, m.brown], ['b', 0, .1, 0, 3.2, .2, 1.1, m.wood], ['b', 0, 1.8, 0, 3.2, .16, 1.05, m.wood], ['b', 0, 3.5, 0, 3.2, .16, 1.05, m.wood], ['b', 0, 5.1, 0, 3.4, .2, 1.15, m.wood], ['b', -1.1, .85, 0, .7, 1.3, .8, m.red], ['b', -.4, .8, 0, .5, 1.2, .8, m.blue], ['b', .3, .9, 0, .7, 1.4, .8, m.green], ['b', -.9, 2.5, 0, 1, 1.2, .8, m.purple], ['b', .2, 2.55, 0, .6, 1.3, .8, m.yellow], ['b', .95, 2.45, 0, .5, 1.1, .8, m.orange], ['b', -.6, 4.2, 0, 1.4, 1.2, .8, m.blue], ['b', .8, 4.15, 0, .8, 1.1, .8, m.red]]);
+  P('toilet', 'Toilet', 'world', [['k', 0, .5, -.1, 1.1, 1, 1.3, m.white], ['c', 0, 1.2, -.25, 1.5, .5, 1.8, m.white], ['t', 0, 1.5, -.25, 1.5, .2, 0, m.grey, 90], ['b', 0, 2, .85, 1.7, 1.6, .7, m.white], ['b', 0, 2.85, .85, 1.8, .14, .8, m.white], ['b', -.55, 2.5, .47, .3, .1, .08, m.iron]]);
+
+  C('out');
+  P('tree', 'Tree', 'world', [['c', 0, 1.8, 0, .9, 3.6, .9, m.wood2], ['o', 0, 5.2, 0, 4.2, 3.4, 4.2, m.leaf], ['o', 1.3, 4.4, .5, 2.6, 2.2, 2.6, '#4fae5b'], ['o', -1.3, 4.5, -.4, 2.7, 2.3, 2.7, '#4fae5b'], ['o', .2, 6.4, -.2, 2.6, 2.1, 2.6, '#5cbd68']]);
+  P('pine', 'Pine tree', 'world', [['c', 0, .8, 0, .7, 1.6, .7, m.wood2], ['n', 0, 2.6, 0, 4, 2.6, 4, '#2f7d46'], ['n', 0, 4.1, 0, 3.2, 2.4, 3.2, '#378c50'], ['n', 0, 5.6, 0, 2.3, 2.2, 2.3, '#419b5a']]);
+  P('bush', 'Bush', 'world', [['o', 0, .8, 0, 2.2, 1.7, 2, m.leaf], ['o', .9, .6, .2, 1.5, 1.2, 1.5, '#4fae5b'], ['o', -.9, .65, -.1, 1.6, 1.3, 1.5, '#4fae5b'], ['o', .3, 1.1, -.85, .2, .2, .2, m.red], ['o', -.5, .9, -.85, .2, .2, .2, m.red], ['o', .9, .8, -.55, .2, .2, .2, m.red]]);
+  P('flower', 'Flower', 'world', [['c', 0, .9, 0, .12, 1.8, .12, m.green], ['o', .25, .7, 0, .6, .12, .3, m.green, 0, 0, 25]].concat([0, 1, 2, 3, 4, 5].map(function (i) { var a = i * Math.PI / 3; return ['o', Math.cos(a) * .36, 1.95 + Math.sin(a) * .36, 0, .44, .44, .16, m.pink]; }), [['o', 0, 1.95, -.05, .42, .42, .26, m.yellow]]));
+  P('rock', 'Rock', 'world', [['o', 0, .7, 0, 2.4, 1.6, 2, m.grey], ['o', .8, .5, .3, 1.4, 1.1, 1.3, m.iron], ['o', -.7, .45, -.3, 1.3, 1, 1.2, '#949daa']]);
+  P('campfire', 'Campfire', 'world', [['c', 0, .22, 0, .36, 2, .36, m.wood2, 90, 30], ['c', 0, .22, 0, .36, 2, .36, m.wood2, 90, -30], ['c', 0, .3, 0, .36, 1.9, .36, m.wood, 90, 90], ['n', 0, 1.2, 0, 1, 1.8, 1, m.orange], ['n', .3, .85, .2, .6, 1.1, .6, m.red], ['n', -.3, .85, -.1, .6, 1.2, .6, m.orange], ['n', 0, .95, -.25, .55, 1.2, .55, m.yellow]].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return ['o', Math.cos(a) * 1.15, .16, Math.sin(a) * 1.15, .5, .36, .5, m.grey]; })));
+  P('fence', 'Fence', 'world', [-1.6, -.8, 0, .8, 1.6].map(function (x) { return ['b', x, 1.15, 0, .5, 2.3, .14, m.white]; }).concat([-1.6, -.8, 0, .8, 1.6].map(function (x) { return ['b', x, 2.3, 0, .35, .35, .138, m.white, 0, 0, 45]; }), [['b', 0, .75, .12, 4, .26, .12, m.white], ['b', 0, 1.7, .12, 4, .26, .12, m.white]]));
+  P('streetlight', 'Street light', 'world', [['c', 0, .2, 0, .8, .4, .8, m.dark], ['c', 0, 4, 0, .26, 8, .26, m.dark], ['b', 0, 7.95, -.9, .2, .2, 1.9, m.dark], ['b', 0, 7.85, -1.8, .6, .26, 1, m.dark], ['b', 0, 7.7, -1.8, .46, .1, .8, m.yellow]]);
+  P('cone', 'Traffic cone', 'world', [['b', 0, .08, 0, 1.5, .16, 1.5, m.orange], ['k', 0, .6, 0, 1.05, .9, 1.05, m.orange], ['k', 0, 1.3, 0, .7, .5, .7, m.white], ['k', 0, 1.75, 0, .48, .45, .48, m.orange]]);
+  P('barrel', 'Barrel', 'world', [['k', 0, 2, 0, 1.75, 1, 1.75, m.wood, 0], ['c', 0, 1.25, 0, 1.75, .6, 1.75, m.wood], ['k', 0, .5, 0, 1.75, 1, 1.75, m.wood, 180], ['c', 0, 1.6, 0, 1.8, .14, 1.8, m.iron], ['c', 0, .92, 0, 1.8, .14, 1.8, m.iron], ['c', 0, 2.44, 0, 1.26, .14, 1.26, m.iron], ['c', 0, .07, 0, 1.26, .14, 1.26, m.iron]]);
+  P('crate', 'Crate', 'world', (function () { var a = [['b', 0, 1, 0, 1.84, 1.84, 1.84, m.wood]]; [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (s) { a.push(['b', s[0] * .88, 1, s[1] * .88, .28, 2, .28, m.wood2], ['b', 0, 1 + s[0] * .88, s[1] * .88, 2, .28, .28, m.wood2], ['b', s[0] * .88, 1 + s[1] * .88, 0, .28, .28, 2, m.wood2]); }); a.push(['b', 0, 1, -.92, .24, 2.2, .1, m.wood2, 0, 0, 45], ['b', 0, 1, .92, .24, 2.2, .1, m.wood2, 0, 0, 45]); return a; })());
+  P('chest', 'Treasure chest', 'world', [['b', 0, .7, 0, 2.6, 1.4, 1.6, m.wood], ['c', 0, 1.4, 0, 1.56, 2.56, 1.56, m.wood, 0, 0, 90], ['b', 1.05, .7, 0, .24, 1.44, 1.66, m.gold], ['b', -1.05, .7, 0, .24, 1.44, 1.66, m.gold], ['c', 1.05, 1.4, 0, 1.64, .24, 1.64, m.gold, 0, 0, 90], ['c', -1.05, 1.4, 0, 1.64, .24, 1.64, m.gold, 0, 0, 90], ['b', 0, 1.4, 0, 2.64, .14, 1.66, m.gold], ['b', 0, 1.3, -.84, .44, .54, .12, m.gold], ['b', 0, 1.24, -.91, .12, .2, .04, m.black]]);
+  P('sign', 'Wooden sign', 'world', [['b', 0, 1.4, .1, .3, 2.8, .24, m.wood2], ['b', 0, 2.5, -.06, 2.8, 1.3, .2, m.wood], ['b', 0, 2.75, -.17, 1.9, .12, .03, m.brown], ['b', 0, 2.45, -.17, 2.1, .12, .03, m.brown], ['b', -.3, 2.15, -.17, 1.4, .12, .03, m.brown]]);
+  P('mailbox', 'Mailbox', 'world', [['b', 0, 1.3, 0, .28, 2.6, .28, m.wood2], ['b', 0, 2.85, 0, 1, .6, 1.8, m.blue], ['c', 0, 3.15, 0, .98, 1.79, .98, m.blue, 90], ['b', .56, 3.3, -.3, .06, .7, .12, m.red], ['b', .56, 3.55, -.45, .06, .24, .4, m.red], ['b', 0, 3, -.92, .5, .08, .04, m.white]]);
+  P('flag', 'Flag', 'world', [['c', 0, .1, 0, .9, .2, .9, m.dark], ['c', 0, 3.4, 0, .16, 6.8, .16, m.steel], ['o', 0, 6.9, 0, .34, .34, .34, m.gold], ['b', -1.4, 5.7, 0, 2.7, 1.8, .08, m.red], ['b', -1.4, 5.7, 0, 2.7, .5, .1, m.white]]);
+  P('tent', 'Tent', 'world', [['b', 1.05, 1.5, 0, .12, 3.7, 4.2, m.orange, 0, 0, 35], ['b', -1.05, 1.5, 0, .12, 3.7, 4.2, m.orange, 0, 0, -35], ['c', 0, 3.02, 0, .2, 4.4, .2, m.wood2, 90], ['b', 0, .05, 0, 4, .1, 4.1, m.dark], ['c', 0, 1.5, -2, .14, 3, .14, m.wood2], ['c', 0, 1.5, 2, .14, 3, .14, m.wood2]]);
+  P('trash', 'Trash can', 'world', [['k', 0, 1.1, 0, 1.5, 2.2, 1.5, m.iron, 180], ['c', 0, 2.26, 0, 1.66, .16, 1.66, m.grey], ['d', 0, 2.32, 0, 1.5, .36, 1.5, m.grey], ['b', 0, 2.75, 0, .5, .12, .16, m.dark], ['c', 0, 1.5, 0, 1.36, .1, 1.36, m.grey]]);
+  P('grave', 'Gravestone', 'world', [['b', 0, .16, 0, 2.2, .32, 1, m.iron], ['b', 0, 1.3, 0, 1.7, 2, .5, m.grey], ['c', 0, 2.3, 0, 1.7, .5, 1.7, m.grey, 90], ['b', 0, 2.1, -.26, .16, .9, .04, m.dark], ['b', 0, 2.25, -.26, .6, .16, .04, m.dark], ['b', 0, 1.3, -.26, 1, .1, .04, m.dark], ['b', 0, 1.05, -.26, .7, .1, .04, m.dark]]);
+
+  C('fun');
+  P('soccer', 'Soccer ball', 'world', [['o', 0, .7, 0, 1.4, 1.4, 1.4, m.white]].concat([[0, 1, 0], [0, -1, 0], [.89, .45, 0], [-.89, -.45, 0], [.28, .45, .85], [-.72, .45, .53], [-.72, .45, -.53], [.28, .45, -.85], [-.28, -.45, -.85], [.72, -.45, -.53], [.72, -.45, .53], [-.28, -.45, .85]].map(function (d) { return ['o', d[0] * .52, .7 + d[1] * .52, d[2] * .52, .43, .43, .43, m.black]; })));
+  P('basketball', 'Basketball', 'world', [['o', 0, .75, 0, 1.5, 1.5, 1.5, m.orange], ['t', 0, .75, 0, 1.53, .06, 0, m.black], ['t', 0, .75, 0, 1.53, .06, 0, m.black, 0, 90], ['t', 0, .75, 0, 1.53, .06, 0, m.black, 90]]);
+  P('beachball', 'Beach ball', 'world', [['o', 0, 1, 0, 2, 2, 2, m.white], ['o', .05, 1, -.05, 1.95, 1.97, 1.95, m.red], ['o', -.05, 1, -.05, 1.95, 1.96, 1.95, m.blue], ['o', 0, 1, .06, 1.95, 1.95, 1.95, m.yellow], ['c', 0, 1.97, 0, .4, .08, .4, m.white], ['c', 0, .03, 0, .4, .06, .4, m.white]]);
+  P('skateboard', 'Skateboard', 'world', [['b', 0, .5, 0, 1, .12, 2.8, m.purple], ['b', 0, .6, -1.6, 1, .12, .7, m.purple, 22], ['b', 0, .6, 1.6, 1, .12, .7, m.purple, -22], ['b', 0, .35, -.95, .7, .16, .24, m.iron], ['b', 0, .35, .95, .7, .16, .24, m.iron], ['c', .42, .2, -.95, .4, .2, .4, m.white, 0, 0, 90], ['c', -.42, .2, -.95, .4, .2, .4, m.white, 0, 0, 90], ['c', .42, .2, .95, .4, .2, .4, m.white, 0, 0, 90], ['c', -.42, .2, .95, .4, .2, .4, m.white, 0, 0, 90]]);
+  P('balloon', 'Balloon', 'hand', [['c', 0, 1, 0, .03, 3, .03, m.white], ['n', 0, 2.55, 0, .26, .24, .26, m.red], ['o', 0, 3.45, 0, 1.6, 1.9, 1.6, m.red], ['o', -.35, 3.85, -.5, .3, .4, .2, m.white, 0, 0, 25]]);
+  P('gift', 'Gift box', 'world', [['b', 0, .8, 0, 1.7, 1.6, 1.7, m.red], ['b', 0, 1.6, 0, 1.86, .36, 1.86, '#c93c3c'], ['b', 0, .9, 0, .34, 1.79, 1.88, m.yellow], ['b', 0, .9, 0, 1.88, 1.78, .34, m.yellow], ['t', .32, 2.02, 0, .66, .16, 0, m.yellow, 0, 0, 25], ['t', -.32, 2.02, 0, .66, .16, 0, m.yellow, 0, 0, -25], ['o', 0, 1.88, 0, .26, .26, .26, m.yellow]]);
+  P('trophy', 'Trophy', 'rest', [['b', 0, .2, 0, 1, .4, 1, m.black], ['c', 0, .6, 0, .24, .5, .24, m.gold], ['k', 0, 1.3, 0, 1.15, 1, 1.15, m.gold, 180], ['c', 0, 1.82, 0, 1.2, .1, 1.2, m.gold], ['t', .62, 1.4, 0, .6, .12, 0, m.gold], ['t', -.62, 1.4, 0, .6, .12, 0, m.gold], ['b', 0, .2, -.51, .6, .16, .03, m.gold]]);
+  P('dice', 'Dice', 'world', (function () { var a = [['b', 0, .6, 0, 1.2, 1.2, 1.2, m.white]], d = function (x, y, z) { a.push(['o', x, .6 + y, z, .22, .22, .22, m.black]); }, q = .3, e = .54; d(0, e, 0); d(q, q, -e); d(-q, -q, -e); d(q, -q, -e); d(-q, q, -e); d(0, 0, -e); d(e, q, q); d(e, 0, 0); d(e, -q, -q); d(-e, q, q); d(-e, -q, -q); d(-e, q, -q); d(-e, -q, q); d(q, q, e); d(-q, -q, e); return a; })());
+  P('dumbbell', 'Dumbbell', 'hand', [['c', 0, 0, 0, .2, 1.6, .2, m.steel], ['c', 0, .85, 0, .95, .32, .95, m.dark], ['c', 0, 1.12, 0, .7, .24, .7, m.black], ['c', 0, -.85, 0, .95, .32, .95, m.dark], ['c', 0, -1.12, 0, .7, .24, .7, m.black]]);
+  P('boombox', 'Boombox', 'world', [['b', 0, .9, 0, 3, 1.6, .8, m.dark], ['c', .92, .85, -.4, 1.1, .1, 1.1, m.grey, 90], ['c', -.92, .85, -.4, 1.1, .1, 1.1, m.grey, 90], ['c', .92, .85, -.45, .5, .1, .5, m.black, 90], ['c', -.92, .85, -.45, .5, .1, .5, m.black, 90], ['b', 0, .7, -.41, .6, .5, .06, m.blue], ['b', 0, 1.4, -.41, 1.2, .16, .06, m.red], ['b', 1.2, 1.9, 0, .16, .5, .2, m.iron], ['b', -1.2, 1.9, 0, .16, .5, .2, m.iron], ['b', 0, 2.15, 0, 2.56, .16, .22, m.iron], ['b', 1.1, .06, 0, .3, .12, .6, m.black], ['b', -1.1, .06, 0, .3, .12, .6, m.black]]);
+  P('snowman', 'Snowman', 'world', [['o', 0, .95, 0, 2.2, 1.9, 2.2, m.white], ['o', 0, 2.4, 0, 1.6, 1.5, 1.6, m.white], ['o', 0, 3.55, 0, 1.15, 1.1, 1.15, m.white], ['n', 0, 3.55, -.75, .16, .5, .16, m.orange, -90], ['o', .22, 3.75, -.5, .13, .13, .13, m.black], ['o', -.22, 3.75, -.5, .13, .13, .13, m.black], ['o', 0, 2.65, -.75, .16, .16, .16, m.black], ['o', 0, 2.3, -.78, .16, .16, .16, m.black], ['c', 0, 4.05, 0, 1.4, .1, 1.4, m.black], ['c', 0, 4.45, 0, .9, .8, .9, m.black], ['c', 1.1, 2.7, 0, .1, 1.1, .1, m.brown, 0, 0, -65], ['c', -1.1, 2.7, 0, .1, 1.1, .1, m.brown, 0, 0, 65], ['t', 0, 3.05, 0, 1.15, .24, 0, m.red, 90]]);
+  P('goal', 'Soccer goal', 'world', [['c', 3, 2, -.8, .2, 4, .2, m.white], ['c', -3, 2, -.8, .2, 4, .2, m.white], ['c', 0, 4, -.8, .2, 6.2, .2, m.white, 0, 0, 90], ['c', 3, 2, .4, .12, 4.6, .12, m.grey, 30], ['c', -3, 2, .4, .12, 4.6, .12, m.grey, 30], ['c', 0, .08, 1.5, .12, 6, .12, m.grey, 0, 0, 90]].concat([-2.4, -1.8, -1.2, -.6, 0, .6, 1.2, 1.8, 2.4].map(function (x) { return ['c', x, 2, .4, .04, 4.6, .04, m.white, 30]; }), [.8, 1.6, 2.4, 3.2].map(function (y) { return ['c', 0, y, 1.55 - y * .577, .04, 6, .04, m.white, 0, 0, 90]; })));
+
+  C('ride');
+  P('car', 'Car', 'world', [['b', 0, 1.15, 0, 3.6, 1.1, 8, m.red], ['b', 0, 2.2, .5, 3.1, 1.2, 4, m.red], ['b', 0, 2.25, .5, 3.16, .8, 3.5, m.glass], ['b', 0, 2.25, .5, 2.7, .8, 4.08, m.glass], ['b', 0, .75, -4, 3.5, .4, .3, m.dark], ['b', 0, .75, 4, 3.5, .4, .3, m.dark], ['b', 1.3, 1.35, -4.02, .6, .36, .1, m.yellow], ['b', -1.3, 1.35, -4.02, .6, .36, .1, m.yellow], ['b', 1.3, 1.35, 4.02, .6, .3, .1, '#ff8080'], ['b', -1.3, 1.35, 4.02, .6, .3, .1, '#ff8080']].concat([[1.7, -2.5], [-1.7, -2.5], [1.7, 2.5], [-1.7, 2.5]].reduce(function (a, p) { a.push(['c', p[0], .75, p[1], 1.5, .55, 1.5, m.black, 0, 0, 90], ['c', p[0], .75, p[1], .75, .6, .75, m.steel, 0, 0, 90]); return a; }, [])));
+  P('motorbike', 'Motorbike', 'world', [['c', 0, .8, -1.8, 1.6, .3, 1.6, m.black, 0, 0, 90], ['c', 0, .8, -1.8, .8, .34, .8, m.steel, 0, 0, 90], ['c', 0, .8, 1.8, 1.6, .36, 1.6, m.black, 0, 0, 90], ['c', 0, .8, 1.8, .8, .4, .8, m.steel, 0, 0, 90], ['b', 0, 1, .1, .55, .9, 1.7, m.dark], ['b', 0, 1.8, -.4, .7, .6, 1.4, m.blue], ['b', 0, 1.85, .9, .6, .26, 1.6, m.black], ['c', .22, 1.55, -1.45, .12, 1.7, .12, m.steel, 25], ['c', -.22, 1.55, -1.45, .12, 1.7, .12, m.steel, 25], ['c', 0, 2.4, -1.05, .12, 1.8, .12, m.dark, 0, 0, 90], ['o', 0, 2, -1.45, .5, .5, .4, m.yellow], ['c', .38, .7, 1.1, .2, 1.9, .2, m.steel, 90]]);
+  P('kart', 'Go-kart', 'world', [['b', 0, .55, 0, 2, .3, 4.2, m.green], ['b', 0, .8, -1.7, 1.5, .5, .9, m.green], ['b', 0, .9, .8, 1.3, .3, 1.1, m.black], ['b', 0, 1.5, 1.4, 1.3, 1.3, .24, m.black, 10], ['c', 0, 1.2, -.7, .1, 1.1, .1, m.dark, 50], ['t', 0, 1.5, -.35, .8, .12, 0, m.black, -40], ['b', 0, .9, 1.95, 1.2, .6, .6, m.iron]].concat([[1.2, -1.4], [-1.2, -1.4], [1.2, 1.5], [-1.2, 1.5]].reduce(function (a, p) { a.push(['c', p[0], .5, p[1], 1, .5, 1, m.black, 0, 0, 90], ['c', p[0], .5, p[1], .5, .54, .5, m.yellow, 0, 0, 90]); return a; }, [])));
+  P('hoverboard', 'Hoverboard', 'world', [['b', 0, .7, 0, 1.3, .2, 3, m.pink], ['c', 0, .7, -1.5, 1.3, .2, 1.3, m.pink], ['c', 0, .7, 1.5, 1.3, .2, 1.3, m.pink], ['b', 0, .81, 0, .8, .05, 1.4, m.black], ['c', 0, .5, -1.1, .9, .24, .9, m.dark], ['c', 0, .5, 1.1, .9, .24, .9, m.dark], ['k', 0, .2, -1.1, .9, .36, .9, m.glass], ['k', 0, .2, 1.1, .9, .36, .9, m.glass]]);
+  P('boat', 'Row boat', 'world', [['b', 0, .2, .2, 2, .24, 4.4, m.wood2], ['b', 1.1, .7, .2, .2, 1, 4.6, m.wood, 0, 0, -12], ['b', -1.1, .7, .2, .2, 1, 4.6, m.wood, 0, 0, 12], ['b', 0, .7, 2.5, 2.4, 1, .2, m.wood], ['b', .56, .7, -2.6, .2, 1, 1.7, m.wood, 0, 42], ['b', -.56, .7, -2.6, .2, 1, 1.7, m.wood, 0, -42], ['b', 0, .8, .8, 2.2, .16, .6, m.wood2], ['b', 0, .8, -.9, 2.2, .16, .6, m.wood2]]);
+  P('rocket', 'Rocket', 'world', [['c', 0, 3.6, 0, 2, 4.6, 2, m.white], ['n', 0, 6.9, 0, 2, 2, 2, m.red], ['c', 0, 4.6, -1, .9, .16, .9, m.iron, 90], ['c', 0, 4.6, -1.06, .66, .12, .66, m.glass, 90], ['c', 0, 1.9, 0, 2.06, .4, 2.06, m.red], ['k', 0, 1, 0, 1.6, .7, 1.6, m.dark], ['w', 0, 1.6, 1.4, .2, 2, 1.2, m.red, 0, 180], ['w', 0, 1.6, -1.4, .2, 2, 1.2, m.red], ['w', 1.4, 1.6, 0, .2, 2, 1.2, m.red, 0, -90], ['w', -1.4, 1.6, 0, .2, 2, 1.2, m.red, 0, 90], ['n', 0, .32, 0, .9, .64, .9, m.orange, 180]]);
+  P('ufo', 'UFO', 'world', [['o', 0, 1.6, 0, 6, 1.1, 6, m.grey], ['d', 0, 1.85, 0, 2.6, 1.5, 2.6, m.glass], ['c', 0, 1.1, 0, 2.4, .3, 2.4, m.dark], ['k', 0, .5, 0, 2.4, 1, 2.4, '#b6ffcf']].concat([0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { var a = i * Math.PI / 4; return ['o', Math.cos(a) * 2.5, 1.62, Math.sin(a) * 2.5, .46, .4, .46, i % 2 ? m.yellow : m.green]; })));
+  return L;
+})();
+var PROPS = {}, PROP_BALL = { p_soccer: 1, p_basketball: 1, p_beachball: 1 };
+PROP_LIST.forEach(function (p) { PROPS[p.shape] = p; EX_SHAPES[p.shape] = 1; SHAPE_NAMES[p.shape] = p.label; });
+
+/* ---- building the shapes ---- */
+/* a block with its edges cut off, so it catches the light like the rig does */
+function propBlock(w, h, d) {
+  var H = [w / 2, h / 2, d / 2], b = Math.min(0.05, Math.min(w, h, d) * 0.22), pos = [];
+  function pt(a, s) { return [0, 1, 2].map(function (i) { return s[i] * (i === a ? H[i] : H[i] - b); }); }
+  function tri(p, q, r) {
+    var u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]];
+    var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    if (n[0] * (p[0] + q[0] + r[0]) + n[1] * (p[1] + q[1] + r[1]) + n[2] * (p[2] + q[2] + r[2]) < 0) { var t = q; q = r; r = t; }
+    pos.push(p[0], p[1], p[2], q[0], q[1], q[2], r[0], r[1], r[2]);
+  }
+  function quad(p, q, r, s) { tri(p, q, r); tri(p, r, s); }
+  var S = [-1, 1], a, i;
+  for (a = 0; a < 3; a++) { var u = (a + 1) % 3, v = (a + 2) % 3; S.forEach(function (sa) {
+    var c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (k) { var s = [0, 0, 0]; s[a] = sa; s[u] = k[0]; s[v] = k[1]; return pt(a, s); });
+    quad(c[0], c[1], c[2], c[3]);
+    S.forEach(function (su) { /* the bevel between this side and the next one */
+      var s1 = [0, 0, 0], s2; s1[a] = sa; s1[u] = su; s1[v] = -1; s2 = s1.slice(); s2[v] = 1;
+      quad(pt(a, s1), pt(a, s2), pt(u, s2), pt(u, s1));
+    });
+  }); }
+  for (i = 0; i < 8; i++) { var s = [i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]; tri(pt(0, s), pt(1, s), pt(2, s)); }
+  var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+}
+function propPiece(q) {
+  var t = q[0], w = q[4], h = q[5], d = q[6], g, flat;
+  if (t === 'b') g = propBlock(w, h, d);
+  else if (t === 't') g = new THREE.TorusGeometry(Math.max(0.01, w / 2 - h / 2), h / 2, 8, 26);
+  else {
+    g = t === 'c' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 18) : t === 'k' ? new THREE.CylinderGeometry(0.36, 0.5, 1, 18) : t === 'n' ? new THREE.CylinderGeometry(0.02, 0.5, 1, 16)
+      : t === 'd' ? new THREE.SphereGeometry(0.5, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2) : t === 'w' ? wedgeGeo() : new THREE.SphereGeometry(0.5, 16, 11);
+    if (t === 'd') g.scale(1, 2, 1);
+    g.scale(w, h, d);
+  }
+  flat = g.index ? g.toNonIndexed() : g; if (flat !== g) g.dispose();
+  flat.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(q[1], q[2], q[3]), quatFromDeg([q[8] || 0, q[9] || 0, q[10] || 0]), new THREE.Vector3(1, 1, 1)));
+  return flat;
+}
+/* all pieces in one mesh with a color per corner. The mesh fills a 1 x 1 x 1 box, so a part's size works as for every other shape. */
+function propBuild(p) {
+  if (p.geo) return p;
+  var pos = [], nor = [], col = [], c = new THREE.Color();
+  p.parts.forEach(function (q) {
+    var g = propPiece(q), a = g.attributes.position, n = g.attributes.normal, i; c.set(q[7]);
+    for (i = 0; i < a.count; i++) { pos.push(a.getX(i), a.getY(i), a.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); col.push(c.r, c.g, c.b); }
+    g.dispose();
+  });
+  var g2 = new THREE.BufferGeometry();
+  g2.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g2.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g2.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g2.computeBoundingBox(); var bb = g2.boundingBox, s = bb.getSize(new THREE.Vector3()), m = bb.getCenter(new THREE.Vector3());
+  p.mid = [m.x, m.y, m.z]; p.low = bb.min.y; p.high = bb.max.y;
+  p.size = [clampSize(s.x), clampSize(s.y), clampSize(s.z)];
+  g2.translate(-m.x, -m.y, -m.z); g2.scale(1 / s.x, 1 / s.y, 1 / s.z); g2.computeBoundingSphere();
+  p.geo = g2; return p;
+}
+
+/* ---- adding one ---- */
+/* which rig gets it: the one you have selected, otherwise the first */
+function propBody(go) {
+  var x = exOf(sel), rid = x ? ownerRig(x) : null, nm = x ? x.name : sel, id = null, left = /^Left/.test(nm);
+  if (rid) {
+    var by = {}; rigParts(rid).forEach(function (r) { by[r.name] = r.id; });
+    if (go === 'head') id = by.Head; else if (go === 'torso') id = by.UpperTorso || by.Torso;
+    else id = left ? (by.LeftHand || by['Left Arm']) : (by.RightHand || by['Right Arm']);
+  }
+  if (!id) { rid = null; id = go === 'head' ? 'Head' : go === 'torso' ? 'Torso' : (sel === 'Left Arm' ? 'Left Arm' : 'Right Arm'); }
+  var e = exOf(id), size = e ? e.rest.s : PART[id].size, c = e ? e.off : [0, 0, 0];
+  return { id: id, left: /^Left/.test(e ? e.name : id), size: size, c: c };
+}
+function propPlace(p) {
+  propBuild(p);
+  var go = p.go, m = p.mid, g = p.g;
+  if (go === 'world') { /* in a row next to the rig, each clear of the last one */
+    var row = 0, edge, near = function (x) { if (x.attach === 'World' && Math.abs(x.rest.p[2] - row * 10) < 5) edge = Math.min(edge, x.rest.p[0] - x.rest.s[0] / 2); };
+    for (;; row++) { edge = row ? 4 : -1.6; exList('part').forEach(near); if (edge > -26 || row > 30) break; } /* a full row starts another one behind it */
+    return { attach: 'World', r: [0, 0, 0], p: [edge - 0.7 - p.size[0] / 2, m[1] - p.low, row * 10] };
+  }
+  var B = propBody(go), c = B.c;
+  if (go === 'head' || go === 'torso') return { attach: B.id, r: [0, 0, 0], p: [c[0] + m[0], c[1] + m[1], c[2] + m[2]] };
+  if (go === 'side') { var s = B.left ? -1 : 1; return { attach: B.id, r: [0, -90 * s, 0], p: [c[0] + s * (B.size[0] / 2 + 0.16), c[1] - 0.2, c[2]] }; }
+  var hy = c[1] + (B.size[1] > 1 ? 0.3 - B.size[1] / 2 : 0), hz = B.size[2] / 2;
+  if (go === 'hang') return { attach: B.id, r: [0, 0, 0], p: [c[0], c[1] - B.size[1] / 2 + 0.05 - (p.high - m[1]), c[2]] };
+  /* gripped: what points up on the prop points forward when the arm hangs down, and up when the arm reaches forward */
+  if (go === 'rest') return { attach: B.id, r: [-90, 0, 0], p: [c[0], hy, c[2] - hz - (m[1] - p.low)] };
+  return { attach: B.id, r: [-90, 0, 0], p: [c[0] + m[0] - g[0], hy + m[2] - g[2], c[2] - (m[1] - g[1])] };
+}
+function addProp(key) {
+  var p = PROPS['p_' + key]; if (!p) return null;
+  if (exList('part').length + exList('fx').length >= 80) { toast('One animation holds up to 80 added parts and effects.'); return null; }
+  if (playing) pause(); roundCur(); var at = propPlace(p); pushHist();
+  if (!proj.extras) proj.extras = [];
+  var id = nextExId(), rest = { r: at.r, p: at.p.map(function (v) { return Math.round(v * 1000) / 1000; }), s: p.size.slice(), a: 0 };
+  var x = { id: id, name: uniqueExName(p.label), kind: 'part', shape: p.shape, color: '#ffffff', mat: 'plastic', attach: at.attach, rest: rest };
+  proj.extras.push(x); proj.tracks[id] = [mkKey(0, rest.r, rest.p, 'linear', rest.s, 0)];
+  selKeys.clear(); selEvent = null; clearScratch(); collapsed.parts = false;
+  syncExtras(); buildTracks(); selectPart(id); applyPose(); needTL = true; markDirty();
+  toast('Added ' + x.name + (at.attach === 'World' ? '. Press T for the gizmo to move or turn it.' : '. It follows ' + attachLabel(at.attach) + (/^(cape|scarf|bunny|wings|flag)$/.test(key) ? '. Try some JIGGLE on it.' : '.')));
+  return x;
+}
+/* swapping one prop for another keeps how much you had resized it */
+function propSwap(x, to) {
+  var a = propBuild(PROPS[x.shape]).size, b = propBuild(PROPS[to]).size, f = function (s) { return [0, 1, 2].map(function (i) { return clampSize(s[i] / a[i] * b[i]); }); };
+  x.shape = to; x.rest.s = f(x.rest.s); (proj.tracks[x.id] || []).forEach(function (k) { if (k.s) k.s = f(k.s); });
+}
+
+/* ---- the little pictures ---- */
+var propShot = null, propQ = [], propBusy = false, PT = { w: 132, h: 100 };
+function propStage() {
+  if (propShot) return propShot;
+  var sc = new THREE.Scene(), hemi = new THREE.HemisphereLight(0xffffff, 0x9a94b8, 0.74), key = new THREE.DirectionalLight(0xffffff, 0.6), turn = new THREE.Group(), tilt = new THREE.Group();
+  sc.add(hemi); sc.add(key); tilt.add(turn); sc.add(tilt);
+  var mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0, side: THREE.DoubleSide })); turn.add(mesh);
+  var cv = document.createElement('canvas'); cv.width = PT.w * 2; cv.height = PT.h * 2;
+  propShot = { sc: sc, key: key, mesh: mesh, turn: turn, tilt: tilt, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200), rt: new THREE.WebGLRenderTarget(PT.w * 2, PT.h * 2), cv: cv, buf: new Uint8Array(PT.w * PT.h * 16) };
+  return propShot;
+}
+function propPicture(p) {
+  if (p.pic || !renderer) return p.pic;
+  propBuild(p);
+  var S = propStage(), s = p.size, long = p.go === 'hand' && s[1] > 1.6 * Math.max(s[0], s[2]), W = PT.w * 2, H = PT.h * 2;
+  S.mesh.geometry = p.geo; S.mesh.scale.set(s[0], s[1], s[2]);
+  S.turn.rotation.set(0, p.go === 'hand' || p.go === 'hang' ? 1.15 : /^(phone|desk)$/.test(p.key) ? Math.PI : 0, 0); S.tilt.rotation.set(0, 0, long ? -0.85 : 0);
+  S.cam.position.set(p.go === 'torso' && p.mid[2] > 0.3 ? 28 : -28, 20, p.go === 'torso' && p.mid[2] > 0.3 ? 44 : -44); S.cam.lookAt(0, 0, 0); S.key.position.copy(S.cam.position); S.key.position.y += 34; S.key.position.x *= 1.6; S.sc.updateMatrixWorld(true); S.cam.updateMatrixWorld(true);
+  var inv = new THREE.Matrix4().copy(S.cam.matrixWorld).invert(), x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, a = p.geo.attributes.position, v = new THREE.Vector3(), i;
+  for (i = 0; i < a.count; i += 2) { v.set(a.getX(i), a.getY(i), a.getZ(i)).applyMatrix4(S.mesh.matrixWorld).applyMatrix4(inv); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); }
+  var hw = Math.max((x1 - x0) / 2, (y1 - y0) / 2 * W / H) * 1.1, hh = hw * H / W, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  S.cam.left = cx - hw; S.cam.right = cx + hw; S.cam.top = cy + hh; S.cam.bottom = cy - hh; S.cam.updateProjectionMatrix();
+  var oldT = renderer.getRenderTarget(), oldC = renderer.getClearColor(new THREE.Color()), oldA = renderer.getClearAlpha(), oldS = renderer.shadowMap.enabled;
+  try {
+    renderer.shadowMap.enabled = false; renderer.setRenderTarget(S.rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(S.sc, S.cam);
+    renderer.readRenderTargetPixels(S.rt, 0, 0, W, H, S.buf);
+  } finally { renderer.setRenderTarget(oldT); renderer.setClearColor(oldC, oldA); renderer.shadowMap.enabled = oldS; needsRender = true; }
+  var q = S.cv.getContext('2d'), im = q.createImageData(W, H), y;
+  for (y = 0; y < H; y++) im.data.set(S.buf.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+  q.putImageData(im, 0, 0);
+  var out = document.createElement('canvas'), o = out.getContext('2d'); out.width = PT.w; out.height = PT.h; o.imageSmoothingQuality = 'high'; o.drawImage(S.cv, 0, 0, PT.w, PT.h);
+  p.pic = out; return out;
+}
+/* a few pictures at a time, so opening the menu never freezes the editor */
+function propPump() {
+  if (propBusy) return; propBusy = true;
+  (function step() {
+    var t = performance.now(), job;
+    while (performance.now() - t < 12 && (job = propQ.shift())) { if (!job.cv.isConnected) continue; try { var pic = propPicture(job.p); if (pic) job.cv.getContext('2d').drawImage(pic, 0, 0); } catch (err) { if (window.console) console.error('prop picture', job.p.key, err); } }
+    if (propQ.length) setTimeout(step, 16); else propBusy = false;
+  })();
+}
+
+/* ---- the menu ---- */
+var propCat = 'all', propFind = '';
+function propsPop(box) {
+  box.classList.add('pprops'); popTitle(box, 'ADD A PROP');
+  var s = document.createElement('input'), tabs = mk('div', 'ptabs'), list = mk('div', 'plist');
+  s.type = 'text'; s.id = 'propFind'; s.placeholder = 'Search ' + PROP_LIST.length + ' props'; s.maxLength = 30; s.value = propFind; s.autocomplete = 'off'; s.setAttribute('aria-label', 'Search props');
+  box.appendChild(s); box.appendChild(tabs); box.appendChild(list);
+  function card(p) {
+    var b = mk('button', 'pcard'), cv = document.createElement('canvas'); b.type = 'button'; b.id = 'prop-' + p.key; b.title = 'Add: ' + p.label; cv.width = PT.w; cv.height = PT.h;
+    b.appendChild(cv); b.appendChild(mk('span', null, p.label)); b.addEventListener('click', function () { closePop(); addProp(p.key); });
+    if (p.pic) cv.getContext('2d').drawImage(p.pic, 0, 0); else propQ.push({ p: p, cv: cv });
+    return b;
+  }
+  function fill() {
+    propQ.length = 0; list.textContent = ''; tabs.textContent = ''; var q = propFind.trim().toLowerCase(), n = 0;
+    [['all', 'All']].concat(PROP_CATS).forEach(function (c) {
+      var b = mk('button', c[0] === propCat ? 'on' : '', c[1]); b.type = 'button'; b.dataset.cat = c[0]; b.setAttribute('aria-pressed', c[0] === propCat ? 'true' : 'false');
+      b.addEventListener('click', function () { propCat = c[0]; fill(); list.scrollTop = 0; }); tabs.appendChild(b);
+    });
+    PROP_CATS.forEach(function (c) {
+      if (propCat !== 'all' && propCat !== c[0]) return;
+      var ps = PROP_LIST.filter(function (p) { return p.cat === c[0] && (!q || (p.label + ' ' + c[1]).toLowerCase().indexOf(q) >= 0); }); if (!ps.length) return;
+      list.appendChild(mk('div', 'eh', c[1])); var g = mk('div', 'pgrid'); ps.forEach(function (p) { g.appendChild(card(p)); n++; }); list.appendChild(g);
+    });
+    if (!n) list.appendChild(mk('div', 'note', propCat === 'all' ? 'No prop matches that. For your own shapes, use the plain parts below.' : 'No match in this group. Try All.'));
+    propPump();
+  }
+  s.addEventListener('input', function () { propFind = s.value; fill(); });
+  s.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closePop(); } });
+  var foot = mk('div', 'pfoot'); foot.appendChild(mk('span', 'note', 'Things you hold or wear go on the rig you have selected.'));
+  var pb = mk('button', 'pb', 'PLAIN PARTS'); pb.type = 'button'; pb.title = 'Block, ball, cylinder or wedge'; pb.addEventListener('click', function (e) { e.stopPropagation(); closePop(); openAdd('part'); }); foot.appendChild(pb); box.appendChild(foot);
+  fill();
+}
+function openProps() { togglePop('props', $('#propsbtn'), propsPop); }
+$('#propsbtn').addEventListener('click', function (e) { e.stopPropagation(); openProps(); });
+
+
 /* ---------- main loop ---------- */
 function frameLoop(now) {
   requestAnimationFrame(frameLoop); /* ask for the next frame first, so one bad frame never stops the loop */
