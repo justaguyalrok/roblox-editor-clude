@@ -415,7 +415,35 @@ canvas.spread{cursor:ew-resize}
 .hempty{grid-column:1 / -1;padding:36px 12px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6;border:1px dashed var(--line);border-radius:12px}
 
 /* watching someone else's animation: the editor steps aside and only the playback bar stays */
-body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp,body.watching #propsbtn,body.watching #lookbtn{display:none!important}
+body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp,body.watching #propsbtn,body.watching #lookbtn,body.watching #camp,body.watching #camchip{display:none!important}
+/* the camera panel */
+#camp{left:8px;top:56px;z-index:30;width:min(276px,calc(100% - 16px));overflow:auto;padding:0;scrollbar-width:thin;scrollbar-color:#5b496d #241c36}
+#camp[hidden],#camp [hidden]{display:none!important}
+#camp .mph{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+#camp .mph b{font-family:var(--font-head);font-size:13px;letter-spacing:.04em}
+#camp .mps{flex:1;text-align:right;color:var(--dim);font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+#camp .mph button{width:22px;height:22px;padding:0;background:transparent;border-color:transparent}
+#camp .cbody{display:flex;flex-direction:column;gap:7px;padding:9px 10px}
+#camp .cbody.in{padding:0}
+#camp .mpn{margin:0;color:var(--dim);font-size:10.5px;line-height:1.5}
+#camp .mpl{color:var(--dim);font-size:9.5px;letter-spacing:.06em;font-weight:600;margin-top:1px}
+#camp .crow{display:flex;gap:5px}
+#camp .crow button,#camp .cbody.in button{flex:1 1 0;min-width:0;height:28px;min-height:28px;padding:0 4px;font-size:10px;letter-spacing:.03em;font-weight:600;white-space:nowrap}
+#camp button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#camp .cgo{background:linear-gradient(#d6ccf0,#b5a7dd);border-color:#e6dff8;color:#241a3a}
+#camp .cgo:hover{background:linear-gradient(#e6def8,#c6b9ea)}
+#camp .cdel{color:#e2b1bb;border-color:#5d3a48}
+#camp .prow.two{grid-template-columns:58px minmax(0,1fr)}
+#camp select{width:100%;min-width:0;height:26px}
+#camchip{left:138px;top:58px;z-index:5;display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 6px 0 13px;border-radius:17px;background:rgba(27,21,39,.94);border-color:#8b78bd;color:#f1ecfb;font-size:10.5px;letter-spacing:.03em;max-width:calc(100% - 150px);white-space:nowrap}
+#camchip[hidden]{display:none}
+#camchip i{width:9px;height:9px;border-radius:50%;background:#ff5d5d;flex:none}
+#camchip span{overflow:hidden;text-overflow:ellipsis}
+#camchip b{padding:4px 10px;border-radius:12px;background:#4a3d70;font-size:10px;letter-spacing:.06em}
+body.camview #hint,#camp:not([hidden]) ~ #camchip{display:none!important}
+.ppanel[hidden]{display:none}
+.row .ic.k-cam{color:#c9b8ff}
+@media (max-width:819px){ #camchip{left:54px;top:106px;max-width:calc(100% - 62px)} }
 #lookbtn{left:8px;top:96px;height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 13px 0 11px;border-radius:18px;background:rgba(27,21,39,.94);border-color:#54466a;color:#e9e4f6;font-size:10.5px;font-weight:600;letter-spacing:.07em;z-index:4}
 #lookbtn:hover{background:#352b52}
 #lookbtn.open{background:#4a3d66;border-color:#8b78bd}
@@ -460,8 +488,10 @@ body.watching #dock,body.watching #transport,body.watching #inspector,body.watch
 #pop .pcard span{font-size:10px;letter-spacing:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pop .pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 /* one more tab in the menu bar: everything sits a little closer so it stays on one row */
-.menubar .tab{padding:0 9px}
-.menubar .m{padding:0 7px;letter-spacing:.06em}
+.menubar{gap:4px}
+.menubar .tab{padding:0 7px;letter-spacing:.03em}
+.menubar .m{padding:0 6px;letter-spacing:.02em}
+@media (min-width:761px) and (max-width:1060px){ .menubar .tab{padding:0 6px;letter-spacing:0} .menubar .m{padding:0 5px;letter-spacing:0} }
 #hubBoard .hbgo{justify-content:flex-start;height:auto;min-height:38px;line-height:1.35}
 .hh input[type=text]{flex:1 1 90px}
 #watchbar{position:fixed;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:30;max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:7px;padding:9px 11px;background:rgba(27,21,39,.95);border:1px solid #54466a;border-radius:14px;box-shadow:0 12px 34px rgba(8,4,20,.55)}
@@ -479,7 +509,7 @@ body.watching #dock,body.watching #transport,body.watching #inspector,body.watch
 #watchbar #wScrub{flex:1 1 120px;min-width:0;height:22px;margin:0}
 #watchbar #wTime{flex:none;color:#cfc6e6;font-size:10.5px;white-space:nowrap}
 #watchbar #wSpeed{height:28px;flex:none}
-#watchbar #wLoop.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#watchbar #wCam.on,#watchbar #wLoop.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:520px){ #watchbar .wctl{flex-wrap:wrap} #watchbar #wScrub{flex:1 1 100%;order:5} #watchbar #wTime{margin-left:auto} }
 
 /* the 3D view: the HUB is a place, so the page steps aside and the baseplate shows through. Only the bar, the details and the hint take clicks. */
@@ -627,6 +657,8 @@ canvas.spread{cursor:ew-resize}
   <button id="mapsbtn" class="panel" type="button" aria-haspopup="dialog"><span class="mi" data-ic="map"></span><span class="ml">MAPS</span></button>
   <button id="propsbtn" class="panel" type="button" aria-haspopup="dialog" title="Props: swords, hats, food, furniture, cars and more (O)"><span class="mi" data-ic="cube"></span><span>PROPS</span></button>
   <button id="lookbtn" class="panel" type="button" aria-haspopup="dialog" title="Faces and skins, with keyframes (C)"><span class="mi" data-ic="smile"></span><span>FACE &amp; SKIN</span></button>
+  <div id="camp" class="panel" hidden role="dialog" aria-label="Camera"></div>
+  <button id="camchip" class="panel" type="button" hidden title="Go back to your own view (Y)"><i></i><span>CAMERA VIEW &middot; drag to orbit, right-drag to look, WASD to fly</span><b>EXIT</b></button>
   <div id="mp" class="panel" hidden role="dialog" aria-label="Multiplayer">
     <div class="mph"><b>MULTIPLAYER</b><span class="mps" id="mpstat"></span><button id="mpx" class="icon" type="button" title="Close" aria-label="Close">&times;</button></div>
     <div class="mpb">
@@ -688,6 +720,7 @@ canvas.spread{cursor:ew-resize}
       <span class="tab" id="tabTL" title="Double-click to collapse or expand the timeline">TIMELINE</span>
       <button class="tab mptab" id="tabMP" type="button" title="Animate together with other people, live">MULTIPLAYER</button>
       <button class="tab hubtab" id="tabHub" type="button" aria-haspopup="dialog" title="HUB: post your animations and watch the ones other people shared (H)">HUB</button>
+      <button class="tab hubtab" id="tabCam" type="button" title="Camera: film the animation, with its own keyframes">CAMERA</button>
       <span class="vsep"></span>
       <button class="m" data-menu="FILE">FILE</button>
       <button class="m" data-menu="ITEM">ITEM</button>
@@ -823,6 +856,7 @@ canvas.spread{cursor:ew-resize}
     <span id="wTime">00:00.000</span>
     <select id="wSpeed" aria-label="Playback speed"><option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
     <button id="wLoop" type="button" aria-pressed="false" title="Loop (L)">LOOP</button>
+    <button id="wCam" type="button" title="See it through the camera, or look around yourself" hidden>CAMERA</button>
   </div>
 </div>
 
@@ -2417,7 +2451,7 @@ function applyPoseBody() {
     }
     P.g.quaternion.copy(_lq); P.g.position.copy(_lp);
   });
-  applyExtras(); applyLooks();
+  applyExtras(); applyLooks(); camShow();
 }
 /* the P / W switch next to a track. Keys are converted so nothing jumps at the keyed frames. */
 function setWorld(id, on) {
@@ -2502,7 +2536,7 @@ var FX_KINDS = [
 
 function exOf(id) { var a = proj.extras; if (a) for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 function isExtra(id) { return !!exOf(id); }
-function exList(kind) { return (proj.extras || []).filter(function (x) { return !kind || x.kind === kind; }); }
+function exList(kind) { return (proj.extras || []).filter(function (x) { return !kind || (x.kind === kind && x.shape !== 'cam'); }); } /* the camera is a part, but not a prop */
 function TIDS() { var a = ORDER.slice(); (proj.extras || []).forEach(function (x) { a.push(x.id); }); return a; }
 function clampSize(v) { v = Number(v); if (!isFinite(v)) v = 1; return Math.max(0.05, Math.min(60, Math.round(v * 1000) / 1000)); }
 function clamp01(v) { v = Number(v); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 0; }
@@ -2557,6 +2591,7 @@ function slashGeo() {
 function geoFor(shape) {
   if (GEO[shape]) return GEO[shape];
   if (PROPS[shape]) return GEO[shape] = propBuild(PROPS[shape]).geo;
+  if (shape === 'cam') return GEO[shape] = camModel().geo;
   var g;
   if (shape === 'ball') g = new THREE.SphereGeometry(0.5, 32, 20);
   else if (shape === 'cyl') g = new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
@@ -2568,7 +2603,7 @@ function geoFor(shape) {
   else g = new THREE.BoxGeometry(1, 1, 1);
   GEO[shape] = g; return g;
 }
-function exMaterial(x) { var m = exMaterial0(x); if (PROPS[x.shape]) { m.vertexColors = true; m.side = THREE.DoubleSide; } return m; }
+function exMaterial(x) { var m = exMaterial0(x); if (PROPS[x.shape] || x.shape === 'cam') { m.vertexColors = true; m.side = THREE.DoubleSide; } return m; }
 function exMaterial0(x) {
   var col = new THREE.Color(x.color);
   if (x.mat === 'neon') return new THREE.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
@@ -2725,6 +2760,7 @@ function addExtra(kind, key) {
 function duplicateExtra(id) {
   var x = exOf(id); if (!x) return;
   if (x.kind === 'rig') { duplicateRig(x.rig); return; }
+  if (x.shape === 'cam') { toast('There is one camera. Give it more keys to make more shots, and use CUT to jump between them.'); return; }
   if (playing) pause(); pushHist();
   var nid = nextExId(), c = JSON.parse(JSON.stringify(x)), d = x.attach === 'World' ? [-1.5, 0, 0] : [0.6, 0, 0];
   c.id = nid; c.name = uniqueExName(x.name);
@@ -3068,6 +3104,7 @@ function buildLuau() {
   bodySizeNotes(null).forEach(function (t) { L.push(t); });
   evLuauNotes().forEach(function (t) { L.push(t); });
   lookLuauNotes('main').forEach(function (t) { L.push(t); });
+  if (camX()) L.push('-- The camera is not part of a Roblox animation. Its own script is under CAMERA > ROBLOX SCRIPT.');
   L.push('local C0 = {');
   L.push('  ["HumanoidRootPart"] = CFrame.new(),');
   L.push('  ["Torso"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
@@ -3293,10 +3330,10 @@ function refreshInspector() {
   var xx = exOf(sel);
   $('#selname').textContent = (xx ? attachLabel(sel) : sel).toUpperCase() + (multi.size > 1 ? '  +' + (multi.size - 1) : '');
   var isRoot = true;
-  $('#sec-pos').hidden = false; var xr = !!xx && xx.kind === 'rig'; $('#sec-size').hidden = !canScale(sel); $('#sec-size').textContent = xx ? 'SIZE (STUDS)' : 'SIZE (× NORMAL)'; $('#sec-alpha').hidden = !xx;
+  $('#sec-pos').hidden = false; var xr = !!xx && xx.kind === 'rig'; $('#sec-size').hidden = !canScale(sel); $('#sec-size').textContent = xx ? xx.shape === 'cam' ? 'ZOOM (× NORMAL)' : 'SIZE (STUDS)' : 'SIZE (× NORMAL)'; $('#sec-alpha').hidden = !xx || xx.shape === 'cam';
   var v = poseAtCursor(sel, true);
   rows.forEach(function (o) {
-    o.row.hidden = (o.group === 'pos' && !isRoot) || (o.group === 'size' && !canScale(sel)) || (o.group === 'alpha' && !xx);
+    o.row.hidden = (o.group === 'pos' && !isRoot) || (o.group === 'size' && !canScale(sel)) || (o.group === 'alpha' && (!xx || xx.shape === 'cam')) || (o.group === 'size' && o.idx > 0 && !!xx && xx.shape === 'cam');
     var val = o.group === 'rot' ? v.r[o.idx] : o.group === 'pos' ? v.p[o.idx] - (xr ? xx.rest.p[o.idx] : 0) : o.group === 'size' ? (v.s ? v.s[o.idx] : (xx ? 0 : 1)) : (v.a || 0);
     val = Math.round(val * 100) / 100;
     if (o.group === 'pos') { var lim = xx ? 40 : 12; if (o.r.max !== String(lim)) { o.r.min = -lim; o.r.max = lim; o.n.min = -lim; o.n.max = lim; } }
@@ -3703,7 +3740,7 @@ function buildGroupRow(r, rw) {
   var cb = enableBox('g-' + key, 'Show every ' + (fx ? 'effect' : 'prop') + ' in the viewport'); cb.classList.add('gck'); r.appendChild(cb);
 }
 function buildExtraRow(r, rw) {
-  var x = exOf(rw.id), id = x.id;
+  var x = exOf(rw.id), id = x.id; if (x.shape === 'cam') { buildCamRow(r, x); return; }
   r.dataset.id = id; r.classList.add('l2'); r.classList.add('xrow');
   spacer(r); spacer(r, 's16'); spacer(r, 's18');
   if (x.kind === 'rig') {
@@ -3800,7 +3837,7 @@ function refreshExtraPanel() {
     fillSelect(XUI.at, exAttachOptions(x).map(function (t) { return [t, t === 'World' ? 'World (stays put)' : attachLabel(t)]; }));
   }
   var ae = document.activeElement, rg = x.kind === 'rig';
-  ['SHAPE', 'LOOK', 'FOLLOWS'].forEach(function (k) { XUI.rows[k].hidden = rg; });
+  ['SHAPE', 'LOOK', 'FOLLOWS'].forEach(function (k) { XUI.rows[k].hidden = rg || (x.shape === 'cam' && k !== 'FOLLOWS'); }); XUI.d1.hidden = x.shape === 'cam'; if (XUI.rows.COLOR) XUI.rows.COLOR.hidden = x.shape === 'cam';
   XUI.rows.RIG.hidden = !rg; XUI.nm.disabled = rg; XUI.d1.textContent = rg ? 'DUPLICATE RIG' : 'DUPLICATE'; XUI.d2.textContent = rg ? 'DELETE RIG' : 'DELETE';
   if (rg && ae !== XUI.rn) XUI.rn.value = rigRoot(x.rig).rigName;
   if (ae !== XUI.nm) XUI.nm.value = x.name;
@@ -3842,7 +3879,7 @@ function exLuauChain(x) {
   }
   return parents;
 }
-function ownedExtras(owner) { return (proj.extras || []).filter(function (x) { return x.kind !== 'rig' && (ownerRig(x) || null) === (owner || null); }); }
+function ownedExtras(owner) { return (proj.extras || []).filter(function (x) { return x.kind !== 'rig' && x.shape !== 'cam' && (ownerRig(x) || null) === (owner || null); }); }
 function exLuauNotes(owner) {
   var l = ownedExtras(owner), out = [];
   if (!l.length) return out;
@@ -3926,7 +3963,7 @@ var ROWS_Y0 = 52, ROW_H = 26, collapsed = { rig: false, Torso: false }, evShow =
 function rowsDef() {
   var rs = [{ t: 'rig' }];
   if (collapsed.rig) return rs;
-  rs.push({ t: 'events' }); krowPush(rs, 'main'); rs.push({ t: 'part', id: 'Torso', depth: 1 });
+  rs.push({ t: 'events' }); var cmx = camX(); if (cmx) rs.push({ t: 'part', id: cmx.id, depth: 1 }); krowPush(rs, 'main'); rs.push({ t: 'part', id: 'Torso', depth: 1 });
   if (!collapsed.Torso) ORDER.slice(1).forEach(function (id) { rs.push({ t: 'part', id: id, depth: 2 }); });
   rigIds().forEach(function (rid) {
     var key = 'rig:' + rid; rs.push({ t: 'group', key: key, rig: rid, depth: 1 });
@@ -4021,12 +4058,12 @@ $('#frame').addEventListener('change', function () { var v = Math.round(Number(t
 
 function play() {
   if (playing) return;
-  var R = rangeBounds(); clearScratch(); holdLeft = 0;
+  var R = rangeBounds(); clearScratch(); holdLeft = 0; $('#camchip').hidden = true;
   if (cur >= R.b || cur < R.a) setCur(R.a);
   playing = true; lastT = performance.now(); $('#bPlay').innerHTML = IC.pause; $('#bPlay').classList.add('on');
   if (watching) watchSync();
 }
-function pause() { playing = false; holdLeft = 0; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
+function pause() { playing = false; camChip(); holdLeft = 0; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
 function togglePlay() { playing ? pause() : play(); }
 function allKeyTimes() { var s = {}; krowTimes(s); TIDS().forEach(function (id) { proj.tracks[id].forEach(function (k) { s[k.t] = true; }); }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
 function stepKey(dir) {
@@ -4116,11 +4153,13 @@ function unlockMouse() { try { if (document.pointerLockElement === gl && documen
 gl.addEventListener('pointerdown', function (e) {
   gl.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pointers.size === 2) { var a = Array.from(pointers.values()); pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); drag = { mode: 'pinch' }; return; }
+  if (watching && camWas) { camWatch = false; camFrame(); watchSync(); } /* looking around yourself lets go of the camera */
   if (watching) { /* watching: left-drag turns the camera round, nothing can be picked or changed */
     var wm = e.button === 2 ? (e.shiftKey ? 'pan' : 'look') : e.button === 1 ? 'pan' : 'orbit';
     lookHeld = (wm === 'look'); if (wm !== 'orbit' && e.pointerType !== 'touch') lockMouse(); if (e.button === 1) e.preventDefault();
     drag = { x: e.clientX, y: e.clientY, mode: wm, part: null, canClick: false, moved: false }; return;
   }
+  if (camWas && !watching && e.button === 0) { camPivot(); drag = { x: e.clientX, y: e.clientY, mode: e.shiftKey ? 'pan' : 'orbit', part: null, canClick: false, moved: false, camPick: true }; return; } /* in the camera's view a drag moves the camera; a click still picks a part */
   var gh = e.button === 0 ? pickGizmo(e) : null;
   if (gh) {
     drag = { x: e.clientX, y: e.clientY, mode: gh.type === 'rot' ? 'grot' : gh.type === 'scale' ? 'gscale' : 'gmove', axis: gh.axis, part: sel };
@@ -4196,6 +4235,7 @@ gl.addEventListener('pointermove', function (e) {
   }
 });
 function endPointer(e) {
+  if (drag && drag.camPick && !drag.moved && e.type === 'pointerup' && !playing) { var ch = pick(e); if (ch) selectPart(ch); }
   if (drag && drag.mode === 'marq') {
     marqHide();
     if (e.type === 'pointerup') { if (drag.box) marqueeSelect(drag.sx, drag.sy, e.clientX, e.clientY, drag.add); else if (!drag.add) clearMulti(); }
@@ -4596,6 +4636,7 @@ var MENUS = {
     { l: 'Front view', f: function () { setCam('Front'); } }, { l: 'Side view', f: function () { setCam('Side'); } }, { l: 'Back view', f: function () { setCam('Back'); } }, { l: 'Top view', f: function () { setCam('Top'); } }, '-',
     { l: 'Studs grid', on: grid.visible, f: function () { envSet({ grid: grid.visible ? 'off' : 'on' }); } },
     { l: 'Preview event effects', on: fxOn, f: function () { setFxOn(!fxOn); } },
+    { l: 'Camera…', f: camOpenPanel }, { l: 'Look through the camera', on: camLook, k: 'camLook', f: camLookToggle },
     { l: 'Preview physics', on: physOn, k: 'physics', f: function () { setPhysOn(!physOn); } },
     { l: gizmoOn ? 'Gizmo: ' + gizmoMode + ' (next press moves on)' : 'Gizmo: hidden', k: 'gizmo', f: toggleGizmo }, { l: 'Hide gizmo', f: function () { setGizmo(false); } },
     { l: 'Focus on selected part', k: 'focus', f: focusSelected }, { l: 'Reset camera', k: 'resetCam', f: resetCamera }, { l: 'Low camera angle (more sky)', f: envLowCam }, '-',
@@ -5126,7 +5167,8 @@ function fxDraw() {
 }
 /* the 3D draw. An impact frame swaps every material for one flat color, paints the background, and hides the floor, grid and editing aids. */
 function renderScene() {
-  if (!watching) { mpBeforeRender(); renderScene0(); mpAfterRender(); return; }
+  camFrame();
+  if (!watching && !(camWas && playing)) { mpBeforeRender(); renderScene0(); mpAfterRender(); return; }
   var gz = gizmo.visible, ed = PARTS.map(function (P) { return P.edges.visible; }), jd = PARTS.map(function (P) { return P.joint ? P.joint.visible : false; }), back = extraEdgesOff();
   gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; if (P.joint) P.joint.visible = false; });
   try { renderScene0(); }
@@ -5380,6 +5422,7 @@ var ACTIONS = [
   { id: 'toolPin', group: 'POSING', label: 'Pin tool (P/W)', def: ['KeyP'], run: function () { setTool(tool === 'pin' ? 'select' : 'pin'); } },
   { id: 'physics', group: 'POSING', label: 'Physics preview on or off', def: ['Shift+KeyP'], run: function () { setPhysOn(!physOn); } },
   { id: 'addRig', group: 'PARTS AND EFFECTS', label: 'Add a rig (R6 or R15)', def: ['Shift+KeyR'], run: function () { openAddRig(); } },
+  { id: 'camLook', group: 'PANELS', label: 'Look through the camera, or back', def: ['KeyY'], run: camLookToggle },
   { id: 'look', group: 'PARTS AND EFFECTS', label: 'Faces and skins', def: ['KeyC'], run: function () { openLook(); } },
   { id: 'limp', group: 'POSING', label: 'Ragdoll: go limp or get up at the playhead', def: ['KeyX'], run: limpToggle },
   { id: 'props', group: 'PARTS AND EFFECTS', label: 'Props menu (swords, hats, furniture, cars…)', def: ['KeyO'], run: function () { openProps(); } },
@@ -5622,7 +5665,7 @@ function physSig() {
   var need = {}, add = function (id) { var n = 0; while (id && n++ < 80 && !need[id]) { need[id] = 1; id = partParent(id); } };
   ids.forEach(add);
   /* something limp can be hit by anything solid, so then everything takes part */
-  if (ids.some(function (id) { return physMax(physOf(id), 'rag') > 0; })) TIDS().forEach(function (id) { var x = exOf(id); if (!x || x.kind !== 'fx') add(id); });
+  if (ids.some(function (id) { return physMax(physOf(id), 'rag') > 0; })) TIDS().forEach(function (id) { var x = exOf(id); if (!x || (x.kind !== 'fx' && x.shape !== 'cam')) add(id); });
   var list = TIDS().filter(function (id) { return need[id]; });
   physSig.list = list;
   return JSON.stringify([proj.fps, proj.length, proj.loop, list.map(function (id) { var x = exOf(id); return [id, physOf(id), proj.tracks[id], !!muted[id], x ? [x.attach, x.rest, x.off, x.shape] : isWorld(id)]; })]);
@@ -5633,7 +5676,7 @@ function physBuild(sig) {
   physSig.list.forEach(function (id) { var n = 0, p = partParent(id); while (p && n++ < 80) p = partParent(p); depth[id] = n; });
   physSig.list.slice().sort(function (a, b) { return depth[a] - depth[b]; }).forEach(function (id) {
     var x = exOf(id), pid = partParent(id), nd = {
-      id: id, x: x, P: PART[id], set: physOf(id), par: pid ? S.by[pid] : null, grp: physGroup(id), ghost: !!muted[id] || !!(x && x.kind === 'fx'),
+      id: id, x: x, P: PART[id], set: physOf(id), par: pid ? S.by[pid] : null, grp: physGroup(id), ghost: !!muted[id] || !!(x && (x.kind === 'fx' || x.shape === 'cam')),
       free: !pid && (id === 'Torso' || !!x), body: id === 'Torso' || !!(x && x.root),
       q: new PQ(), o: new PV(), w: new PV(), v: new PV(), qt: new PQ(), t: new PV(), pqt: new PQ(), pt: new PV(), wt: new PV(), vt: new PV(),
       vj: new PV(), y: new PV(), yv: new PV(), piv: new PV(), fo: new PV(), fs: new PV(1, 1, 1), a0: null, a1: null, on: false, fell: false,
@@ -6109,7 +6152,7 @@ function physTargets() {
 /* Changes the physics at the playhead. With auto-key on that makes a key there, which counts until the next one. With auto-key
    off it changes the key that is in force now. The first key of all may cover the whole animation (auto-key off, or frame 0). */
 function physSet(ids, ch, here) { /* here: always make the key at the playhead */
-  if (playing) pause(); roundCur();
+  if (playing) pause(); roundCur(); ids = ids.filter(function (id) { return !isCam(id); });
   if (!proj.phys) proj.phys = {};
   var f = Math.round(cur);
   ids.forEach(function (id) {
@@ -6179,7 +6222,7 @@ function physWords(ks) {
   return out.length ? 'Limp from frame ' + out.slice(0, 3).join(', ') + (out.length > 3 ? '…' : '') : 'Jiggles from frame ' + ks[0].t;
 }
 function refreshPhysPanel() {
-  if (!PUI) return;
+  if (!PUI) return; $('#ppanel').hidden = isCam(sel);
   var ks = physOf(sel), v = physAt(ks, cur), ae = document.activeElement, w = physWords(ks), one = physRigIds(sel).length < 2;
   ['rag', 'jig'].forEach(function (k) { var u = PUI[k]; if (ae !== u.r || Number(u.r.value) !== v[k]) u.r.value = v[k]; if (ae !== u.n) u.n.value = v[k]; });
   if (PUI.note.textContent !== w) PUI.note.textContent = w;
@@ -6295,7 +6338,7 @@ function hubShoot() {
       gizmo.visible = false; PARTS.forEach(function (P) { P.edges.visible = false; });
       /* centered, a little closer than the editor's view (which leaves room for the timeline) */
       camera.zoom = 1.12 * FXS.zoom; camera.setViewOffset(stageW, stageH, -FXS.shx, -FXS.shy, stageW, stageH); camera.updateProjectionMatrix();
-      fxDraw(); renderScene();
+      camShot = true; fxDraw(); renderScene(); camShot = false;
       var src = gl;
       if (FXS.layers.length || FXS.filter) {
         var c2 = document.createElement('canvas'), q2 = c2.getContext('2d'); c2.width = gl.width; c2.height = gl.height;
@@ -6918,7 +6961,7 @@ function watchBy() {
   var n = HUB.names[watching.post.uid], who = (HUB.uid && watching.post.uid === HUB.uid) ? 'you' : HUB.nick[watching.post.uid] || (n && n.name) || 'someone';
   $('#wBy').textContent = 'by ' + who + (watching.post.ts ? ' · ' + hubAgo(watching.post.ts) : '');
 }
-function stashEditor() { /* everything about your own animation and view that has to come back exactly as it was */
+function stashEditor() { camOff(); camWatch = true; /* everything about your own animation and view that has to come back exactly as it was */
   return { saved: snapshot(), cur: cur, sel: sel, multi: Array.from(multi), hist: hist, redo: redoStack, histRC: histRC, redoRC: redoRC, physOn: physOn, speed: speed, muted: muted, fxOn: fxOn, gizmoOn: gizmoOn, gizmoMode: gizmoMode,
            cam: { az: az, el: el, radius: radius, x: camPos.x, y: camPos.y, z: camPos.z }, arm: 0, pl: null };
 }
@@ -6939,7 +6982,7 @@ function watchStart(p, r) {
 }
 function leaveWatch() {
   var W = watching; if (!W) return;
-  if (playing) pause();
+  if (playing) pause(); camOff();
   if (W.world) worldTeardown(W);
   watching = null; clearTimeout(W.arm);
   document.body.classList.remove('watching'); $('#watchbar').hidden = true;
@@ -6956,6 +6999,7 @@ function leaveWatch() {
 }
 function watchSync() {
   if (!watching || watching.world) return;
+  var wc = $('#wCam'); wc.hidden = !camX(); wc.classList.toggle('on', camWatch);
   var len = proj.length, sc = $('#wScrub'), pl = $('#wPlay');
   if (Number(sc.max) !== len) sc.max = len;
   var drag = false; try { drag = sc.matches(':active'); } catch (err) {}
@@ -7189,7 +7233,7 @@ function hwExtent(P) {
   function see(x, z) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; }
   (P.tracks.Torso || []).forEach(function (k) { see(k.p[0], k.p[2]); });
   (P.extras || []).forEach(function (x) {
-    if (x.attach !== 'World') return;
+    if (x.attach !== 'World' || x.shape === 'cam') return;
     var ks = P.tracks[x.id] || []; if (!ks.length) see(x.rest.p[0], x.rest.p[2]);
     ks.forEach(function (k) { see(k.p[0], k.p[2]); });
   });
@@ -8249,7 +8293,176 @@ function krowMenu(p, f, e) {
   needTL = true; showMenu(a, e.clientX - ar.left, e.clientY - ar.top); return true;
 }
 /* X: limp, or up again */
-function limpToggle() { if (playing) pause(); roundCur(); var ids = physRigIds(sel); physLimp(ids, !ids.some(function (id) { return physAt(physOf(id), cur).rag > 0; })); }
+function limpToggle() { if (playing) pause(); roundCur(); var ids = physRigIds(isCam(sel) ? 'Torso' : sel); physLimp(ids, !ids.some(function (id) { return physAt(physOf(id), cur).rag > 0; })); }
+
+
+/* ---------- THE CAMERA ----------
+   The camera is a part like any prop (shape 'cam'), so it has its own row, keys, gizmo, undo, saving and multiplayer, and it can
+   follow a head or a hand. Its size is its zoom. Pressing play looks through it. LOOK THROUGH IT does the same while you edit:
+   then moving your view moves the camera and keys it at the playhead. Your own view is put aside meanwhile and comes back. */
+var camLeft = false, camLook = false, camPlay = true, camWatch = true, camWas = false, camShot = false, camStash = null, camSig = '', camEase = 'cubicInOut', camIdle = 0, CAM = null, CAM_FOV = camera.fov, CAM_TAN = Math.tan(CAM_FOV * Math.PI / 360);
+var _cp = new PV(), _cq = new PQ(), _cs = new PV(), _cd = new PV(), _cr = new PQ(), _cm = new THREE.Matrix4(), CAM_ZERO = new PV(), CAM_SIDE = new PV(0, 0, 1);
+EX_SHAPES.cam = 1; SHAPE_NAMES.cam = 'Camera'; UNIFORM.cam = true;
+function camX() { var l = proj.extras || [], i; for (i = 0; i < l.length; i++) if (l[i].shape === 'cam' && l[i].kind === 'part') return l[i]; return null; }
+function isCam(id) { var x = exOf(id); return !!x && x.shape === 'cam'; }
+/* what it looks like in the scene: lens to the front, two film reels on top */
+function camModel() {
+  return CAM || (CAM = propBuild({ parts: [['b', 0, 0, 0.1, 0.7, 0.75, 1.15, '#3b4152'], ['b', 0, 0, 0.1, 0.74, 0.2, 1.19, '#8f76e6'], ['c', 0, 0, -0.62, 0.5, 0.34, 0.5, '#262a36', 90], ['k', 0, 0, -0.9, 0.78, 0.3, 0.78, '#262a36', -90], ['c', 0, 0, -1.02, 0.4, 0.06, 0.4, '#9fd8f5', 90],
+    ['c', 0, 0.68, -0.18, 0.66, 0.2, 0.66, '#525a70', 0, 0, 90], ['c', 0, 0.68, 0.46, 0.66, 0.2, 0.66, '#525a70', 0, 0, 90], ['c', 0, 0.68, -0.18, 0.2, 0.24, 0.2, '#c9b8ff', 0, 0, 90], ['c', 0, 0.68, 0.46, 0.2, 0.24, 0.2, '#c9b8ff', 0, 0, 90], ['o', 0.3, 0.42, -0.4, 0.14, 0.14, 0.14, '#ff5d5d']] }));
+}
+/* ---- where it is and what it sees ---- */
+function camWorld(x) { var g = X3[x.id].g; g.updateWorldMatrix(true, false); g.matrixWorld.decompose(_cp, _cq, _cs); }
+function camZoom(x) { var s = poseAtCursor(x.id, true).s; return Math.max(0.05, s ? s[0] : 1); }
+function camFovAt(z) { return Math.max(2, Math.min(150, Math.atan(CAM_TAN / z) * 360 / Math.PI)); }
+function camFov(f) { if (Math.abs(camera.fov - f) > 1e-4) { camera.fov = f; camera.updateProjectionMatrix(); } }
+/* the straight-up turn that looks along d; what is left of the camera's own turn is its tilt */
+function camUpright(d, out) { if (Math.abs(d.y) > 0.9995) { CAM_SIDE.set(-Math.sin(az) * (d.y > 0 ? -1 : 1), 0, Math.cos(az) * (d.y > 0 ? -1 : 1)); _cm.lookAt(CAM_ZERO, d, CAM_SIDE); } else _cm.lookAt(CAM_ZERO, d, PHYS_UP); return out.setFromRotationMatrix(_cm); }
+function camTilt() { var x = camX(); if (!x) return 0; camWorld(x); _cd.set(0, 0, -1).applyQuaternion(_cq); camUpright(_cd, _cr).invert().multiply(_cq); var a = 2 * Math.atan2(_cr.z, _cr.w) * 180 / Math.PI; return a > 180 ? a - 360 : a < -180 ? a + 360 : a; }
+function camOn() { if (!renderer || (watching && watching.world)) return false; var x = camX(); if (!x || !X3[x.id]) return false; return watching ? camWatch : camLook || (playing && camPlay); }
+function camViewGet() { return { az: az, el: el, radius: radius, x: camPos.x, y: camPos.y, z: camPos.z }; }
+function camViewSet(v) { az = v.az; el = v.el; radius = v.radius; camPos.set(v.x, v.y, v.z); updateCamera(); }
+function camViewSig() { return [az, el, camPos.x, camPos.y, camPos.z].map(function (v) { return v.toFixed(5); }).join(); }
+/* the view takes the camera's place */
+function camRead(x) {
+  camWorld(x); var keep = needsRender; _cd.set(0, 0, -1).applyQuaternion(_cq);
+  el = Math.asin(Math.max(-1, Math.min(1, -_cd.y))); if (Math.abs(_cd.y) < 0.9995) az = Math.atan2(-_cd.x, _cd.z);
+  camPos.copy(_cp); updateCamera(); camera.quaternion.copy(_cq); camera.updateMatrixWorld(); camFov(camFovAt(camZoom(x))); camSig = camViewSig(); needsRender = keep;
+}
+/* a place in the world, as the camera's own keys hold it (they count from whatever it follows) */
+function camLocal(x, p, q) { var par = X3[x.id].g.parent, m = new THREE.Matrix4(), pq = new PQ(); par.updateWorldMatrix(true, false); par.matrixWorld.decompose(new PV(), pq, new PV()); m.copy(par.matrixWorld).invert(); return { p: p.clone().applyMatrix4(m).toArray(), r: degFromQuat(pq.invert().multiply(q)) }; }
+/* one change to the camera at the playhead; a stretch of moving about is one undo step */
+function camPut(x, mut) {
+  var f = Math.round(cur), had = keyAtFrame(x.id, f); editPose(x.id, mut); var k = keyAtFrame(x.id, f); if (k && !had) k.e = camEase;
+  clearTimeout(camIdle); camIdle = setTimeout(function again() { if (pointers.size || Object.keys(keysDown).length) camIdle = setTimeout(again, 300); else endEdit(); }, 450);
+}
+/* you moved while looking through it: the camera goes where you went, and keeps its tilt */
+function camWrite(x) {
+  var t = camTilt() * Math.PI / 180, p = camPos.clone(), q; fwdFromAngles(); q = camUpright(camFwd, new PQ()).multiply(new PQ().setFromAxisAngle(new PV(0, 0, 1), t));
+  var l = camLocal(x, p, q); camPut(x, function (o) { o.p = l.p; o.r = l.r; });
+}
+function camOff() { if (!camWas) return; camWas = false; camFov(CAM_FOV); camViewSet(camStash); camChip(); }
+/* orbiting turns around whatever is in front of the camera: as far away as the first rig is */
+function camPivot() { fwdFromAngles(); PART.Torso.g.getWorldPosition(_cs).sub(camPos); var d = _cs.dot(camFwd); radius = Math.max(2, Math.min(60, d > 1 ? d : _cs.length())); target.copy(camPos).addScaledVector(camFwd, radius); }
+/* if your own view is right behind the camera, it would only show the camera's back: step to the side */
+function camAside() {
+  var c = camX(), v = camStash, ce, f; if (!c || !X3[c.id] || !v || watching) return; camWorld(c); ce = Math.cos(v.el); f = new PV(-Math.sin(v.az) * ce, -Math.sin(v.el), Math.cos(v.az) * ce);
+  var to = _cp.clone().sub(new PV(v.x, v.y, v.z)), d = to.length(); if (d > 9 || (d > 1.7 && to.angleTo(f) > 0.5)) return;
+  var r = Math.max(8, v.radius), t = new PV(v.x, v.y, v.z).addScaledVector(f, r); v.az += 0.6; v.el = Math.max(0.12, Math.min(1.2, v.el + 0.1)); v.radius = r * 1.15; ce = Math.cos(v.el);
+  v.x = t.x + Math.sin(v.az) * ce * v.radius; v.y = Math.max(0.5, t.y + Math.sin(v.el) * v.radius); v.z = t.z - Math.cos(v.az) * ce * v.radius;
+}
+/* before every picture */
+function camFrame() {
+  var on = camOn(), x = on ? camX() : null;
+  if (on !== camWas) {
+    if (!on) { if (camLeft) camAside(); camOff(); }
+    else { camStash = camViewGet(); camWas = true; camSig = ''; camWorld(x); camChip(); }
+    camLeft = false;
+  }
+  if (on) { if (!playing && !watching && camSig && camSig !== camViewSig()) camWrite(x); camRead(x); }
+  camShow();
+}
+/* the camera itself: always the same size, and never in its own picture */
+function camShow() {
+  (proj.extras || []).forEach(function (x) {
+    if (x.shape !== 'cam') return; var r = X3[x.id]; if (!r) return; var s = camModel().size, z; r.mesh.scale.set(s[0], s[1], s[2]); r.mesh.castShadow = false;
+    r.g.getWorldPosition(_cs); var hide = camWas || !!watching || MP.snap || camShot || camera.position.distanceTo(_cs) < 1.7; r.mesh.visible = !hide;
+    if (!r.cone) { r.cone = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xb9a4ff, transparent: true, opacity: 0.75, fog: false })); r.cone.frustumCulled = false; r.g.add(r.cone); }
+    r.cone.visible = !hide; if (hide) return; z = camZoom(x).toFixed(3) + '|' + camera.aspect.toFixed(2); if (r.coneAt === z) return; r.coneAt = z;
+    var d = 3.2, h = Math.min(3, d * CAM_TAN / camZoom(x)), w = Math.min(4.5, h * Math.max(1, Math.min(1.9, camera.aspect))), o = [0, 0, -0.6], c = [[-w, -h, -d], [w, -h, -d], [w, h, -d], [-w, h, -d]], v = [];
+    c.forEach(function (a, i) { v = v.concat(o, a, a, c[(i + 1) % 4]); }); v.push(-w * 0.3, h * 1.08, -d, 0, h * 1.35, -d, 0, h * 1.35, -d, w * 0.3, h * 1.08, -d); r.cone.geometry.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  });
+  if (!$('#camp').hidden && !playing) camSync();
+}
+function camChip() { var c = $('#camchip'), on = camWas && !watching && !playing; if (c.hidden === on) c.hidden = !on; document.body.classList.toggle('camview', camWas && !watching); needsRender = true; }
+
+/* ---- making it and setting shots ---- */
+function camMake(quiet) {
+  if (camX()) return camX(); if (exList('part').length + exList('fx').length >= 80) { toast('One animation holds up to 80 added parts and effects.'); return null; }
+  if (playing) pause(); roundCur(); pushHist(); if (!proj.extras) proj.extras = [];
+  fwdFromAngles(); var id = nextExId(), r = degFromQuat(camUpright(camFwd, new PQ())), p = camPos.toArray(), x = { id: id, name: 'Camera', kind: 'part', shape: 'cam', color: '#ffffff', mat: 'plastic', attach: 'World', rest: { r: r, p: p, s: [1, 1, 1], a: 0 } };
+  proj.extras.push(x); proj.tracks[id] = [mkKey(0, r, p, 'linear', [1, 1, 1], 0)]; selKeys.clear(); selEvent = null; clearScratch(); syncExtras(); buildTracks(); selectPart(id); applyPose(); needTL = true; markDirty();
+  if (!quiet) { camLookSet(true); toast('Camera added where you are. You are looking through it now, so move around to frame the shot.'); } return x;
+}
+function camLookSet(on) { if (on && !camX()) { camMake(); return; } camLeft = camLook && !on; camLook = !!on; if (on && playing) pause(); needsRender = true; camChip(); camSync(); }
+function camLookToggle() { if (!camX()) { camMake(); return; } camLookSet(!camLook); toast(camLook ? 'Looking through the camera. Move around and it goes with you.' : 'Back to your own view'); }
+/* puts the camera where you are now */
+function camHere() {
+  var x = camX() || camMake(true); if (!x) return; if (playing) pause(); roundCur();
+  if (camWas) { var k0 = keyAtFrame(x.id, Math.round(cur)); if (!k0) { beginEdit(); camPut(x, function () {}); endEdit(); } }
+  else { fwdFromAngles(); var l = camLocal(x, camPos.clone(), camUpright(camFwd, new PQ())); beginEdit(); camPut(x, function (o) { o.p = l.p; o.r = l.r; }); endEdit(); }
+  needsRender = true; needTL = true; camSync(); toast('Shot set at frame ' + Math.round(cur));
+}
+function camAim() {
+  var x = camX(); if (!x) return; if (playing) pause(); roundCur(); var id = isCam(sel) || !PART[sel] ? 'Torso' : sel, to = PART[id].mesh.getWorldPosition(new PV()); camWorld(x); var from = _cp.clone(), d = to.sub(from); if (d.length() < 0.1) return;
+  var l = camLocal(x, from, camUpright(d.normalize(), new PQ())); beginEdit(); camPut(x, function (o) { o.r = l.r; }); endEdit(); camSig = ''; needsRender = true; toast('Aimed at ' + attachLabel(id) + ' at frame ' + Math.round(cur));
+}
+/* through a character's own eyes */
+function camEyes() {
+  var rig = isCam(sel) ? 'main' : lookRigOf(sel), head = rig === 'main' ? 'Head' : (rigParts(rig).filter(function (p) { return p.name === 'Head'; })[0] || {}).id, x = camX(); if (!head) return;
+  if (!x) { x = camMake(true); if (!x) return; } else { if (playing) pause(); pushHist(); }
+  var h = exOf(head), c = h ? h.off : [0, 0, 0], z = (h ? h.rest.s[2] : PART.Head.size[2]) / 2, p = [c[0], c[1] + 0.08, c[2] - z - 0.12]; x.attach = head; x.rest = { r: [0, 0, 0], p: p, s: [0.7, 0.7, 0.7], a: 0 }; proj.tracks[x.id] = [mkKey(0, [0, 0, 0], p, 'linear', [0.7, 0.7, 0.7], 0)];
+  selKeys.clear(); clearScratch(); syncExtras(); buildTracks(); selectPart(x.id); applyPose(); needTL = true; markDirty(); camSig = ''; camLookSet(true); toast('Now you see what ' + lookRigName(rig) + ' sees. Undo brings the old camera back.');
+}
+/* the key whose way in the buttons change: the one here, or else the next one */
+function camKeyFor(x) { var ks = proj.tracks[x.id] || [], f = Math.round(cur), i; for (i = 0; i < ks.length; i++) if (ks[i].t >= f) return ks[i]; return ks[ks.length - 1] || null; }
+function camEaseSet(e) { camEase = e; var x = camX(), k = x && camKeyFor(x); if (k && k.e !== e && proj.tracks[x.id][0] !== k) { pushHist(); k.e = e; applyPose(); needTL = true; markDirty(); syncEase(); } camSync(); }
+
+/* ---- the tab and its panel ---- */
+var CUI = null;
+function camBuild() {
+  var box = $('#camp'), h = mk('div', 'mph'), b = mk('div', 'cbody'), U = CUI = {}; h.appendChild(mk('b', null, 'CAMERA')); U.st = mk('span', 'mps', ''); h.appendChild(U.st); var x = mk('button', 'icon', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', camClosePanel); h.appendChild(x); box.appendChild(h); box.appendChild(b);
+  function btn(host, id, label, tip, f, cls) { var q = mk('button', cls || '', label); q.type = 'button'; q.id = id; q.title = tip; q.addEventListener('click', f); host.appendChild(q); return q; }
+  function row() { var r = mk('div', 'crow'); b.appendChild(r); return r; }
+  U.none = mk('div', 'cbody in'); b.appendChild(U.none); U.none.appendChild(mk('p', 'mpn', 'Move your view to where the camera should be, then add it. When you press play, you see the animation through the camera.')); btn(U.none, 'camAddB', 'ADD CAMERA HERE', 'Put a camera where you are looking from', function () { camMake(); camSync(); }, 'cgo'); btn(U.none, 'camEyesB0', 'FIRST PERSON', 'See through the eyes of the selected rig', camEyes);
+  var r = row(); U.look = btn(r, 'camLookB', 'LOOK THROUGH IT', 'Look through the camera while you edit. Moving your view then moves the camera (Y)', camLookToggle); U.play = btn(r, 'camPlayB', 'PLAY THROUGH IT', 'When you press play, look through the camera', function () { camPlay = !camPlay; needsRender = true; camSync(); });
+  r = row(); U.here = btn(r, 'camHereB', 'SET SHOT HERE', 'Put the camera where you are looking from, with a key at the playhead', camHere, 'cgo');
+  r = row(); btn(r, 'camAimB', 'AIM AT RIG', 'Turn the camera toward the selected part, or the first rig', camAim); btn(r, 'camEyesB', 'FIRST PERSON', 'See through the eyes of the selected rig', camEyes);
+  function slide(id, label, lo, hi, step, set) {
+    var q = mk('div', 'prow'), l = mk('label', 'ilab', label), a = document.createElement('input'), n = document.createElement('input'); a.type = 'range'; n.type = 'number'; [a, n].forEach(function (e) { e.min = lo; e.max = hi; e.step = step; }); a.id = 'cam-' + id; n.id = 'camn-' + id; l.htmlFor = n.id; a.setAttribute('aria-label', label);
+    a.addEventListener('input', function () { beginEdit(); set(Number(a.value)); }); n.addEventListener('change', function () { beginEdit(); set(evNum(n.value, 0, lo, hi)); endEdit(); }); q.appendChild(l); q.appendChild(a); q.appendChild(n); b.appendChild(q); return { a: a, n: n };
+  }
+  U.zoom = slide('zoom', 'ZOOM', 0.3, 6, 0.05, function (z) { var c = camX(); if (c) camPut(c, function (o) { o.s = [z, z, z]; }); });
+  U.tilt = slide('tilt', 'TILT', -180, 180, 1, function (t) { var c = camX(); if (!c) return; camWorld(c); _cd.set(0, 0, -1).applyQuaternion(_cq); var l = camLocal(c, _cp.clone(), camUpright(_cd, new PQ()).multiply(new PQ().setFromAxisAngle(new PV(0, 0, 1), t * Math.PI / 180))); camPut(c, function (o) { o.r = l.r; }); camSig = ''; needsRender = true; });
+  U.elab = mk('div', 'mpl', 'HOW IT GETS TO THIS SHOT'); b.appendChild(U.elab); r = row(); U.ease = {}; [['cubicInOut', 'SMOOTH', 'Speeds up and slows down gently'], ['linear', 'STRAIGHT', 'Steady speed'], ['constant', 'CUT', 'Jumps there at once, like a new shot']].forEach(function (e) { U.ease[e[0]] = btn(r, 'camE-' + e[0], e[1], e[2], function () { camEaseSet(e[0]); }); });
+  var q = mk('div', 'prow two'), l = mk('label', 'ilab', 'FOLLOWS'), s = U.at = document.createElement('select'); s.id = 'camAt'; l.htmlFor = 'camAt'; s.addEventListener('change', function () { var c = camX(); if (c) { setExtraAttach(c.id, s.value); camSig = ''; needsRender = true; } }); q.appendChild(l); q.appendChild(s); b.appendChild(q);
+  r = row(); btn(r, 'camLuaB', 'ROBLOX SCRIPT', 'A script that plays this camera in your Roblox game', camExport); btn(r, 'camDelB', 'DELETE', 'Remove the camera', function () { var c = camX(); if (c) deleteExtra(c.id); camLook = false; needsRender = true; camSync(); }, 'cdel');
+  U.rows = Array.from(b.children).filter(function (e) { return e !== U.none; });
+}
+function camSync() {
+  var U = CUI; if (!U || $('#camp').hidden) return; var x = camX(), ae = document.activeElement; U.none.hidden = !!x; U.rows.forEach(function (r) { r.hidden = !x; }); U.st.textContent = x ? (proj.tracks[x.id] || []).length + (proj.tracks[x.id].length === 1 ? ' SHOT' : ' SHOTS') + ' · FRAME ' + Math.round(cur) : ''; if (!x || !X3[x.id]) { camPlace(); return; }
+  U.look.classList.toggle('on', camLook); U.look.setAttribute('aria-pressed', camLook ? 'true' : 'false'); U.play.classList.toggle('on', camPlay); U.play.setAttribute('aria-pressed', camPlay ? 'true' : 'false'); U.here.textContent = camLook ? 'KEEP THIS SHOT HERE' : 'SET SHOT HERE';
+  var z = Math.round(camZoom(x) * 100) / 100, t = Math.round(camTilt()), k = camKeyFor(x), first = !!k && proj.tracks[x.id][0] === k; [[U.zoom, z], [U.tilt, t]].forEach(function (p) { if (ae !== p[0].a) p[0].a.value = p[1]; if (ae !== p[0].n) p[0].n.value = p[1]; });
+  var e = first || !k ? camEase : k.e; Object.keys(U.ease).forEach(function (n) { U.ease[n].classList.toggle('on', n === e); }); var lab = first || !k ? 'HOW IT GETS TO THE NEXT SHOT' : 'HOW IT GETS TO THE SHOT AT ' + k.t; if (U.elab.textContent !== lab) U.elab.textContent = lab;
+  var sg = exAttachOptions(x).map(function (o) { return o + '=' + attachLabel(o); }).join(); if (U.sig !== sg) { U.sig = sg; fillSelect(U.at, exAttachOptions(x).map(function (o) { return [o, o === 'World' ? 'Nothing (stays put)' : attachLabel(o)]; })); } if (ae !== U.at) U.at.value = x.attach;
+  if (U.was !== !!x) { U.was = !!x; camPlace(); }
+}
+function camPlace() {
+  var p = $('#camp'), app = $('#app'), bar = $('#menubar'), ar, br, room; if (p.hidden) return; ar = app.getBoundingClientRect(); br = bar.getBoundingClientRect(); room = br.height ? br.top - ar.top - 16 : 0;
+  if (room >= 230) { p.style.top = 'auto'; p.style.bottom = Math.round(ar.bottom - br.top + 8) + 'px'; p.style.maxHeight = Math.round(room) + 'px'; } else { p.style.bottom = 'auto'; p.style.top = '56px'; p.style.maxHeight = 'calc(100% - 64px)'; }
+}
+function camOpenPanel() { if (!CUI) camBuild(); closePop(); if (!$('#mp').hidden) mpClosePanel(); $('#camp').hidden = false; $('#tabCam').classList.add('on'); camSync(); camPlace(); }
+function camClosePanel() { $('#camp').hidden = true; $('#tabCam').classList.remove('on'); }
+$('#tabCam').addEventListener('click', function () { if ($('#camp').hidden) camOpenPanel(); else camClosePanel(); });
+$('#camchip').addEventListener('click', function (e) { e.stopPropagation(); camLookSet(false); });
+$('#wCam').addEventListener('click', function () { camWatch = !camWatch; needsRender = true; watchSync(); });
+window.addEventListener('resize', camPlace);
+/* its row on the timeline */
+function buildCamRow(r, x) {
+  r.dataset.id = x.id; r.classList.add('l1', 'xrow'); spacer(r); spacer(r, 's16'); r.appendChild(iconEl('cam', 'k-cam')); r.appendChild(mk('span', 'nm', 'CAMERA'));
+  var at = mk('button', 'atag', attachShort(x.attach)); at.type = 'button'; at.id = 'atag-' + x.id; at.dataset.id = x.id; at.title = 'Follows ' + attachLabel(x.attach) + '. Click to change.'; at.classList.toggle('w', x.attach === 'World'); at.addEventListener('click', function (e) { e.stopPropagation(); attachMenu(x.id, at); }); r.appendChild(at);
+  r.appendChild(boneBtn(x.id, x.name)); spacer(r, 'ck'); r.addEventListener('click', function (e) { rowPick(x.id, e); }); r.addEventListener('dblclick', camOpenPanel);
+}
+IC.cam = ico('<rect x="1.800" y="6.200" width="8.600" height="6.600" rx="1.200"' + S2 + '/><path d="M10.600 8.600l3.600-1.900v5.600l-3.600-1.900"' + S2 + '/><circle cx="4" cy="4" r="1.500" fill="currentColor"/><circle cx="8" cy="4" r="1.500" fill="currentColor"/>');
+
+/* ---- for Roblox: the camera's path as a script, counted from the character ---- */
+function camLuau() {
+  var x = camX(), step = Math.max(1, Math.round(proj.fps / 30)), keep = cur, rows = [], ks = proj.tracks[x.id] || [], f; function n(v) { return String(Math.round(v * 10000) / 10000); }
+  try { for (f = 0; f <= proj.length; f = f < proj.length && f + step > proj.length ? proj.length : f + step) { cur = f; applyPose(); camWorld(x); var cut = ks.some(function (k) { return k.e === 'constant' && k.t > f && k.t <= f + step; }); rows.push('\t{' + [_cp.x, _cp.y - BASE_Y, _cp.z, _cq.x, _cq.y, _cq.z, _cq.w, camFovAt(camZoom(x))].map(n).join(',') + (cut ? ',1' : '') + '},'); } }
+  finally { cur = keep; applyPose(); }
+  return ['-- Camera for "' + proj.name.replace(/[\r\n"]/g, ' ') + '", made with Umbra Animator', '-- Put this in a ModuleScript. In a LocalScript, start it together with the animation:', '--   require(path.to.this).play(character.HumanoidRootPart)', '-- The path is counted from where the HumanoidRootPart is when it starts.', 'local RATE = ' + n(proj.fps / step), 'local PATH = { -- x, y, z, rotation, field of view (1 at the end = cut to the next one)'].concat(rows, ['}', '', 'local RunService = game:GetService("RunService")', 'local Module = {}', '', 'function Module.play(root)', '\tlocal cam = workspace.CurrentCamera', '\tlocal origin, oldType, oldFov = root.CFrame, cam.CameraType, cam.FieldOfView', '\tlocal started, link = os.clock(), nil', '\tcam.CameraType = Enum.CameraType.Scriptable',
+    '\tlocal function stop()', '\t\tif link then link:Disconnect() link = nil cam.CameraType = oldType cam.FieldOfView = oldFov end', '\tend', '\tlink = RunService.RenderStepped:Connect(function()', '\t\tlocal at = (os.clock() - started) * RATE + 1', '\t\tlocal i = math.floor(at)', '\t\tif i >= #PATH then stop() return end', '\t\tlocal a, b, k = PATH[i], PATH[i + 1], at - i', '\t\tif a[9] then k = 0 end', '\t\tlocal from = CFrame.new(a[1], a[2], a[3], a[4], a[5], a[6], a[7])', '\t\tlocal to = CFrame.new(b[1], b[2], b[3], b[4], b[5], b[6], b[7])', '\t\tcam.CFrame = origin * from:Lerp(to, k)', '\t\tcam.FieldOfView = a[8] + (b[8] - a[8]) * k', '\tend)', '\treturn stop', 'end', '', 'return Module']).join('\n');
+}
+function camExport() { if (!camX()) return; if (playing) pause(); var t = camLuau(); openModal({ title: 'Camera for Roblox', hint: 'Paste this into a ModuleScript in Studio. The first lines say how to start it. I haven’t been able to test this inside Studio, so try it in a copy of your place first.', text: t, readonly: true, buttons: [{ label: 'Copy', fn: function () { copyText(t); } }, { label: 'Download .txt', fn: function () { saveFile(safeName() + ' camera.txt', t); } }] }); }
 
 
 /* ---------- main loop ---------- */
@@ -9019,11 +9232,13 @@ function mpRenderPlayers() {
 function mpViewOf(id) {
   var r = mpRoster().filter(function (x) { return x.peer === id; })[0], dx, dy, dz, d;
   if (!r || !r.cp || !r.ct) return;
+  if (camWas) { camLook = false; camOff(); }
   dx = r.ct[0] - r.cp[0]; dy = r.ct[1] - r.cp[1]; dz = r.ct[2] - r.cp[2]; d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
   radius = Math.max(0.5, Math.min(60, d)); az = Math.atan2(-dx, dz); el = Math.asin(Math.max(-1, Math.min(1, -dy / d)));
   camPos.set(r.cp[0], r.cp[1], r.cp[2]); updateCamera(); toast('Looking through ' + r.name + '’s camera');
 }
 function mpOpen() {
+  camClosePanel();
   $('#mp').hidden = false; mpTab();
   if (!MP.name) MP.name = mpName(mpStore('umbra-mp-name'));
   mpShow();
