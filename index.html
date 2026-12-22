@@ -874,15 +874,22 @@ canvas.spread{cursor:ew-resize}
 
 <script>
 /* ---------- MULTIPLAYER WITHOUT AN ACCOUNT ----------
-   The editor asks for a "room": join a name, send, listen, see who is here. This file is that room, made of direct
-   browser-to-browser connections (PeerJS / WebRTC). The first player with a code is the host and passes messages on.
-   When the host leaves, the others notice and one of them takes over. The free PeerJS server only introduces the
-   browsers to each other; the animation itself does not go through it. */
+   The editor asks for a "room": join a name, send, listen, see who is here. The first player with a code is the host and
+   passes messages on. When the host leaves, the others notice and one of them takes over.
+   There are two ways to reach the host, and players who use different ways share the same session:
+   - direct: browser to browser (PeerJS / WebRTC). Fast, but many school, work, guest and phone networks block it.
+   - the desk: a letter box in the HUB's Firebase. That is ordinary web traffic, so it gets through almost everywhere.
+     Letters are removed as soon as they are read. The desk also knows who the host of a code is.
+   Without a desk (no Firebase set up, or it cannot be reached) everything still works, with direct connections only. */
 (function () {
 'use strict';
 var LIB = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', LIB_HASH = 'sha384-nlUQ8ZqCbvStErob+biJNzSgltf6urV3VGqhfIfzhmg9RXmpeRm76ELw0pYnKlTR';
 var PREFIX = 'umbra-animator-', MAX_PLAYERS = 12, MAX_MSG = 9000, MAX_RATE = 150, QUIET = 25000;
 var TOPICS = { mp_op: 1, mp_need: 1, mp_state: 1, mp_hb: 1 }, ID = /^[a-z0-9]{16}$/;
+/* PeerJS brings a list of relays that no longer exist, so this names only what is needed: two servers that tell a browser its own address */
+var PEER = { debug: 0, config: { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] } };
+/* the desk: letters waiting at once, size of one letter, when a silent host may be replaced, how long direct gets a head start */
+var SLOTS = 24, PACK = 40000, STALE = 150000, HEAD = 3500, SHY = 'umbra-mp-shy', SHY_FOR = 86400000;
 
 function rnd(n) {
   var a = new Uint8Array(n), s = '', i; window.crypto.getRandomValues(a);
@@ -891,23 +898,144 @@ function rnd(n) {
 function fail(code) { return { code: code, message: code }; }
 function obj(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
 function size(o) { try { return JSON.stringify(o).length; } catch (e) { return Infinity; } }
+function nothing() { }
+/* this network did not let a direct connection through a short while ago: do not wait for it again */
+function shy(v) {
+  try {
+    if (v === undefined) return Date.now() - Number(window.localStorage.getItem(SHY) || 0) < SHY_FOR;
+    if (v) window.localStorage.setItem(SHY, String(Date.now())); else window.localStorage.removeItem(SHY);
+  } catch (e) { }
+  return false;
+}
 
 var libP = null;
 function loadLib() {
   if (window.Peer) return Promise.resolve(true);
   if (!window.RTCPeerConnection) return Promise.resolve(false);
   if (!libP) libP = new Promise(function (ok) {
-    var s = document.createElement('script'); s.src = LIB; s.integrity = LIB_HASH; s.crossOrigin = 'anonymous';
-    s.onload = function () { ok(!!window.Peer); };
-    s.onerror = function () { libP = null; s.remove(); ok(false); };
+    var s = document.createElement('script'), t = setTimeout(function () { ok(false); }, 7000); s.src = LIB; s.integrity = LIB_HASH; s.crossOrigin = 'anonymous';
+    s.onload = function () { clearTimeout(t); ok(!!window.Peer); };
+    s.onerror = function () { clearTimeout(t); libP = null; s.remove(); ok(false); };
     document.head.appendChild(s);
   });
   return libP;
+}
+/* the HUB's storage lends its live database: { ref(path), uid, stamp, rest() }, or null */
+function askDesk() { try { return Promise.resolve(window.claude.use('desk')).then(function (d) { return d || null; }, function () { return null; }); } catch (e) { return Promise.resolve(null); } }
+
+/* ---- a letter box between two players. Each puts numbered letters in one box and empties the other. It looks like a PeerJS connection. ---- */
+function Wire(base, out, inn, over) {
+  var w = { open: false, at: Date.now(), way: 'desk' }, fs = {}, q = [], no = 0, fly = 0, next = 0, held = {}, ack = {}, t = 0, due = 0, dead = false, begun = false;
+  var box = base.child(inn), mine = base.child(out);
+  function fire(e, v) { (fs[e] || []).slice().forEach(function (f) { try { f(v); } catch (x) { console.error(x); } }); }
+  function plan(ms) { var d = Date.now() + ms; if (dead || !begun || (t && due <= d)) return; clearTimeout(t); due = d; t = setTimeout(post, ms); }
+  function post() {
+    clearTimeout(t); t = 0; if (dead || !begun) return;
+    var up = ack, any = false, k, pack, len, s; ack = {}; for (k in up) any = true;
+    while (q.length && fly < SLOTS) {
+      pack = []; len = 0;
+      while (q.length) { s = JSON.stringify(q[0]); if (pack.length && len + s.length > PACK) break; pack.push(s); len += s.length + 1; q.shift(); }
+      up[out + '/' + no % SLOTS] = no + ':[' + pack.join(',') + ']'; no++; fly++; any = true;
+    }
+    if (any) base.update(up).then(null, gone);
+  }
+  function take(s) { /* letters can arrive out of order; they are read in order */
+    var v = s.val(), i, n; if (dead || typeof v !== 'string') return;
+    ack[inn + '/' + s.key] = null; plan(80);
+    i = v.indexOf(':'); n = Number(v.slice(0, i)); if (!(n >= next) || n > next + SLOTS * 2) return;
+    held[n] = v.slice(i + 1);
+    while (!dead && held[next] !== undefined) {
+      v = held[next]; delete held[next]; next++; try { v = JSON.parse(v); } catch (e) { v = null; }
+      w.at = Date.now(); if (Array.isArray(v)) v.forEach(function (m) { if (!dead) fire('data', m); });
+    }
+  }
+  function freed() { if (fly > 0) fly--; if (q.length) plan(0); }
+  function end(byMe) { /* whoever closes the box takes it away */
+    if (dead) return; dead = true; w.open = false; clearTimeout(t);
+    if (begun) { box.off('child_added', take); mine.off('child_removed', freed); }
+    if (over) over(byMe); if (byMe && begun) base.remove().then(null, nothing); fire('close');
+  }
+  function gone() { end(false); }
+  w.on = function (e, f) { (fs[e] = fs[e] || []).push(f); return w; };
+  w.send = function (m) {
+    if (dead) return; var i, o;
+    if (m.t === 'p') for (i = q.length - 1; i >= 0; i--) { o = q[i]; if (o.id !== m.id) continue; if (o.t === 'x') break; if (o.t === 'p') { q[i] = m; return; } } /* only the newest place of a player matters */
+    if (q.length > 6000) { end(); return; }
+    q.push(m); plan(m.t === 'p' || m.t === 'k' ? 280 : 50);
+  };
+  w.begin = function () { if (dead || begun) return; begun = w.open = true; mine.on('child_removed', freed, nothing); box.on('child_added', take, gone); fire('open'); if (q.length) plan(0); };
+  w.gone = gone; /* the other side is gone */
+  w.close = function () { if (dead) return; post(); end(true); };
+  return w;
+}
+
+/* ---- the desk of one code: who is the host, and the letter boxes of the players who cannot reach the host directly ---- */
+function Desk(fb, room) {
+  var me = this, h = fb.ref('mp/' + room + '/h'), l = fb.ref('mp/' + room + '/l'), off = 0, rec = null, known = false, online = false, mine = null, subs = [], looks = [], call = null, wires = {}, lost = [], serving = null, beat = 0, downT = 0, late = false, shut = false;
+  function on(ref, ev, f) { ref.on(ev, f, nothing); subs.push(function () { ref.off(ev, f); }); }
+  function fresh(r) { return obj(r) && ID.test(r.i) && r.t > Date.now() + off - STALE ? r : null; }
+  function hangUp() { downT = 0; if (call) call.w.gone(); Object.keys(wires).forEach(function (k) { lost.push(k); wires[k].gone(); }); }
+  me.uid = fb.uid; me.onHost = nothing;
+  on(fb.ref('.info/serverTimeOffset'), 'value', function (s) { off = Number(s.val()) || 0; });
+  on(fb.ref('.info/connected'), 'value', function (s) {
+    if (s.val() !== true) { if (online) { online = false; known = false; clearTimeout(downT); downT = setTimeout(hangUp, 8000); } return; } /* the line dropped */
+    if (online || shut) return; clearTimeout(downT); downT = 0; online = true;
+    if (mine) h.onDisconnect().remove().then(null, nothing);
+    if (beenOn) { h.off('value', hostIs); h.on('value', hostIs, nothing); } beenOn = true; /* ask again who the host is, instead of trusting what we knew */
+  });
+  var beenOn = false;
+  function hostIs(s) {
+    rec = s.val(); known = true; late = false; if (call && (!obj(rec) || rec.i !== call.to)) call.w.close();
+    if (lost.length && mine && obj(rec) && rec.i === mine) lost.splice(0).forEach(function (k) { l.child(k).remove().then(null, nothing); }); /* players I hung up on should notice and call again */
+    var a = looks; looks = []; a.forEach(function (f) { f(); }); if (!shut) me.onHost(fresh(rec));
+  }
+  on(h, 'value', hostIs);
+  /* the host right now, null when there is none, undefined when the desk does not answer */
+  me.look = function (f) {
+    if (known) { f(fresh(rec)); return; }
+    var t = setTimeout(function () { late = true; looks = looks.filter(function (x) { return x !== g; }); f(undefined); }, late ? 1000 : 5000);
+    function g() { clearTimeout(t); f(fresh(rec)); } looks.push(g);
+  };
+  me.claim = function (id, f, force) {
+    var t = setTimeout(function () { t = 0; f(false); }, 8000);
+    h.transaction(function (cur) { return fresh(cur) && cur.i !== id && !(force && cur.u === fb.uid) ? undefined : { i: id, u: fb.uid, t: fb.stamp, p: 0 }; }, undefined, false).then(function (r) {
+      var v = r.snapshot.val(), ok = !!r.committed && obj(v) && v.i === id;
+      if (!t || shut) { if (ok) h.remove().then(null, nothing); if (t) f(false); return; }
+      clearTimeout(t); if (!ok) { f(false); return; }
+      mine = id; h.onDisconnect().remove().then(null, nothing); clearInterval(beat);
+      beat = setInterval(function () { h.update({ t: fb.stamp }).then(null, nothing); }, 20000); f(true);
+    }, function () { if (t) { clearTimeout(t); f(false); } });
+  };
+  me.flag = function (p) { if (mine) h.update({ p: p ? 1 : 0 }).then(null, nothing); };
+  me.serve = function (f) {
+    if (serving) serving();
+    function a(s) { var k = s.key, w; if (wires[k] || !ID.test(k)) return; w = wires[k] = Wire(l.child(k), 'b', 'a', function () { delete wires[k]; }); f(w); w.begin(); }
+    function r(s) { if (wires[s.key]) wires[s.key].gone(); }
+    l.on('child_added', a, nothing); l.on('child_removed', r, nothing);
+    serving = function () { serving = null; l.off('child_added', a); l.off('child_removed', r); };
+  };
+  me.release = function () {
+    if (serving) serving(); Object.keys(wires).forEach(function (k) { wires[k].close(); });
+    if (mine) { mine = null; clearInterval(beat); h.onDisconnect().cancel().then(null, nothing); h.remove().then(null, nothing); }
+  };
+  me.dial = function () {
+    var g = l.child(rnd(16)), u = g.child('u'), w = Wire(g, 'a', 'b', function () { if (call && call.w === w) call = null; u.off('value', seen); if (w.set) g.onDisconnect().cancel().then(null, nothing); });
+    function seen(s) { if (s.val() === null) w.gone(); }
+    call = { w: w, to: obj(rec) ? rec.i : '' };
+    setTimeout(function () {
+      if (!call || call.w !== w) return; w.set = true;
+      g.set({ u: fb.uid, t: fb.stamp }).then(function () { if (!call || call.w !== w) { g.remove().then(null, nothing); return; } w.begin(); u.on('value', seen, function () { w.gone(); }); }, function () { w.gone(); });
+      g.onDisconnect().remove().then(null, nothing);
+    }, 0);
+    return w;
+  };
+  me.close = function () { if (shut) return; me.release(); if (call) call.w.close(); shut = true; clearTimeout(downT); subs.forEach(function (f) { f(); }); subs = []; looks = []; if (fb.rest) fb.rest(); };
 }
 
 function Room(name) {
   var me = rnd(16), secret = rnd(16), hub = PREFIX + name;
   var peer = null, host = false, up = null, links = {}, gen = 0, live = false, closed = false, started = false, retry = 0, again = 0;
+  var desk = null, wait = null, asked = false, recent = [], lostAt = 0, round = false;
   var mine = {}, people = {}, order = [], snap = [], joined = {}, left = {}, updated = {}, telling = false, sendT = 0, beat = 0;
   var onT = [], onP = [], onC = [], first = null;
 
@@ -946,43 +1074,101 @@ function Room(name) {
   }
   function ready() {
     retry = 0; started = true; setLive(true);
+    /* what I sent just before the line broke may never have arrived, so say it again. The editor numbers its changes and skips what it already has. */
+    if (lostAt) { var from = lostAt - 40000; lostAt = 0; recent.filter(function (r) { return r.at > from; }).slice(-120).forEach(function (r) { pass('mp_op', r.d); }); }
     if (first) { var f = first; first = null; f.ok(); }
   }
   function kill(p) { if (p) try { p.destroy(); } catch (e) { } }
   function reset() {
     gen++; clearTimeout(again); var p = peer, u = up; peer = null; up = null; host = false; links = {};
-    if (u) try { u.close(); } catch (e) { } kill(p);
+    if (u) try { u.close(); } catch (e) { } kill(p); if (desk) desk.release();
   }
   /* lost the host, or the network: try again until it works or the player leaves */
   function lost(code) {
     if (closed) return;
-    var live0 = live; reset(); setLive(false); retry++;
-    if (!started && retry > 3) { var f = first; first = null; closed = true; clearInterval(beat); if (f) f.no(fail(code)); return; }
+    var live0 = live; if (live0) { lostAt = Date.now(); round = api.way() === 'desk'; } reset(); setLive(false); retry++;
+    if (!started && retry > 3) { var f = first; first = null; closed = true; clearInterval(beat); if (desk) desk.close(); if (f) f.no(fail(code)); return; }
     if (started && live0) retry = 0;
     again = setTimeout(go, Math.min(8000, 300 * Math.pow(1.7, retry - 1)) + Math.random() * 700);
   }
+  function still() { var g = gen; return function () { return g === gen && !closed; }; }
 
-  /* Taking the address is answered at once, looking for a host that is not there takes seconds: so try to be the host
-     first, and join as a guest when the address turns out to be taken. */
-  function go() { if (retry % 2 === 0) claim(false); else attempt(); }
+  /* ---- finding each other ----
+     The desk knows who the host of a code is: join them, or become the host when there is none. Without a desk, taking the
+     address at PeerJS decides it: that is answered at once, while looking for a host that is not there takes seconds. */
+  function getDesk(f) {
+    if (desk) { f(desk); return; }
+    var t = setTimeout(function () { var g = f; f = null; if (g) g(null); }, 5000);
+    if (!wait) wait = askDesk().then(function (fb) {
+      wait = null; if (fb && !closed) { desk = new Desk(fb, name); desk.onHost = heard; } return desk;
+    });
+    wait.then(function (d) { clearTimeout(t); var g = f; f = null; if (g) g(d); });
+  }
+  function go() {
+    if (closed) return; reset(); var on = still();
+    function alone() { if (!window.Peer) lost('offline'); else if (retry % 2 === 0) claim(null, false); else attempt(null); }
+    getDesk(function (d) {
+      if (!on()) return; if (!d) { alone(); return; }
+      d.look(function (h) {
+        if (!on()) return;
+        if (h === undefined) { alone(); return; }
+        if (h && h.i !== me) { attempt(h); return; }
+        d.claim(me, function (won) {
+          if (!on()) { if (won) d.release(); return; }
+          if (won) { claim(d, false); return; }
+          d.look(function (h2) { if (!on()) return; if (h2 && h2.i !== me) attempt(h2); else alone(); }); /* someone was quicker, or the desk is closed to us */
+        });
+      });
+    });
+  }
+  /* the desk tells who the host is, every time that changes and every time the line comes back */
+  function heard(h) {
+    if (closed || !host) return;
+    if (h && h.i !== me) { lost('blocked'); return; }
+    if (h) return;
+    var on = still();
+    desk.claim(me, function (won) { if (!on() || !host) { if (won) desk.release(); return; } if (won) atDesk(); });
+  }
+  function atDesk() {
+    var on = still(); desk.flag(!!peer && peer.open);
+    desk.serve(function (c) { welcome(c, on); });
+  }
 
-  /* ---- as a guest: find the host and say hello ---- */
-  function attempt() {
-    if (closed) return;
-    var g = ++gen, done = false, p = peer = new window.Peer(undefined, { debug: 0 });
-    function mineStill() { return g === gen && !closed; }
-    var t = setTimeout(function () { if (mineStill() && !done) { if (p.open) claim(true); else lost('offline'); } }, 11000);
-    p.on('open', function () {
-      if (!mineStill()) return;
-      var c = up = p.connect(hub, { reliable: true, serialization: 'json' });
-      c.on('open', function () { if (mineStill()) c.send({ t: 'hi', id: me, s: secret, pr: mine }); });
+  /* ---- as a guest: find the host and say hello. h is what the desk knows about the host, or null ---- */
+  function attempt(h) {
+    gen++; var on = still(), done = false, pick = null, p = null, ways = 0, code = 'offline', deskT = 0;
+    var direct = !!window.Peer && (!h || h.p === 1), t = setTimeout(late, 11000);
+    function late() {
+      if (!on() || done) return;
+      if (h && desk && h.u === desk.uid) { /* my own page from before a crash still counts as the host */
+        var w = up; up = null; pick = {}; if (w) w.close(); kill(p); peer = null;
+        desk.claim(me, function (won) { if (!on()) { if (won) desk.release(); return; } if (won) claim(desk, false); else lost('blocked'); }, true); return;
+      }
+      if (!h && p && p.open) claim(null, true); else lost(pick ? 'blocked' : code);
+    }
+    function over(way, why) { /* one way did not work out */
+      if (!on() || way.over) return; way.over = true; ways--;
+      if (pick && pick !== way.c) return;
+      if (pick) { clearTimeout(t); lost('blocked'); return; }
+      if (why) code = why;
+      if (way.kind === 'direct' && h && deskT) { clearTimeout(deskT); deskT = 0; viaDesk(); }
+      if (ways <= 0) { clearTimeout(t); lost(code); }
+    }
+    function hook(way, c) {
+      way.c = c;
+      c.on('open', function () {
+        if (!on() || pick) { if (pick !== c) try { c.close(); } catch (e) { } return; }
+        pick = up = c; clearTimeout(deskT); deskT = 0; /* the first way that opens is the one we take */
+        c.send({ t: 'hi', id: me, s: secret, pr: mine });
+      });
       c.on('data', function (m) {
-        if (!mineStill() || !obj(m) || size(m) > MAX_MSG * 6) return;
+        if (!on() || pick !== c || !obj(m) || size(m) > MAX_MSG * 6) return;
         c.at = Date.now();
         if (m.t === 'room' && Array.isArray(m.ps)) {
           var seen = {}; m.ps.slice(0, MAX_PLAYERS * 2).forEach(function (q) { if (obj(q) && ID.test(q.id) && q.id !== me && obj(q.pr)) { seen[q.id] = 1; put(q.id, q.pr); } });
           order.slice().forEach(function (id) { if (!seen[id]) drop(id); });
-          done = true; clearTimeout(t); ready(); share();
+          if (!done) { done = true; clearTimeout(t); if (c.way === 'desk') { if (direct && !shy()) shy(true); kill(p); p = peer = null; } else { shy(false); if (desk) desk.release(); } asked = round = false; ready(); }
+          share();
         }
         else if (m.t === 'full') { done = true; clearTimeout(t); retry = 99; lost('full'); }
         else if (!done || !ID.test(m.id) || m.id === me) return;
@@ -990,48 +1176,66 @@ function Room(name) {
         else if (m.t === 'x') drop(m.id);
         else if (m.t === 'e' && TOPICS[m.k]) hear(m.id, m.k, m.d);
       });
-      c.on('close', function () { if (mineStill()) { clearTimeout(t); lost('blocked'); } });
-      c.on('error', function () { if (mineStill() && !done) { clearTimeout(t); claim(true); } });
-    });
-    p.on('error', function (e) {
-      if (!mineStill()) return; var k = e && e.type;
-      if (k === 'peer-unavailable' && !done) { clearTimeout(t); claim(false); } /* nobody has this code open: be the host */
-      else if (!done && k !== 'webrtc') { clearTimeout(t); lost(k === 'browser-incompatible' ? 'unsupported' : 'offline'); }
-    });
+      c.on('close', function () { over(way, 'blocked'); });
+      c.on('error', function () { if (!h && on() && !done && !pick) { clearTimeout(t); claim(null, true); } else over(way, 'blocked'); });
+    }
+    function viaDesk() { if (!on() || pick) return; ways++; hook({ kind: 'desk' }, desk.dial()); }
+    function viaPeer() {
+      var way = { kind: 'direct' }; ways++; p = peer = new window.Peer(undefined, PEER);
+      p.on('open', function () { if (!on() || pick) return; var c = p.connect(hub, { reliable: true, serialization: 'json' }); if (c) hook(way, c); else over(way, 'offline'); });
+      p.on('error', function (e) {
+        if (!on() || pick) return; var k = e && e.type;
+        if (k === 'peer-unavailable' && !h) { clearTimeout(t); if (asked) lost('blocked'); else claim(null, false); } /* nobody has this code open: be the host */
+        else if (k !== 'webrtc') over(way, k === 'browser-incompatible' ? 'unsupported' : k === 'peer-unavailable' ? 'blocked' : 'offline');
+      });
+    }
+    if (direct) { viaPeer(); if (h) { if (shy() || round) viaDesk(); else deskT = setTimeout(function () { deskT = 0; viaDesk(); }, HEAD); } }
+    else if (h) viaDesk(); else { clearTimeout(t); lost('offline'); }
   }
-  /* ---- as the host: take the code's address and pass messages on ---- */
-  function claim(tried) {
-    reset(); if (closed) return;
-    var g = ++gen, p = peer = new window.Peer(hub, { debug: 0 }), was = false;
-    function mineStill() { return g === gen && !closed; }
-    var t = setTimeout(function () { if (mineStill() && !was) lost('offline'); }, 11000);
-    p.on('open', function () {
-      if (!mineStill() || was) return; was = true; clearTimeout(t); host = true;
+  /* ---- as the host: take the code's address at PeerJS and pass messages on. With a desk (d) that already knows us, PeerJS
+     is the extra: players who can connect directly use it, and it may come later or never. ---- */
+  function claim(d, tried) {
+    if (d) gen++; else reset(); if (closed) return;
+    var on = still();
+    function serve() {
+      if (host || !on()) return; host = true;
       order.slice().forEach(function (id) { if (id !== me) drop(id); });
+      if (d) atDesk(); else if (desk) desk.look(function (h) { if (h !== undefined && on()) heard(h); }); /* the desk answered after all */
       ready();
-    });
-    p.on('connection', function (c) { if (mineStill()) welcome(c, mineStill); });
-    p.on('disconnected', function () { /* only the introduction server went away: players already here stay connected */
-      (function back(n) { setTimeout(function () { if (mineStill() && p.disconnected && !p.destroyed) { try { p.reconnect(); } catch (e) { } back(n + 1); } }, Math.min(15000, 1000 * n)); })(1);
-    });
-    p.on('error', function (e) {
-      if (!mineStill()) return; var k = e && e.type;
-      if (k === 'unavailable-id') { clearTimeout(t); if (!tried) retry = retry - retry % 2; lost('blocked'); } /* someone else holds it: join them */
-      else if (!was) { clearTimeout(t); lost('offline'); }
-    });
+    }
+    function knock() {
+      if (!on() || !window.Peer) return;
+      var p = peer = new window.Peer(hub, PEER), was = false;
+      function later() { if (peer === p) peer = null; kill(p); setTimeout(knock, 20000 + Math.random() * 5000); }
+      var t = setTimeout(function () { if (!on() || was) return; if (d) serve(); else lost('offline'); }, d ? 3000 : 11000);
+      p.on('open', function () { if (!on() || was) return; was = true; clearTimeout(t); serve(); if (desk && host) desk.flag(true); });
+      p.on('connection', function (c) { if (on()) welcome(c, on); });
+      p.on('disconnected', function () { /* only the introduction server went away: players already here stay connected */
+        if (!was) return;
+        (function back(n) { setTimeout(function () { if (on() && p.disconnected && !p.destroyed) { try { p.reconnect(); } catch (e) { } back(n + 1); } }, Math.min(15000, 1000 * n)); })(1);
+      });
+      p.on('error', function (e) {
+        if (!on() || was) return; var k = e && e.type; clearTimeout(t);
+        if (!d) { if (k === 'unavailable-id') { if (!tried) retry = retry - retry % 2; lost('blocked'); } else lost('offline'); return; } /* someone else holds it: join them */
+        if (k === 'unavailable-id' && !host && !asked) { asked = true; attempt(null); return; } /* held by a player the desk does not know, like one with an older page: try to join them once */
+        serve(); later();
+      });
+    }
+    if (d && (!window.Peer || shy())) serve();
+    knock();
   }
-  function welcome(c, still) {
-    var id = null, n = 0, sec = 0, t = setTimeout(function () { if (!id) c.close(); }, 15000);
-    function bye() { clearTimeout(t); if (id && links[id] === c) { delete links[id]; if (still()) { drop(id); fan({ t: 'x', id: id }, id); } } }
+  function welcome(c, on) {
+    var id = null, n = 0, sec = 0, cap = c.way === 'desk' ? MAX_RATE * 4 : MAX_RATE, t = setTimeout(function () { if (!id) c.close(); }, 15000);
+    function bye() { clearTimeout(t); if (id && links[id] === c) { delete links[id]; if (on()) { drop(id); fan({ t: 'x', id: id }, id); } } }
     c.on('data', function (m) {
-      if (!still() || !obj(m) || size(m) > MAX_MSG) return;
-      var now = Math.floor(Date.now() / 1000); if (now !== sec) { sec = now; n = 0; } if (++n > MAX_RATE) return;
+      if (!on() || !obj(m) || size(m) > MAX_MSG) return;
+      var now = Math.floor(Date.now() / 1000); if (now !== sec) { sec = now; n = 0; } if (++n > cap) return;
       c.at = Date.now();
       if (!id) {
         if (m.t !== 'hi' || !ID.test(m.id) || m.id === me || !ID.test(m.s) || !obj(m.pr)) return;
-        var old = links[m.id]; if (old && old.key !== m.s) { c.close(); return; } /* that player is already here */
-        if (!old && Object.keys(links).length >= MAX_PLAYERS - 1) { c.send({ t: 'full' }); setTimeout(function () { c.close(); }, 500); return; }
-        id = m.id; c.key = m.s; links[id] = c; clearTimeout(t); if (old) old.close();
+        var was = links[m.id]; if (was && was.key !== m.s) { c.close(); return; } /* that player is already here */
+        if (!was && Object.keys(links).length >= MAX_PLAYERS - 1) { c.send({ t: 'full' }); setTimeout(function () { c.close(); }, 500); return; }
+        id = m.id; c.key = m.s; links[id] = c; clearTimeout(t); if (was) was.close();
         c.send({ t: 'room', ps: list().filter(function (q) { return q.peer !== id; }).map(function (q) { return { id: q.peer, pr: q.presence }; }) });
         put(id, m.pr); fan({ t: 'p', id: id, pr: m.pr }, id); return;
       }
@@ -1049,6 +1253,7 @@ function Room(name) {
     if (to === null) fan(m, from); else if (links[to] && to !== from) say(links[to], m);
     if (from !== me && (to === null || to === me)) hear(from, k, d);
   }
+  function pass(k, d) { if (host) route(me, k, d); else say(up, { t: 'e', k: k, d: d }); }
   function share() { if (host) fan({ t: 'p', id: me, pr: mine }); else say(up, { t: 'p', pr: mine }); }
 
   function hide() { if (!closed && started) { lost('offline'); } } /* free the address at once when the page closes */
@@ -1058,7 +1263,8 @@ function Room(name) {
     name: name,
     emit: function (k, d) {
       if (closed) return Promise.reject(fail('invalid_argument'));
-      if (live && TOPICS[k]) { if (host) route(me, k, d); else say(up, { t: 'e', k: k, d: d }); }
+      if (TOPICS[k] && k === 'mp_op') { recent.push({ at: Date.now(), d: d }); if (recent.length > 200) recent.shift(); }
+      if (live && TOPICS[k]) pass(k, d);
       return Promise.resolve();
     },
     on: function (t, f) { return sub(onT, { t: t, f: f }); },
@@ -1073,15 +1279,18 @@ function Room(name) {
     onPeers: function (f) { var h = function (c) { f(c); }; h.fresh = true; var u = sub(onP, h); tell(); return u; },
     connected: function () { return live; },
     onConnection: function (f) { var u = sub(onC, f); setTimeout(function () { if (onC.indexOf(f) >= 0) f(live); }, 0); return u; },
+    /* how this session travels: 'desk' as soon as one of my connections goes through the desk */
+    way: function () { if (!live) return ''; if (!host) return up && up.way === 'desk' ? 'desk' : 'direct'; return Object.keys(links).some(function (id) { return links[id].way === 'desk'; }) ? 'desk' : 'direct'; },
     leave: function () {
-      if (!closed) { closed = true; clearInterval(beat); clearTimeout(sendT); window.removeEventListener('pagehide', hide); onT = []; onP = []; onC = []; reset(); live = false; }
+      if (!closed) { closed = true; clearInterval(beat); clearTimeout(sendT); window.removeEventListener('pagehide', hide); onT = []; onP = []; onC = []; reset(); live = false; if (desk) desk.close(); }
       return Promise.resolve();
     }
   };
-  beat = setInterval(function () { /* a player whose computer went to sleep never says goodbye */
+  beat = setInterval(function () { /* a player whose computer went to sleep never says goodbye. The desk notices that by itself, so letters there are rarer */
     var now = Date.now();
-    if (host) { fan({ t: 'k' }); Object.keys(links).forEach(function (id) { if (now - links[id].at > QUIET) { var c = links[id]; delete links[id]; c.close(); drop(id); fan({ t: 'x', id: id }); } }); }
-    else if (live && up) { say(up, { t: 'k' }); if (now - up.at > QUIET) lost('blocked'); }
+    function ping(c) { if (c.way !== 'desk' || now - (c.sent || 0) > 30000) { c.sent = now; say(c, { t: 'k' }); } return now - c.at > (c.way === 'desk' ? STALE : QUIET); }
+    if (host) Object.keys(links).forEach(function (id) { var c = links[id]; if (ping(c)) { delete links[id]; c.close(); drop(id); fan({ t: 'x', id: id }); } });
+    else if (live && up && ping(up)) lost('blocked');
   }, 4000);
   window.addEventListener('pagehide', hide);
   put(me, mine);
@@ -1096,7 +1305,7 @@ var downloads = { save: function (o) {
 } };
 window.claude = { use: function (n) {
   if (n === 'downloads') return Promise.resolve(downloads);
-  if (n === 'room') return loadLib().then(function (ok) { return ok ? room : null; });
+  if (n === 'room') return loadLib().then(function (ok) { return ok || (window.UMBRA_FIREBASE && window.UMBRA_FIREBASE.databaseURL) ? room : null; });
   return Promise.resolve(null);
 } };
 })();
@@ -1109,12 +1318,14 @@ window.UMBRA_FIREBASE = {
   "projectId": "umbra-animator",
   "storageBucket": "umbra-animator.firebasestorage.app",
   "messagingSenderId": "719514580156",
-  "appId": "1:719514580156:web:01b627f93b3f0175b28cb9"
+  "appId": "1:719514580156:web:01b627f93b3f0175b28cb9",
+  "databaseURL": "https://umbra-animator-default-rtdb.firebaseio.com"
 };
 </script>
 <script>
 /* ---------- THE HUB'S STORAGE (Firebase) ----------
-   The HUB asks for "db" and "user". This answers with a free Firebase database and an invisible visitor id, so nobody
+   Multiplayer asks for the "desk": the same project's live database, for players whose network blocks direct connections
+   (database.rules.json). The HUB asks for "db" and "user". This answers with a free Firebase database and an invisible visitor id, so nobody
    has to sign in. The settings in window.UMBRA_FIREBASE are not secret: what people may read and write is decided by the
    database rules (firestore.rules), not by this page. */
 (function () {
@@ -1122,15 +1333,17 @@ window.UMBRA_FIREBASE = {
 var BASE = 'https://www.gstatic.com/firebasejs/12.6.0/firebase-', HASH = {
   app: 'sha384-2Vfz0NBC78Xi02ZL0ScM+IuC9+Y5fmQgSPenU1qRWXs5VOQ+hvGMYOtgUApWCItV',
   auth: 'sha384-KtaJM9bCT3MTGbjsQu7KCqj3QXy/ZBmq2ZwkIcGZp3Q5pHg2qkogmzY2RJvOlIyN',
-  firestore: 'sha384-LnvQicFPvgk8nceWxvagTDwv+g7Wr3pTLDYJj/zMkyApegW4H5MJHm/7duV4cGeP'
+  firestore: 'sha384-LnvQicFPvgk8nceWxvagTDwv+g7Wr3pTLDYJj/zMkyApegW4H5MJHm/7duV4cGeP',
+  database: 'sha384-bxthWBFbDQRHfmrJ6yGiBoCxx6xSawwY/otNj98pv8kztfxUB2XflWe0n88/0qIv'
 };
-var older = window.claude.use, ready = null, subs = [];
+var older = window.claude.use, ready = null, subs = [], got = {}, who = null, restT = 0;
 function script(n) {
-  return new Promise(function (ok, no) {
+  return got[n] || (got[n] = new Promise(function (ok, no) {
     var s = document.createElement('script'); s.src = BASE + n + '-compat.js'; s.integrity = HASH[n]; s.crossOrigin = 'anonymous';
-    s.onload = ok; s.onerror = function () { s.remove(); no(new Error('could not load ' + n)); }; document.head.appendChild(s);
-  });
+    s.onload = ok; s.onerror = function () { delete got[n]; s.remove(); no(new Error('could not load ' + n)); }; document.head.appendChild(s);
+  }));
 }
+function need(n) { return window.firebase && window.firebase[n] ? Promise.resolve() : script('app').then(function () { return script(n); }); }
 /* a phone that drops off the network never hears back, so nothing waits forever */
 function within(ms, p) {
   return new Promise(function (ok, no) {
@@ -1138,15 +1351,29 @@ function within(ms, p) {
     p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
   });
 }
-function connect() {
-  if (!window.UMBRA_FIREBASE) return Promise.resolve(null);
-  if (!ready) ready = within(25000, (window.firebase && window.firebase.firestore ? Promise.resolve() : script('app').then(function () { return Promise.all([script('auth'), script('firestore')]); })).then(function () {
+/* the invisible visitor id, one for the HUB and multiplayer together */
+function visitor() {
+  if (!who) who = within(20000, need('auth').then(function () {
     var fb = window.firebase, app = fb.apps.length ? fb.app() : fb.initializeApp(window.UMBRA_FIREBASE), auth = app.auth();
     return new Promise(function (ok) { var off = auth.onAuthStateChanged(function (u) { setTimeout(function () { off(); }, 0); ok(u); }); })
       .then(function (u) { return u || auth.signInAnonymously().then(function (c) { return c.user; }); })
-      .then(function (u) { return { fs: app.firestore(), uid: u.uid }; });
-  })).catch(function (e) { ready = null; console.warn('HUB storage:', (e && (e.code || e.message)) || e); return null; });
+      .then(function (u) { return { app: app, uid: u.uid }; });
+  })).catch(function (e) { who = null; throw e; });
+  return who;
+}
+function connect() {
+  if (!window.UMBRA_FIREBASE) return Promise.resolve(null);
+  if (!ready) ready = within(25000, Promise.all([visitor(), need('firestore')]).then(function (a) { return { fs: a[0].app.firestore(), uid: a[0].uid }; }))
+    .catch(function (e) { ready = null; console.warn('HUB storage:', (e && (e.code || e.message)) || e); return null; });
   return ready;
+}
+/* the live database, only while a multiplayer session is open: the free plan holds 100 open lines */
+function desk() {
+  if (!window.UMBRA_FIREBASE || !window.UMBRA_FIREBASE.databaseURL) return Promise.resolve(null);
+  return within(20000, Promise.all([visitor(), need('database')])).then(function (a) {
+    var db = a[0].app.database(); clearTimeout(restT); db.goOnline();
+    return { ref: function (p) { return db.ref(p); }, uid: a[0].uid, stamp: window.firebase.database.ServerValue.TIMESTAMP, rest: function () { clearTimeout(restT); restT = setTimeout(function () { db.goOffline(); }, 4000); } };
+  }).catch(function (e) { console.warn('Multiplayer desk:', (e && (e.code || e.message)) || e); return null; });
 }
 function store(c) {
   subs.forEach(function (off) { try { off(); } catch (e) { } }); subs = [];
@@ -1159,6 +1386,7 @@ function store(c) {
   };
 }
 window.claude = { use: function (n) {
+  if (n === 'desk') return desk();
   if (n === 'db') return connect().then(function (c) { return c && store(c); });
   if (n === 'user') return connect().then(function (c) {
     return c && {
@@ -8884,7 +9112,7 @@ function mpRoster() {
     p = ps[i]; pr = p.presence || {};
     if (p.kind !== 'viewer' || pr.v !== 1 || typeof pr.n !== 'string') continue;
     out.push({ peer: p.peer, isMe: !!(p.isMe && p.sameTab), other: !!(p.isMe && !p.sameTab), name: mpName(pr.n) || 'Player', c: mpColorIdx(pr.c),
-      ready: pr.rd === 1, fd: pr.fd === 1, cp: mpV3(pr.cp), ct: mpV3(pr.ct), fr: isFinite(pr.fr) ? Math.round(pr.fr) : null, sl: typeof pr.sl === 'string' ? mpText(pr.sl, 24) : '' });
+      ready: pr.rd === 1, sq: typeof pr.sq === 'number' && pr.sq >= 0 ? pr.sq : null, fd: pr.fd === 1, cp: mpV3(pr.cp), ct: mpV3(pr.ct), fr: isFinite(pr.fr) ? Math.round(pr.fr) : null, sl: typeof pr.sl === 'string' ? mpText(pr.sl, 24) : '' });
   }
   return out;
 }
@@ -8902,7 +9130,7 @@ function mpPickColor(ros) {
 }
 function mpSetReady(on) {
   MP.ready = !!on;
-  if (MP.nr) { try { MP.nr.presence({ rd: on ? 1 : null, fd: (on && MP.founder) ? 1 : null }).then(null, function () { }); } catch (e) { } }
+  if (MP.nr) { try { MP.nr.presence({ rd: on ? 1 : null, fd: (on && MP.founder) ? 1 : null, sq: on ? MP.seq : null }).then(null, function () { }); } catch (e) { } }
 }
 function mpPresence(now) {
   if (!MP.nr || now < MP.presAt) return;
@@ -8998,8 +9226,9 @@ function mpCanon(ops) {
 function mpResyncApply(ops) {
   var remote = mpCanon(ops), mine = mpBuildCells(), by = mpMap(), out = [], k, d;
   ops.forEach(function (o) { by[o.key] = o; });
-  for (k in remote) if (mine[k] !== remote[k] && by[k]) out.push(by[k]);
-  for (k in mine) if (!(k in remote)) { d = mpCleanOp([k]); if (d) out.push(d); }
+  function unsent(k) { return mine[k] !== MP.shadow[k]; } /* changed here and not sent yet: it stays, and goes out next */
+  for (k in remote) if (mine[k] !== remote[k] && by[k] && !unsent(k)) out.push(by[k]);
+  for (k in mine) if (!(k in remote) && !unsent(k)) { d = mpCleanOp([k]); if (d) out.push(d); }
   if (!out.length) return;
   if (!MP.stash && out.length > 12) { try { saveLocal(true); } catch (e) { } MP.stash = snapshot(); MP.guard = true; MP.founder = false; mpShow(); }
   if (MP.ptr) { out.forEach(function (o) { MP.pend[o.key] = o; }); MP.pendOn = true; return; }
@@ -9093,6 +9322,9 @@ function mpOnPeers(ch) {
   if (!MP.on) return;
   var ros = mpRoster(), me = mpMe(), better = null;
   mpAnnounce(ros);
+  /* where each player's changes start counting, so that even a lost first change is noticed; and compare notes as soon as someone comes in */
+  ros.forEach(function (r) { if (!r.isMe && r.ready && r.sq !== null && MP.seen[r.peer] === undefined) MP.seen[r.peer] = r.sq; });
+  if (ch.joined.some(function (p) { return !p.isMe; })) MP.hbAt = Math.min(MP.hbAt, mpNow() + 400);
   if (MP.phase === 'live' && MP.ready && MP.founder && !MP.served && !MP.req) {
     ros.forEach(function (r) { if (!r.isMe && r.ready && (!r.fd || (me && r.peer < me)) && (!better || r.peer < better.peer)) better = r; });
     if (better) mpYield(better.peer);
@@ -9103,7 +9335,7 @@ function mpOnPeers(ch) {
 function mpOnConn(c) {
   if (!MP.on) return;
   if (!c) { if (!MP.offAt) MP.offAt = mpNow(); mpStatus(); return; }
-  var was = MP.offAt; MP.offAt = 0;
+  var was = MP.offAt; MP.offAt = 0; if (was) MP.hbAt = Math.min(MP.hbAt, mpNow() + 150);
   if (was && mpNow() - was > 2000 && MP.phase === 'live' && !MP.req) { /* we may have missed things: get the animation again before anyone trusts ours */
     mpSetReady(false); MP.rsWait = mpNow() + 800;
   }
@@ -9208,7 +9440,7 @@ function mpBlock() {
 /* ---- the panel ---- */
 function mpErrText(e) {
   if (e === 'unavailable' || e === 'join:unsupported') return 'Multiplayer could not start. Check your internet connection, and turn off any blocker that stops cdn.jsdelivr.net or WebRTC on this page.';
-  if (e === 'join:blocked') return 'That session is open, but your network or the other player\u2019s network blocks direct connections. School, work and some phone networks do this. Try another network, or a phone hotspot.';
+  if (e === 'join:blocked') return 'That session is open, but it could not be reached from here, not even through the HUB\u2019s server. Ask the other player to reload the page, then try again. If that does not help, try another network or a phone hotspot.';
   if (e === 'join:offline') return 'Could not reach the server that connects players. Check your internet, then try again in a moment.';
   if (e === 'join:full') return 'That session is full (12 players).';
   if (e.indexOf('join:') === 0) return 'Could not reach the live service (' + e.slice(5) + '). Try again in a moment.';
@@ -9237,11 +9469,15 @@ function mpShow() {
   $('#mpleave').textContent = MP.stash ? 'LEAVE, BACK TO MY ANIMATION' : 'LEAVE SESSION';
   $('#mpcodehelp').textContent = MP.stash ? 'You are in someone else’s session. Share this code to bring more friends in.' : 'Send this code to a friend. They type it under JOIN and you animate together.';
   $('#mpnote').textContent = MP.stash ? 'Your own animation is safe. It comes back when you leave.' : (MP.on ? 'Everyone who joins gets the animation you have open. Undo only takes back your own edits.' : '');
+  if (mpWay() === 'desk') $('#mpnote').textContent += ' A network here blocks direct connections, so this session goes through the HUB’s server.';
   mpRenderPlayers();
 }
+/* how this session travels: 'direct' between the browsers, or by way of the 'desk' */
+function mpWay() { return MP.on && MP.nr && MP.nr.way ? MP.nr.way() : ''; }
 function mpStatus() {
   var el = $('#mpstat'), t = '', n;
   if (!el) return;
+  if (MP.way !== mpWay()) { MP.way = mpWay(); if (MP.phase === 'live') mpShow(); }
   if (MP.phase === 'joining') t = 'CONNECTING…';
   else if (MP.phase === 'settle') t = 'LOOKING FOR PLAYERS…';
   else if (MP.phase === 'sync') t = 'GETTING THE ANIMATION…';
