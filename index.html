@@ -248,7 +248,13 @@ input[type=range]{accent-color:var(--accent);min-width:0}
 /* props and effects */
 .ppanel{display:flex;flex-direction:column;gap:5px}
 .prow{display:grid;grid-template-columns:58px minmax(0,1fr) 46px;gap:6px;align-items:center}
-.prow.at{grid-template-columns:minmax(0,1fr) 46px auto}
+.pduo{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pduo button{height:28px;padding:0 4px;font-size:10px;font-weight:600}
+#phLimp{background:#5a2f33;border-color:#a55a4c;color:#ffe1d6}
+#phLimp:hover{background:#6d3a3d}
+#phUp{background:#27483a;border-color:#4f8f6c;color:#d8ffe6}
+#phUp:hover{background:#305a48}
+.pnote{color:var(--dim);font-size:10px;line-height:1.4}
 .prow .ilab{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.04em}
 .prow input[type=number]{width:46px;height:24px;padding:0 4px;text-align:right;-moz-appearance:textfield;appearance:textfield}
 .prow input[type=number]::-webkit-inner-spin-button,.prow input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -409,14 +415,35 @@ canvas.spread{cursor:ew-resize}
 .hempty{grid-column:1 / -1;padding:36px 12px;text-align:center;color:var(--dim);font-size:12px;line-height:1.6;border:1px dashed var(--line);border-radius:12px}
 
 /* watching someone else's animation: the editor steps aside and only the playback bar stays */
-body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp,body.watching #propsbtn{display:none!important}
+body.watching #dock,body.watching #transport,body.watching #inspector,body.watching #curves,body.watching #mapsbtn,body.watching #hint,body.watching #fxchip,body.watching #marq,body.watching #mp,body.watching #propsbtn,body.watching #lookbtn{display:none!important}
+#lookbtn{left:8px;top:96px;height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 13px 0 11px;border-radius:18px;background:rgba(27,21,39,.94);border-color:#54466a;color:#e9e4f6;font-size:10.5px;font-weight:600;letter-spacing:.07em;z-index:4}
+#lookbtn:hover{background:#352b52}
+#lookbtn.open{background:#4a3d66;border-color:#8b78bd}
+#lookbtn .mi{display:inline-flex;width:17px;height:17px}
+#lookbtn svg{width:17px;height:17px}
+@media (max-width:819px){ #lookbtn{top:104px;width:40px;height:40px;border-radius:20px;padding:0;justify-content:center} #lookbtn span:last-child{display:none} }
+#pop .ptabs.big button{flex:1;height:28px;font-size:11px;font-weight:600;letter-spacing:.06em}
+#pop .pgrid.face{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}
+#pop .pgrid.face .pcard canvas{aspect-ratio:1 / 1}
+#pop .pgrid.skin{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+#pop .pgrid.skin .pcard canvas{aspect-ratio:4 / 5}
+#pop .pcard.sel{border-color:var(--accent);background:#4a3d70;box-shadow:0 0 0 1px var(--accent)}
+#pop .ptones{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#pop .ptones button{width:22px;height:22px;padding:0;border-radius:11px;border:2px solid #463c52}
+#pop .ptones button[data-n="0"]{width:auto;padding:0 8px;font-size:9.5px}
+#pop .ptones button.on{border-color:#fff}
+.row .ic.k-face{color:#ffd86b}
+.row .ic.k-skin{color:#7fc7f2}
+.row .ic.k-rag{color:#f07854}
+.row.krow .nm{color:#d9cff0;font-size:11px}
+.row .sp.ck{width:19px}
 /* the props button and its menu */
 #propsbtn{left:8px;top:54px;height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:18px;background:rgba(27,21,39,.94);border-color:#54466a;color:#e9e4f6;font-size:10.5px;font-weight:600;letter-spacing:.09em;z-index:4}
 #propsbtn:hover{background:#352b52}
 #propsbtn.open{background:#4a3d66;border-color:#8b78bd}
 #propsbtn .mi{display:inline-flex;width:17px;height:17px}
 #propsbtn svg{width:17px;height:17px}
-#hint{left:112px;max-width:min(430px,calc(100% - 372px))}
+#hint{left:138px;max-width:min(410px,calc(100% - 398px))}
 @media (max-width:819px){ #propsbtn{left:104px;top:8px;height:40px;border-radius:20px} #hint{left:10px;max-width:calc(100% - 270px)} }
 @media (max-width:520px){ #mapsbtn{width:40px;padding:0;justify-content:center} #mapsbtn .ml{display:none} #propsbtn{left:54px;width:40px;padding:0;justify-content:center} #propsbtn span:last-child{display:none} }
 @media (max-width:360px){ #propsbtn{left:54px} }
@@ -599,6 +626,7 @@ canvas.spread{cursor:ew-resize}
   <button id="fxchip" class="panel" type="button" hidden></button>
   <button id="mapsbtn" class="panel" type="button" aria-haspopup="dialog"><span class="mi" data-ic="map"></span><span class="ml">MAPS</span></button>
   <button id="propsbtn" class="panel" type="button" aria-haspopup="dialog" title="Props: swords, hats, food, furniture, cars and more (O)"><span class="mi" data-ic="cube"></span><span>PROPS</span></button>
+  <button id="lookbtn" class="panel" type="button" aria-haspopup="dialog" title="Faces and skins, with keyframes (C)"><span class="mi" data-ic="smile"></span><span>FACE &amp; SKIN</span></button>
   <div id="mp" class="panel" hidden role="dialog" aria-label="Multiplayer">
     <div class="mph"><b>MULTIPLAYER</b><span class="mps" id="mpstat"></span><button id="mpx" class="icon" type="button" title="Close" aria-label="Close">&times;</button></div>
     <div class="mpb">
@@ -1754,6 +1782,7 @@ function normalizeProject(o) {
   P.envKeys.sort(function (a, b) { return a.t - b.t; });
   if (o.envBase && typeof o.envBase === 'object' && !Array.isArray(o.envBase)) P.envBase = envNorm(o.envBase);
   P.phys = physNormAll(o.phys, Object.keys(P.tracks));
+  P.looks = lookNormAll(o.looks, P.extras);
   return P;
 }
 
@@ -2388,7 +2417,7 @@ function applyPoseBody() {
     }
     P.g.quaternion.copy(_lq); P.g.position.copy(_lp);
   });
-  applyExtras();
+  applyExtras(); applyLooks();
 }
 /* the P / W switch next to a track. Keys are converted so nothing jumps at the keyed frames. */
 function setWorld(id, on) {
@@ -2432,7 +2461,7 @@ function setKey(id, f, r, p, s, a) {
   if (!x && !ms && keepS) ks.forEach(function (q) { if (q !== k) q.s = s.slice(); });
   return k;
 }
-function lastKeyT() { var m = 0; TIDS().forEach(function (id) { var ks = proj.tracks[id]; if (ks.length) m = Math.max(m, ks[ks.length - 1].t); }); return m; }
+function lastKeyT() { var m = 0; TIDS().forEach(function (id) { var ks = proj.tracks[id]; if (ks.length) m = Math.max(m, ks[ks.length - 1].t); }); return Math.max(m, krowLast()); }
 
 /* ---------- props and effects: parts you add yourself. They move, turn, resize and fade over time, with keys like any other track. ---------- */
 var UNIFORM = { ball: true };
@@ -2564,7 +2593,7 @@ function makeExtraObject(x) {
 function disposeExtra(id) {
   var rec = X3[id]; if (!rec) return;
   if (rec.g.parent) rec.g.parent.remove(rec.g);
-  (Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material]).concat([rec.halo && rec.halo.material, rec.edges.material, rec.edges.geometry]).forEach(function (r) { if (r && r.map && r.map.dispose) r.map.dispose(); if (r && r.dispose) r.dispose(); });
+  (Array.isArray(rec.mesh.material) ? rec.mesh.material : [rec.mesh.material]).concat([rec.halo && rec.halo.material, rec.edges.material, rec.edges.geometry]).forEach(function (r) { if (r && r.map && r.map.dispose && !r.map.shared) r.map.dispose(); if (r && r.dispose) r.dispose(); });
   if (rec.rig && rec.mesh.geometry && rec.mesh.geometry.dispose) rec.mesh.geometry.dispose();
   delete X3[id]; delete PART[id];
 }
@@ -2576,7 +2605,7 @@ function attachParent(x) {
 /* makes the 3D objects match proj.extras: builds new ones, drops old ones, re-parents them to what they follow */
 function syncExtras() {
   if (!proj.extras) proj.extras = [];
-  physPrune();
+  physPrune(); lookPrune();
   var list = proj.extras, seen = {};
   list.forEach(function (x) {
     seen[x.id] = true;
@@ -2813,6 +2842,7 @@ function makeRigObject(x) {
   if (head) { mats[5] = new THREE.MeshStandardMaterial({ map: faceCanvasTex(), roughness: 0.78, metalness: 0 }); mats[5].userData.face = true; }
   var rad = Math.min(head ? 0.3 : 0.12, Math.min(s[0], s[1], s[2]) / 2 - 0.02);
   var mesh = new THREE.Mesh(roundedBox(s[0], s[1], s[2], rad), mats);
+  skinUV(mesh.geometry, x.name);
   mesh.position.set(x.off[0], x.off[1], x.off[2]); mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.part = x.id; g.add(mesh);
   var edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s[0], s[1], s[2])), new THREE.LineBasicMaterial({ color: 0xb9a4ff, depthTest: false }));
   edges.visible = false; edges.renderOrder = 5; mesh.add(edges);
@@ -2867,7 +2897,7 @@ function duplicateRig(rid) {
     if (isRoot) { c.rest.p = [c.rest.p[0] + dx, c.rest.p[1], c.rest.p[2] + dz]; c.rigName = freeRigName(root.rigName + ' 2', null); ks.forEach(function (k) { k.p = [k.p[0] + dx, k.p[1], k.p[2] + dz]; }); first = c.id; }
     proj.extras.push(c); proj.tracks[c.id] = ks; physCopy(x.id, c.id);
   });
-  selKeys.clear(); clearScratch(); collapsed['rig:' + nid] = false;
+  lookCopy(rid, nid); selKeys.clear(); clearScratch(); collapsed['rig:' + nid] = false;
   syncExtras(); buildTracks(); selectPart(first); applyPose(); needTL = true; markDirty(); toast('Copied to ' + rigRoot(nid).rigName);
 }
 function keyRig(rid) {
@@ -3001,6 +3031,7 @@ function projectData() {
   var o = { format: 'umbra-animator', version: 2, rig: 'R6', name: proj.name, fps: proj.fps, length: proj.length, loop: proj.loop, world: proj.world || {}, extras: proj.extras || [], priority: proj.priority, events: proj.events, rangeA: proj.rangeA, rangeB: proj.rangeB, env: envNorm(envState), tracks: proj.tracks };
   if (proj.envKeys && proj.envKeys.length) { o.envKeys = proj.envKeys; if (proj.envBase) o.envBase = proj.envBase; } /* the map and lighting keyframes */
   if (physIds().length) o.phys = proj.phys;
+  if (lookAny()) o.looks = proj.looks;
   return o;
 }
 function exportJSON() {
@@ -3027,7 +3058,7 @@ function fnum(n) { var v = Math.round(n * 10000) / 10000; return String(v === 0 
 function buildLuau() {
   var frames = {};
   ORDER.concat(ownedExtras(null).map(function (x) { return x.id; })).forEach(function (id) { proj.tracks[id].forEach(function (k) { frames[k.t] = true; }); });
-  proj.events.forEach(function (ev) { frames[ev.t] = true; });
+  proj.events.forEach(function (ev) { frames[ev.t] = true; }); lookTimes('main', frames);
   var list = Object.keys(frames).map(Number).sort(function (a, b) { return a - b; });
   var L = [];
   L.push('-- ' + proj.name.replace(/[\r\n]/g, ' ') + ' (R6) generated by Umbra Animator');
@@ -3036,6 +3067,7 @@ function buildLuau() {
   exLuauNotes(null).forEach(function (t) { L.push(t); });
   bodySizeNotes(null).forEach(function (t) { L.push(t); });
   evLuauNotes().forEach(function (t) { L.push(t); });
+  lookLuauNotes('main').forEach(function (t) { L.push(t); });
   L.push('local C0 = {');
   L.push('  ["HumanoidRootPart"] = CFrame.new(),');
   L.push('  ["Torso"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
@@ -3081,7 +3113,7 @@ function buildLuau() {
       var b = EASES[k ? k.e : 'linear'].rb;
       L.push('  P(torso, "' + id + '", ' + r.map(fnum).join(',') + ', ' + pp.map(fnum).join(',') + ', "' + b[0] + '","' + b[1] + '", 1)');
     });
-    exLuauFrame(f, L, null);
+    exLuauFrame(f, L, null); lookLuauFrame('main', f, L);
     proj.events.forEach(function (ev) {
       if (ev.t !== f) return;
       L.push('  do local m = Instance.new("KeyframeMarker") m.Name = ' + luaStr(ev.name) + ' m.Value = ' + luaStr(ev.value || '') + ' m.Parent = k end');
@@ -3097,6 +3129,7 @@ function buildRigLuau(rid) {
   var root = rigRoot(rid), parts = rigParts(rid), props = ownedExtras(rid), r6 = root.rigType === 'R6', nm = root.rigName.replace(/[\r\n]/g, ' ');
   var frames = {}, kids = {};
   parts.concat(props).forEach(function (x) { (proj.tracks[x.id] || []).forEach(function (k) { frames[k.t] = true; }); });
+  lookTimes(rid, frames);
   var list = Object.keys(frames).map(Number).sort(function (a, b) { return a - b; });
   parts.forEach(function (x) { if (!x.root) (kids[x.attach] = kids[x.attach] || []).push(x); });
   var L = [];
@@ -3105,6 +3138,7 @@ function buildRigLuau(rid) {
   L.push('-- Use it on an ' + root.rigType + ' rig. Events (markers) are in the main script.');
   exLuauNotes(rid).forEach(function (t) { L.push(t); });
   bodySizeNotes(rid).forEach(function (t) { L.push(t); });
+  lookLuauNotes(rid).forEach(function (t) { L.push(t); });
   if (r6) {
     L.push('local C0 = {');
     L.push('  ["Torso"] = CFrame.new(0,0,0, -1,0,0, 0,0,1, 0,1,0),');
@@ -3144,7 +3178,7 @@ function buildRigLuau(rid) {
       L.push('  local ' + v + ' = P(' + pv + ', ' + luaStr(x.name) + ', ' + r.map(fnum).join(',') + ', ' + pp.map(fnum).join(',') + ', "' + b[0] + '","' + b[1] + '", ' + (k ? 1 : 0) + ')');
       (kids[x.id] || []).forEach(function (c) { walk(c, v); });
     })(root, 'root');
-    exLuauFrame(f, L, rid);
+    exLuauFrame(f, L, rid); lookLuauFrame(rid, f, L);
     L.push('end');
   });
   L.push('seq.Parent = workspace');
@@ -3460,6 +3494,7 @@ function copyGroup() {
   clip = items; clipMode = 'keys'; partClip = null; toast('Copied the pose of ' + items.length + ' parts');
 }
 function selectPart(id, keep) {
+  selK = null;
   sel = id; if (keep) multi.add(id); else multi.clear();
   paintSel();
   if (gizmoMode === 'scale' && !anyScale()) { gizmoMode = 'move'; updateGizmoButton(); }
@@ -3891,16 +3926,17 @@ var ROWS_Y0 = 52, ROW_H = 26, collapsed = { rig: false, Torso: false }, evShow =
 function rowsDef() {
   var rs = [{ t: 'rig' }];
   if (collapsed.rig) return rs;
-  rs.push({ t: 'events' }, { t: 'part', id: 'Torso', depth: 1 });
+  rs.push({ t: 'events' }); krowPush(rs, 'main'); rs.push({ t: 'part', id: 'Torso', depth: 1 });
   if (!collapsed.Torso) ORDER.slice(1).forEach(function (id) { rs.push({ t: 'part', id: id, depth: 2 }); });
   rigIds().forEach(function (rid) {
     var key = 'rig:' + rid; rs.push({ t: 'group', key: key, rig: rid, depth: 1 });
-    if (!collapsed[key]) rigParts(rid).forEach(function (x) { rs.push({ t: 'part', id: x.id, depth: 2 }); });
+    if (!collapsed[key]) { krowPush(rs, rid); rigParts(rid).forEach(function (x) { rs.push({ t: 'part', id: x.id, depth: 2 }); }); }
   });
   ['part', 'fx'].forEach(function (kind) {
     var l = exList(kind); if (!l.length) return;
     var key = kind === 'fx' ? 'fx' : 'parts';
     rs.push({ t: 'group', key: key, depth: 1 });
+    if (!collapsed[key] && kind === 'part' && krowProps()) rs.push({ t: 'k', kind: 'rag', rig: 'props', depth: 2 });
     if (!collapsed[key]) l.forEach(function (x) { rs.push({ t: 'part', id: x.id, depth: 2 }); });
   });
   return rs;
@@ -3939,6 +3975,8 @@ function buildTracks() {
       var pl = mk('button', 'plus'); pl.type = 'button'; pl.id = 'evAdd'; pl.innerHTML = IC.plus; pl.title = 'Add an event at the playhead'; pl.setAttribute('aria-label', 'Add event at playhead');
       pl.addEventListener('click', function (e) { e.stopPropagation(); addEventAtPlayhead(); });
       r.appendChild(pl); r.appendChild(enableBox('events', 'Show event markers on the timeline')); r.classList.add('dimck');
+    } else if (rw.t === 'k') {
+      buildKRow(r, rw);
     } else if (rw.t === 'group') {
       buildGroupRow(r, rw);
     } else if (exOf(rw.id)) {
@@ -3990,7 +4028,7 @@ function play() {
 }
 function pause() { playing = false; holdLeft = 0; $('#bPlay').innerHTML = IC.play; $('#bPlay').classList.remove('on'); roundCur(); updateReadouts(); needTL = true; }
 function togglePlay() { playing ? pause() : play(); }
-function allKeyTimes() { var s = {}; TIDS().forEach(function (id) { proj.tracks[id].forEach(function (k) { s[k.t] = true; }); }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
+function allKeyTimes() { var s = {}; krowTimes(s); TIDS().forEach(function (id) { proj.tracks[id].forEach(function (k) { s[k.t] = true; }); }); return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); }
 function stepKey(dir) {
   if (playing) pause();
   var ts = allKeyTimes(), c = Math.round(cur), i;
@@ -4260,6 +4298,7 @@ function drawTL() {
       });
     }
     if (rw.t === 'group' && collapsed[rw.key]) unionTimes((rw.rig ? rigParts(rw.rig) : exList(rw.key === 'fx' ? 'fx' : 'part')).map(function (x) { return x.id; })).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
+    if (rw.t === 'k') { krowDraw(rw, cy); return; }
     if (rw.t !== 'part') return;
     if (rw.id === 'Torso' && collapsed.Torso) unionTimes(ORDER.slice(1)).forEach(function (t) { var x = X(t); if (x > -10 && x < tlW + 10) drawKeyShape(x, cy, 'diamond', false, true, true); });
     proj.tracks[rw.id].forEach(function (k) {
@@ -4321,8 +4360,8 @@ tlc.addEventListener('pointerdown', function (e) {
     if (endDotHit(p)) { tdrag = { mode: 'len' }; return; }
     tdrag = { mode: 'scrub' }; setCur(Math.round(frameAt(p.x))); return;
   }
+  selEnvKey = null; if (krowDown(p)) return;
   var rr = rowAt(p.y), hit = keyHit(p.x, p.y);
-  selEnvKey = null;
   var mk0 = hit ? null : envKeyAtPx(p.x, p.y);
   if (mk0) { selEnvKey = mk0; selKeys.clear(); selEvs.clear(); selEvent = null; syncEase(); tdrag = { mode: 'envmove', k: mk0, x: p.x, t0: mk0.t, moved: false }; setCur(mk0.t); needTL = true; return; }
   if (hit) {
@@ -4390,7 +4429,9 @@ function tlAutoScroll(on) {
 }
 tlc.addEventListener('pointermove', function (e) {
   var p = tlPos(e);
+  if (tdrag && tdrag.mode === 'kmove') { krowDrag(p); return; }
   if (!tdrag) {
+    var ktip = krowTip(p); if (ktip != null) { tlc.title = ktip; return; }
     var h = keyHit(p.x, p.y), mkh = h ? null : envKeyAtPx(p.x, p.y), ev = (h || mkh) ? null : eventHit(p.x, p.y);
     tlc.title = mkh ? 'Map key at frame ' + mkh.t + ': ' + (envMapById(mkh.env.map) || {}).name + ', ' + ((envLightById(mkh.env.light) || {}).name || 'Auto lighting') : h ? h.id + ' · frame ' + h.key.t + ' · ' + (EASES[h.key.e] || EASES.linear).label + ' · rot ' + h.key.r.map(function (n) { return Math.round(n * 10) / 10; }).join(', ')
       : ev ? 'Event “' + ev.name + '” at frame ' + ev.t + (ev.kind && ev.kind !== 'marker' ? ' (' + EV_KINDS[ev.kind].label + ', ' + ev.dur + ' frame' + (ev.dur === 1 ? '' : 's') + ')' : '') : (endDotHit(p) ? 'Drag to change the animation length' : '');
@@ -4437,6 +4478,7 @@ function tlUp(e) {
   if (tdrag && tdrag.mode === 'pending' && e && e.type === 'pointerup') { setCur(Math.round(frameAt(tlPos(e).x))); }
   if (tdrag && (tdrag.mode === 'marquee' || tdrag.mode === 'pending')) { tdrag = null; needTL = true; refreshInspector(); return; }
   if (tdrag && tdrag.mode === 'envmove' && tdrag.moved) { markDirty(); }
+  if (tdrag && tdrag.mode === 'kmove' && tdrag.moved) krowDone();
   if (tdrag && tdrag.mode === 'evmove' && tdrag.moved) { sortEvents(); markDirty(); if (popKey === 'events') refreshPop(); }
   if (tdrag && (tdrag.mode === 'move' || tdrag.mode === 'spread') && tdrag.moved) {
     if (tdrag.eorig.length) { sortEvents(); if (popKey === 'events') refreshPop(); }
@@ -4455,6 +4497,7 @@ function tlUp(e) {
 tlc.addEventListener('pointerup', tlUp); tlc.addEventListener('pointercancel', tlUp);
 tlc.addEventListener('dblclick', function (e) {
   var p = tlPos(e); if (p.y < ROWS_Y0) return;
+  if (krowDbl(p, Math.max(0, Math.min(proj.length, Math.round(frameAt(p.x)))))) return;
   var rr = rowAt(p.y); if (!rr) return;
   var f = Math.max(0, Math.min(proj.length, Math.round(frameAt(p.x))));
   if (rr.rw.t === 'part') {
@@ -4465,6 +4508,7 @@ tlc.addEventListener('dblclick', function (e) {
 tlc.addEventListener('contextmenu', function (e) {
   e.preventDefault();
   var p = tlPos(e); if (p.y < ROWS_Y0) return;
+  if (krowMenu(p, Math.max(0, Math.min(proj.length, Math.round(frameAt(p.x)))), e)) return;
   var rr = rowAt(p.y), hit = keyHit(p.x, p.y), eh = hit ? null : eventHit(p.x, p.y), f = Math.max(0, Math.min(proj.length, Math.round(frameAt(p.x))));
   if (hit && !selKeys.has(hit.key)) { selKeys.clear(); selKeys.add(hit.key); selEvent = null; syncEase(); }
   if (hit) selectPart(hit.id); else if (rr && rr.rw.t === 'part') selectPart(rr.rw.id);
@@ -4530,7 +4574,7 @@ var MENUS = {
     { l: 'Multiplayer…', f: mpOpenPanel }, { l: 'Open the HUB…', k: 'hub', f: function () { hubOpen(); } }, { l: 'Post this animation to the HUB…', f: function () { hubOpen(true); } }
   ]; },
   ITEM: function () { return [
-    { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Props…', k: 'props', f: openProps }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
+    { h: 'ADD' }, { l: 'Add rig…', k: 'addRig', f: openAddRig }, { l: 'Props…', k: 'props', f: openProps }, { l: 'Faces…', k: 'look', f: function () { openLook('face'); } }, { l: 'Skins…', f: function () { openLook('skin'); } }, { l: 'Go limp or get up here', k: 'limp', f: limpToggle }, { l: 'Add part…', k: 'addPart', f: function () { openAdd('part'); } }, { l: 'Add effect…', k: 'addFx', f: function () { openAdd('fx'); } },
     { l: 'Duplicate selected part', k: 'dupPart', dis: !isExtra(sel), f: function () { duplicateExtra(sel); } }, { l: 'Delete selected part', k: 'delPart', dis: !isExtra(sel), f: function () { deleteExtra(sel); } }, '-', { h: 'KEYFRAMES' },
     { l: 'Add keyframe', k: 'addKey', f: addKey }, { l: 'Delete keyframes', k: 'delKeys', f: delKeys }, '-',
     { l: 'Copy keys', k: 'copy', f: copyKeys }, { l: 'Paste keys', k: 'paste', f: function () { pasteKeys(); } }, { l: 'Paste keys mirrored', k: 'pasteMirror', f: pasteMirrored }, '-',
@@ -4773,7 +4817,7 @@ document.addEventListener('click', function (e) {
   /* a button inside the panel can rebuild the panel while it handles the click, so judge by where the click started */
   function inside(el) { return !!el && (el.contains(t) || path.indexOf(el) >= 0); }
   if (menuEl && !inside(menuEl)) closeMenu();
-  if (popEl && !inside(popEl) && !envPopDown && !(t.closest && (t.closest('.tool') || t.closest('#mapsbtn') || t.closest('#propsbtn')))) closePop();
+  if (popEl && !inside(popEl) && !envPopDown && !(t.closest && (t.closest('.tool') || t.closest('#mapsbtn') || t.closest('#propsbtn') || t.closest('#lookbtn')))) closePop();
   envPopDown = false;
   var b = t.closest && t.closest('button'); if (b) b.blur();
 });
@@ -4859,6 +4903,7 @@ function keyAll() {
   clearScratch(); applyPose(); refreshInspector(); needTL = true; markDirty(); toast('Keyed every part at frame ' + f);
 }
 function delKeys() {
+  if (selK && !selKeys.size && !selEvs.size && !selEvent) { krowDelete(); return; }
   if (selEnvKey && !selKeys.size && !selEvs.size && !selEvent) { deleteEnvKey(selEnvKey); return; }
   if (selEvs.size) {
     pushHist(); proj.events = proj.events.filter(function (v) { return !selEvs.has(v); }); selEvs.clear(); selEvent = null; selEnvKey = null;
@@ -5335,6 +5380,8 @@ var ACTIONS = [
   { id: 'toolPin', group: 'POSING', label: 'Pin tool (P/W)', def: ['KeyP'], run: function () { setTool(tool === 'pin' ? 'select' : 'pin'); } },
   { id: 'physics', group: 'POSING', label: 'Physics preview on or off', def: ['Shift+KeyP'], run: function () { setPhysOn(!physOn); } },
   { id: 'addRig', group: 'PARTS AND EFFECTS', label: 'Add a rig (R6 or R15)', def: ['Shift+KeyR'], run: function () { openAddRig(); } },
+  { id: 'look', group: 'PARTS AND EFFECTS', label: 'Faces and skins', def: ['KeyC'], run: function () { openLook(); } },
+  { id: 'limp', group: 'POSING', label: 'Ragdoll: go limp or get up at the playhead', def: ['KeyX'], run: limpToggle },
   { id: 'props', group: 'PARTS AND EFFECTS', label: 'Props menu (swords, hats, furniture, cars…)', def: ['KeyO'], run: function () { openProps(); } },
   { id: 'addPart', group: 'PARTS AND EFFECTS', label: 'Add a part (block, ball, cylinder, wedge)', def: ['Shift+KeyB'], run: function () { openAdd('part'); } },
   { id: 'addFx', group: 'PARTS AND EFFECTS', label: 'Add an effect (orb, ring, shockwave, slash, beam, aura)', def: ['Shift+KeyX'], run: function () { openAdd('fx'); } },
@@ -5498,18 +5545,31 @@ function moveCamera(dt) {
   updateCamera();
 }
 
-/* ---------- PHYSICS: ragdoll and jiggle on any part ----------
-   proj.phys[partId] = { rag: 0-100, jig: 0-100, at: the frame the ragdoll starts }.
-   The keys stay as they are; the physics is worked out on top of them, always from the start of the animation and in fixed
+/* ---------- PHYSICS: ragdoll and jiggle on any part, switched on and off by keys ----------
+   proj.phys[partId] = [{ t: frame, rag: 0-100, jig: 0-100 }, ...]. A key counts from its frame until the next one; before the
+   first key there is no physics. So a character can walk, go limp when it is hit, and get up again.
+   The pose keys stay as they are; the physics is worked out on top of them, always from the start of the animation and in fixed
    steps, and remembered per frame. So scrubbing, stepping and playing show the same thing every time.
-   Ragdoll weakens the pull toward the keyed pose and lets gravity in. Jiggle makes that pull soft and bouncy. */
-var PHYS_G = 90, PHYS_STIFF = 60, PHYS_DRAG = { rot: 1, move: 1, grot: 1, gmove: 1, gscale: 1 };
+   Ragdoll weakens the pull toward the keyed pose and lets gravity in. Jiggle makes that pull soft and bouncy.
+   While a part is limp, anything solid that touches it (another rig, a held prop, furniture) pushes it. */
+var PHYS_G = 90, PHYS_STIFF = 60, PHYS_BACK = 0.45, PHYS_MAXKEYS = 90, PHYS_DRAG = { rot: 1, move: 1, grot: 1, gmove: 1, gscale: 1 };
 var physCtx = null, physOn = true, physHeld = false, PH = null, physChecked = 0, physLive = false;
+/* anything from a file, another player or an older version comes out as a clean list of keys, or null when there is no physics */
 function physNorm(v) {
-  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
-  var o = { rag: Math.round(evNum(v.rag, 0, 0, 100)), jig: Math.round(evNum(v.jig, 0, 0, 100)), at: Math.round(evNum(v.at, 0, 0, 3000)) };
-  if (!o.rag) o.at = 0;
-  return (o.rag || o.jig) ? o : null;
+  var a = [], out = [];
+  if (Array.isArray(v)) a = v.slice(0, PHYS_MAXKEYS * 2);
+  else if (v && typeof v === 'object') { /* the first version had one setting per part and a starting frame */
+    var at = evNum(v.rag, 0, 0, 100) ? evNum(v.at, 0, 0, 3000) : 0;
+    a = at ? [{ t: 0, rag: 0, jig: v.jig }, { t: at, rag: v.rag, jig: v.jig }] : [{ t: 0, rag: v.rag, jig: v.jig }];
+  }
+  a = a.filter(function (k) { return k && typeof k === 'object'; }).map(function (k) { return { t: Math.round(evNum(k.t, 0, 0, 3000)), rag: Math.round(evNum(k.rag, 0, 0, 100)), jig: Math.round(evNum(k.jig, 0, 0, 100)) }; });
+  a.sort(function (p, q) { return p.t - q.t; });
+  a.forEach(function (k) {
+    if (out.length && out[out.length - 1].t === k.t) out[out.length - 1] = k; else out.push(k);
+  });
+  while (out.length && !out[0].rag && !out[0].jig) out.shift(); /* off is how it starts anyway */
+  out = out.slice(0, PHYS_MAXKEYS);
+  return out.length ? out : null;
 }
 function physNormAll(src, ids) {
   var out = {};
@@ -5521,7 +5581,11 @@ function physNormAll(src, ids) {
 }
 function physOf(id) { return (proj.phys && Object.prototype.hasOwnProperty.call(proj.phys, id)) ? proj.phys[id] : null; }
 function physIds() { return proj.phys ? TIDS().filter(function (id) { return !!physOf(id); }) : []; }
-function physCopy(from, to) { var v = physOf(from); if (v) proj.phys[to] = { rag: v.rag, jig: v.jig, at: v.at }; }
+/* the key in force at frame f */
+var PHYS_OFF = { t: 0, rag: 0, jig: 0 };
+function physAt(ks, f) { var best = PHYS_OFF; if (ks) for (var i = 0; i < ks.length && ks[i].t <= f + 1e-6; i++) best = ks[i]; return best; }
+function physMax(ks, what) { var m = 0; if (ks) ks.forEach(function (k) { m = Math.max(m, k[what]); }); return m; }
+function physCopy(from, to) { var v = physOf(from); if (v) proj.phys[to] = JSON.parse(JSON.stringify(v)); }
 /* settings of parts that no longer exist go away, so a new part never inherits them */
 function physPrune() { if (proj.phys) Object.keys(proj.phys).forEach(function (id) { if (ORDER.indexOf(id) < 0 && !exOf(id)) delete proj.phys[id]; }); }
 
@@ -5542,35 +5606,48 @@ function physSpin(q, w, h) {
 function physCap(v, m) { var l = v.length(); if (l > m) v.multiplyScalar(m / l); return v; }
 
 /* ---- building the simulation ---- */
+/* what belongs together: a rig with everything it holds and wears, or one loose thing. A body is never hit by itself. */
+function physGroup(id) {
+  for (var n = 0; n < 80; n++) {
+    if (ORDER.indexOf(id) >= 0) return 'main';
+    var x = exOf(id); if (!x) return id;
+    if (x.kind === 'rig') return 'rig:' + x.rig;
+    if (x.attach === 'World') return id;
+    id = x.attach;
+  }
+  return id;
+}
 function physSig() {
   var ids = physIds(); if (!ids.length) return '';
   var need = {}, add = function (id) { var n = 0; while (id && n++ < 80 && !need[id]) { need[id] = 1; id = partParent(id); } };
   ids.forEach(add);
-  /* something that falls over carries everything attached to it, and lands on it */
-  var falls = {}; ids.forEach(function (id) { if (physOf(id).rag && !partParent(id) && (id === 'Torso' || exOf(id))) falls[id] = 1; });
-  TIDS().forEach(function (id) { var p = partParent(id), n = 0; while (p && n++ < 80) { if (falls[p]) { add(id); return; } p = partParent(p); } });
+  /* something limp can be hit by anything solid, so then everything takes part */
+  if (ids.some(function (id) { return physMax(physOf(id), 'rag') > 0; })) TIDS().forEach(function (id) { var x = exOf(id); if (!x || x.kind !== 'fx') add(id); });
   var list = TIDS().filter(function (id) { return need[id]; });
   physSig.list = list;
-  return JSON.stringify([proj.fps, proj.length, proj.loop, list.map(function (id) { var x = exOf(id); return [id, physOf(id), proj.tracks[id], x ? [x.attach, x.rest, x.off, x.shape] : [isWorld(id), !!muted[id]]]; })]);
+  return JSON.stringify([proj.fps, proj.length, proj.loop, list.map(function (id) { var x = exOf(id); return [id, physOf(id), proj.tracks[id], !!muted[id], x ? [x.attach, x.rest, x.off, x.shape] : isWorld(id)]; })]);
 }
 function physBuild(sig) {
-  var S = { sig: sig, nodes: [], by: {}, f: -1, out: {}, sub: Math.max(1, Math.ceil(240 / proj.fps)) }, depth = {};
+  var S = { sig: sig, nodes: [], by: {}, f: -1, out: {}, act: {}, hurt: [], sub: Math.max(1, Math.ceil(240 / proj.fps)) }, depth = {};
   S.h = 1 / (proj.fps * S.sub);
   physSig.list.forEach(function (id) { var n = 0, p = partParent(id); while (p && n++ < 80) p = partParent(p); depth[id] = n; });
   physSig.list.slice().sort(function (a, b) { return depth[a] - depth[b]; }).forEach(function (id) {
     var x = exOf(id), pid = partParent(id), nd = {
-      id: id, x: x, P: PART[id], set: physOf(id), par: pid ? S.by[pid] : null,
+      id: id, x: x, P: PART[id], set: physOf(id), par: pid ? S.by[pid] : null, grp: physGroup(id), ghost: !!muted[id] || !!(x && x.kind === 'fx'),
       free: !pid && (id === 'Torso' || !!x), body: id === 'Torso' || !!(x && x.root),
       q: new PQ(), o: new PV(), w: new PV(), v: new PV(), qt: new PQ(), t: new PV(), pqt: new PQ(), pt: new PV(), wt: new PV(), vt: new PV(),
-      vj: new PV(), y: new PV(), yv: new PV(), piv: new PV(), fo: new PV(), fs: new PV(1, 1, 1), a0: null, a1: null, on: false, fell: false
+      vj: new PV(), y: new PV(), yv: new PV(), piv: new PV(), fo: new PV(), fs: new PV(1, 1, 1), a0: null, a1: null, on: false, fell: false,
+      rg: 0, jg: 0, was: false, rec: 0, r0: new PV(), d0: new PV(), mid: new PV(), rad: 0, k2: 1, root: null
     };
-    S.nodes.push(nd); S.by[id] = nd; if (nd.set) S.out[id] = [];
+    S.nodes.push(nd); S.by[id] = nd; if (nd.set) { S.out[id] = []; S.act[id] = []; }
   });
+  /* the parts the physics really needs, without the bystanders */
+  var mark = function (n) { while (n && !n.main) { n.main = true; n = n.par; } }; S.nodes.forEach(function (n) { if (n.set) mark(n); });
   return S;
 }
 /* the keyed pose of one part at frame f: turn, place, size, and where its middle is */
 function physKeyed(n, f) {
-  var v = evalTrack(n.id, f, !!n.x), P = n.P, s = v.s || [1, 1, 1], o = { q: v.q };
+  var v = evalTrack(n.id, f, !!n.x), P = n.P, s = v.s || [1, 1, 1], o = { q: v.q, a: v.a || 0 };
   if (!n.x) {
     o.p = new PV(P.pivot[0] + v.p[0], P.pivot[1] + v.p[1] + (n.par ? 0 : BASE_Y), P.pivot[2] + v.p[2]);
     o.s = new PV(P.size[0] * s[0], P.size[1] * s[1], P.size[2] * s[2]); o.c = new PV(P.off[0] * s[0], P.off[1] * s[1], P.off[2] * s[2]); o.k = new PV(s[0], s[1], s[2]);
@@ -5585,7 +5662,7 @@ function physKeyed(n, f) {
 function physFrame(n) { var p = n.par; if (p && n.x && !p.x) { n.fo.copy(p.a1.c); n.fs.copy(p.a1.k); } else { n.fo.set(0, 0, 0); n.fs.set(1, 1, 1); } }
 function physStart(S, f) {
   S.nodes.forEach(function (n) {
-    n.a0 = n.a1 = physKeyed(n, f); n.on = false; physFrame(n);
+    n.a0 = n.a1 = physKeyed(n, f); n.on = false; n.rg = n.jg = n.rec = 0; n.was = false; physFrame(n);
     /* a prop swings from the point of it that is nearest to what it follows */
     if (n.x && n.x.kind !== 'rig' && n.par) {
       _pa.copy(n.par.x ? n.par.a1.c : _pb.set(0, 0, 0)).sub(_pc.copy(n.a1.p).multiply(n.fs)).applyQuaternion(_pq.copy(n.a1.q).invert());
@@ -5596,12 +5673,18 @@ function physStart(S, f) {
 }
 /* one frame forward: the keyed pose slides from a0 to a1 over the small steps */
 function physFrameStep(S, f1) {
-  var f0 = f1 - 1;
-  S.nodes.forEach(function (n) { n.a0 = n.a1; n.a1 = physKeyed(n, f1); physFrame(n); });
-  S.nodes.forEach(function (n) { if (n.free && n.set && n.set.rag) physPoints(S, n); });
-  for (var i = 1; i <= S.sub; i++) for (var j = 0; j < S.nodes.length; j++) {
-    var n = S.nodes[j], st = n.set;
-    physNode(S, n, i / S.sub, st && f0 >= st.at ? st.rag / 100 : 0, st ? st.jig / 100 : 0);
+  var hurt = [], i, j, n;
+  S.nodes.forEach(function (n) {
+    n.a0 = n.a1; n.a1 = physKeyed(n, f1); physFrame(n);
+    var k = n.set ? physAt(n.set, f1 - 1) : PHYS_OFF; n.rg = k.rag / 100; n.jg = k.jig / 100; n.root = null;
+    if (n.rg > 0 && !n.ghost) hurt.push(n);
+  });
+  S.nodes.forEach(function (n) { if (n.free && (n.rg || n.rec > 0 || n.was)) physPoints(S, n); });
+  hurt.forEach(function (n) { var p = n; while (p.par && p.par.rg > 0) p = p.par; n.root = p.free && p !== n ? p : null; });
+  S.hurt = hurt; if (hurt.length) physSolids(S);
+  for (i = 1; i <= S.sub; i++) {
+    for (j = 0; j < S.nodes.length; j++) { n = S.nodes[j]; physNode(S, n, i / S.sub, n.rg, n.jg); }
+    if (hurt.length) physHits(S);
   }
 }
 function physKeep(S, f) {
@@ -5612,14 +5695,15 @@ function physKeep(S, f) {
       _pq.copy(n.par.q).invert(); q = _pr.copy(_pq).multiply(n.q);
       p = _pa.copy(n.o).sub(n.par.o).applyQuaternion(_pq).sub(n.fo).divide(n.fs);
     }
-    S.out[n.id][f] = [q.x, q.y, q.z, q.w, p.x, p.y, p.z];
+    S.out[n.id][f] = [q.x, q.y, q.z, q.w, p.x, p.y, p.z]; S.act[n.id][f] = n.rg > 0 || n.jg > 0 || n.rec > 0;
   });
 }
 /* A loop that ends on the pose it starts on keeps moving across the seam: run the last two seconds first. */
 function physCanWrap(S) {
   if (!proj.loop) return false;
   return S.nodes.every(function (n) {
-    if (n.set && ((n.set.rag && n.free) || n.set.at)) return false;
+    if (!n.main) return true;
+    if (n.set && ((physMax(n.set, 'rag') && (n.free || n.set.length > 1)) || physAt(n.set, 0).jig !== physAt(n.set, proj.length).jig)) return false;
     var a = physKeyed(n, 0), b = physKeyed(n, proj.length);
     return a.p.distanceTo(b.p) < 0.02 && a.q.angleTo(b.q) < 0.02;
   });
@@ -5646,14 +5730,30 @@ function physNode(S, n, t, rag, jig) {
   physTurn(n.qt, n.pqt, n.wt).divideScalar(h); physCap(n.wt, 60);
   n.vt.copy(n.t).sub(n.pt).divideScalar(h); physCap(n.vt, 200);
   n.pqt.copy(n.qt); n.pt.copy(n.t);
-  if (!n.set || (!rag && !jig)) { /* no physics right now: follow the keys, and keep the speed in case it starts next */
+  if (rag) { n.was = true; n.rec = 0; }
+  else if (n.was) { /* the ragdoll just ended: remember how far off it lies, and close that gap smoothly */
+    n.was = false; n.rec = 1; physTurn(n.q, n.qt, n.r0); n.d0.copy(n.o).sub(n.t); n.limp = n.fell = false;
+  }
+  if (!n.set || (!rag && !jig) || n.rec > 0) { /* no physics right now: follow the keys, and keep the speed in case it starts next */
     n.q.copy(n.qt); n.o.copy(n.t); n.w.copy(n.wt); n.v.copy(n.vt); n.vj.copy(n.vt);
+    if (n.rec > 0) physGetUp(n, h);
     n.y.copy(_pa.copy(n.piv).applyQuaternion(n.q).add(n.o)); n.yv.copy(n.vt); n.on = true; return;
   }
   var wr = PHYS_STIFF * Math.pow(1 - rag, 2.2), wj = PHYS_STIFF * Math.pow(9.4 / PHYS_STIFF, Math.pow(jig, 0.6)), ze = 1 - 0.9 * Math.pow(jig, 0.5);
   var w0 = wr * wj / PHYS_STIFF, k = w0 * w0, c = 2 * ze * w0;
   if (n.free) physFree(n, h, k, c, rag, jig); else physJoint(n, h, k, c, rag, jig, wj, ze);
   n.on = true;
+}
+/* back from limp to the keyed pose, without dipping through the floor on the way */
+function physGetUp(n, h) {
+  n.rec = Math.max(0, n.rec - h / PHYS_BACK); var e = n.rec * n.rec * (3 - 2 * n.rec), low = 0, i;
+  physSpin(n.q, _pb.copy(n.r0).multiplyScalar(e), 1);
+  if (!n.free) { if (n.par) n.o.add(_pa.copy(n.piv).applyQuaternion(n.qt)).sub(_pb.copy(n.piv).applyQuaternion(n.q)); return; }
+  n.o.addScaledVector(n.d0, e);
+  if (!n.pts) return;
+  _pc.copy(n.a1.c).applyQuaternion(n.q).add(n.o);
+  for (i = 0; i < n.pts.length; i++) low = Math.min(low, _pc.y + _pa.copy(n.pts[i]).applyQuaternion(n.q).y - (i ? 0 : n.round));
+  n.o.y -= low * Math.min(1, e * 5);
 }
 /* the root of a rig, or something loose in the world */
 function physFree(n, h, k, c, rag, jig) {
@@ -5691,7 +5791,7 @@ function physPoints(S, n) {
   n.rq = null;
   S.nodes.forEach(function (m) {
     m.stiff = false; if (m === n || !m.par) return;
-    if (m.set && m.set.rag && !(m.x && m.x.name === 'UpperTorso')) return; /* an R15 body is two blocks: both land */
+    if (m.rg > 0 && !(m.x && m.x.name === 'UpperTorso')) return; /* an R15 body is two blocks: both land */
     if (m.par !== n && !m.par.stiff) return;
     m.stiff = true;
     m.rq = new PQ().copy(m.a1.q); m.ro = new PV().copy(m.a1.p).multiply(m.fs).add(m.fo);
@@ -5732,7 +5832,7 @@ function physJoint(n, h, k, c, rag, jig, wj, ze) {
     n.side.sub(lev);
   }
   if (!rag) n.limp = false; else if (!n.limp) { n.limp = true; physCap(n.w, 7); }
-  var r = _pb.copy(lev).applyQuaternion(n.q), k2 = lev.lengthSq() + size.lengthSq() / 18 + 0.02;
+  var r = _pb.copy(lev).applyQuaternion(n.q), k2 = n.k2 = lev.lengthSq() + size.lengthSq() / 18 + 0.02;
   /* the joint speeds up or slows down and the part lags behind */
   _pc.copy(vJ).sub(n.vj); physCap(_pc, 25); n.vj.copy(vJ);
   n.w.addScaledVector(_pd.copy(r).cross(_pc), -1 / k2);
@@ -5814,6 +5914,108 @@ function physRoll(n, J, rad) {
   n.q.premultiply(_pq.setFromAxisAngle(_pa, t)).normalize(); return true;
 }
 
+/* ---- getting hit ----
+   Every solid part is one or more boxes (or a ball). A box that overlaps a limp part pushes it out and hands over its speed, so
+   a punch throws a body and a car carries it along. A hit on an arm or a leg also pulls the body it hangs from. */
+var _h1 = new PV(), _h2 = new PV(), _h3 = new PV(), _h4 = new PV(), _h5 = new PV(), _h6 = new PV(), _h7 = new PV(), _k1 = new PV(), _k2 = new PV(), _k3 = new PV(), _k4 = new PV();
+function physShape() { return { c: new PV(), u: [new PV(), new PV(), new PV()], h: [0, 0, 0], ball: false }; }
+var _boxA = physShape(), _boxB = physShape();
+/* the pieces a ready-made prop is built from, so you can hit the trunk of a tree and not the air around it */
+function physPieces(p) {
+  if (p.col) return p.col;
+  propBuild(p);
+  p.col = p.parts.map(function (q) {
+    var ring = q[0] === 't', turned = !!(q[8] || q[9] || q[10]);
+    return { c: new PV(q[1] - p.mid[0], q[2] - p.mid[1], q[3] - p.mid[2]), h: ring ? [q[4] / 2, q[4] / 2, q[5] / 2] : [q[4] / 2, q[5] / 2, q[6] / 2], q: turned ? quatFromDeg([q[8] || 0, q[9] || 0, q[10] || 0]) : null };
+  }).filter(function (b) { return Math.max(b.h[0], b.h[1], b.h[2]) > 0.12; }).sort(function (a, b) { return b.h[0] * b.h[1] * b.h[2] - a.h[0] * a.h[1] * a.h[2]; }).slice(0, 14);
+  return p.col;
+}
+/* once per frame: which parts are solid now, and how big their boxes are */
+function physSolids(S) {
+  S.solid = S.nodes.filter(function (n) { return !n.ghost && n.a1.a < 0.95; });
+  S.solid.forEach(function (n) {
+    var s = n.a1.s, sh = n.x ? n.x.shape : '', P = typeof PROPS !== 'undefined' && PROPS[sh];
+    n.rad = s.length() / 2; n.one = [{ c: new PV(), h: [s.x / 2, s.y / 2, s.z / 2], q: null, ball: false }];
+    if (sh === 'ball' || (P && PROP_BALL[sh])) { n.one[0].ball = true; n.rad = s.x / 2; }
+    n.boxes = n.one;
+    if (P && !n.one[0].ball) {
+      var kx = s.x / P.size[0], ky = s.y / P.size[1], kz = s.z / P.size[2], ka = (kx + ky + kz) / 3;
+      n.boxes = physPieces(P).map(function (b) { return { c: new PV(b.c.x * kx, b.c.y * ky, b.c.z * kz), h: b.q ? [b.h[0] * ka, b.h[1] * ka, b.h[2] * ka] : [b.h[0] * kx, b.h[1] * ky, b.h[2] * kz], q: b.q, ball: false }; });
+    }
+  });
+}
+function physPlace(n, b, out) {
+  out.c.copy(b.c).add(n.a1.c).applyQuaternion(n.q).add(n.o); out.h = b.h; out.ball = b.ball; if (b.ball) return out;
+  _pq.copy(n.q); if (b.q) _pq.multiply(b.q);
+  out.u[0].set(1, 0, 0).applyQuaternion(_pq); out.u[1].set(0, 1, 0).applyQuaternion(_pq); out.u[2].set(0, 0, 1).applyQuaternion(_pq); return out;
+}
+/* the point of a box or ball that is nearest to p */
+function physNearest(B, p, out) {
+  var d = _h1.copy(p).sub(B.c), i, l; out.copy(B.c);
+  if (B.ball) { l = d.length(); return out.addScaledVector(d, l > B.h[0] ? B.h[0] / l : 1); }
+  for (i = 0; i < 3; i++) out.addScaledVector(B.u[i], Math.max(-B.h[i], Math.min(B.h[i], d.dot(B.u[i]))));
+  return out;
+}
+/* do they overlap? n becomes the way out for B, p the spot where they touch; returns how deep */
+function physTouch(A, B, n, p) {
+  if (A.ball || B.ball) {
+    var ball = B.ball ? B : A, other = B.ball ? A : B; physNearest(other, ball.c, p); n.copy(ball.c).sub(p);
+    var l = n.length(), deep = ball.h[0] - l; if (deep <= 0) return 0;
+    if (l < 1e-5) n.copy(ball.c).sub(other.c); if (n.lengthSq() < 1e-9) n.set(0, 1, 0); n.normalize(); if (!B.ball) n.negate();
+    return deep;
+  }
+  var d = _h2.copy(B.c).sub(A.c), best = 1e9, i, k, u, ra, rb, s, o;
+  for (i = 0; i < 6; i++) {
+    u = i < 3 ? A.u[i] : B.u[i - 3]; ra = rb = 0;
+    for (k = 0; k < 3; k++) { ra += A.h[k] * Math.abs(A.u[k].dot(u)); rb += B.h[k] * Math.abs(B.u[k].dot(u)); }
+    s = d.dot(u); o = ra + rb - Math.abs(s); if (o <= 0) return 0;
+    if (o < best) { best = o; n.copy(u).multiplyScalar(s < 0 ? -1 : 1); }
+  }
+  physNearest(A, B.c, _h3); physNearest(B, _h3, _h4); physNearest(A, _h4, _h3); p.copy(_h3).add(_h4).multiplyScalar(0.5);
+  return best;
+}
+/* how fast the spot p of a part moves */
+function physSpeedAt(n, p, out) {
+  if (n.rec <= 0 && (n.rg > 0 || n.jg > 0)) return n.free ? out.copy(n.w).cross(_h1.copy(p).sub(n.C)).add(n.v) : out.copy(n.w).cross(_h1.copy(p).sub(n.J)).add(n.vj);
+  return out.copy(n.wt).cross(_h1.copy(p).sub(n.o)).add(n.vt);
+}
+/* changes the speed of the spot p by D, sharing it between the limb and the body it belongs to */
+function physKick(n, p, D) {
+  var m = D.length(); if (m < 1e-4) return;
+  var d = _k1.copy(D).divideScalar(m), x = _k2, y = _k3, R = n.root, share = 0.35, a, j, q;
+  if (n.free) { x.copy(p).sub(n.C).cross(d); j = m / (1 + x.lengthSq() / n.I); n.v.addScaledVector(d, j); n.w.addScaledVector(x, j / n.I); physCap(n.w, 30); physCap(n.v, 110); return; }
+  x.copy(p).sub(n.J).cross(d); a = x.lengthSq() / n.k2 + 0.12;
+  if (R) { y.copy(p).sub(R.C).cross(d); a += share * (1 + y.lengthSq() / R.I); }
+  j = m / a; n.w.addScaledVector(x, j / n.k2); physCap(n.w, 35);
+  if (R) { R.v.addScaledVector(d, share * j); R.w.addScaledVector(y, share * j / R.I); physCap(R.v, 110); physCap(R.w, 30); }
+  for (q = n.par; q && q !== R && q.rg > 0 && q.J; q = q.par) { q.w.addScaledVector(_k4.copy(p).sub(q.J).cross(d), 0.3 * j / q.k2); physCap(q.w, 35); }
+}
+function physHits(S) {
+  var i, j, k, n, A, deep, half, vn, rel = _h5, nrm = _h6, spot = _h7, D = new PV(), calm;
+  for (i = 0; i < S.solid.length; i++) { n = S.solid[i]; n.mid.copy(n.a1.c).applyQuaternion(n.q).add(n.o); }
+  for (i = 0; i < S.hurt.length; i++) {
+    n = S.hurt[i]; if (!n.one || (!n.free && !n.J) || (n.free && !n.C)) continue;
+    for (j = 0; j < S.solid.length; j++) {
+      A = S.solid[j]; if (A.grp === n.grp) continue;
+      k = A.rad + n.rad; if (A.mid.distanceToSquared(n.mid) > k * k) continue;
+      half = A.rg > 0 ? 0.5 : 1; /* two limp things share the push */
+      for (k = 0; k < A.boxes.length; k++) {
+        deep = physTouch(physPlace(A, A.boxes[k], _boxA), physPlace(n, n.one[0], _boxB), nrm, spot); if (!deep) continue;
+        physSpeedAt(n, spot, rel).sub(physCap(physSpeedAt(A, spot, D), 110)); calm = D.lengthSq() < 0.4 && rel.lengthSq() < 3;
+        vn = rel.dot(nrm);
+        var out = Math.min(5, deep * 14), dv = out - vn; if (vn < -5) dv += -0.2 * vn; /* a hard hit bounces off a little */
+        if (dv > 0) {
+          rel.addScaledVector(nrm, -vn); var slide = rel.length(); /* and what slides past drags it along */
+          D.copy(nrm).multiplyScalar(dv); if (slide > 1e-4) D.addScaledVector(rel, -Math.min(1, 0.5 * dv / slide));
+          physKick(n, spot, D.multiplyScalar(half * Math.sqrt(n.rg)));
+        }
+        if (n.free) n.o.addScaledVector(nrm, Math.min(0.1, deep * 0.35) * half); else if (n.root) n.root.o.addScaledVector(nrm, Math.min(0.05, deep * 0.2) * half);
+        if (calm) { n.w.multiplyScalar(0.95); if (n.free) n.v.multiplyScalar(0.96); }
+      }
+    }
+  }
+}
+
 /* ---- showing it ---- */
 /* called once each time the rig is posed; edits are noticed by comparing what the physics depends on */
 function physPrep(f) {
@@ -5853,21 +6055,32 @@ function setPhysOn(on) {
   toast(physOn ? 'Physics preview on' : 'Physics preview off: you see the keyed pose');
 }
 
-/* ---- turning it into keys ---- */
-/* writes the simulated motion into P's tracks (P must be the live project) and switches the physics of those parts off */
+/* ---- turning it into pose keys ---- */
+/* Writes the simulated motion into the tracks of the current project and switches the physics of those parts off. Only the
+   stretches where physics is at work are written; your own keys outside them stay as they are. */
 function physBakeInto() {
   var sig = physSig(); if (!sig) return 0;
   var S = physBuild(sig), L = proj.length, step = Math.max(1, Math.round(proj.fps / 30)), ids = Object.keys(S.out), made = {};
   physRun(S, L);
   function r3(v) { return Math.round(v * 1000) / 1000; }
   ids.forEach(function (id) {
-    var x = exOf(id), P = PART[id], sized = !x && trackHasS(proj.tracks[id]), root = !x && !partParent(id), ks = [], f;
-    for (f = 0; f <= L; f = (f < L && f + step > L) ? L : f + step) {
+    var x = exOf(id), P = PART[id], old = proj.tracks[id] || [], sized = !x && trackHasS(old), root = !x && !partParent(id), act = S.act[id], runs = [], f, i;
+    for (f = 0; f <= L; f++) if (act[f]) {
+      i = f; while (f < L && act[f + 1]) f++;
+      var a = Math.max(0, i - 1), b = Math.min(L, f + 1), a1 = null, b1 = null;
+      old.forEach(function (k) { if (k.t <= a) a1 = k.t; if (k.t >= b && b1 == null) b1 = k.t; }); /* start and end on a key, so no curve is cut in half */
+      if (a1 == null) a1 = a; if (b1 == null) b1 = b; b1 = Math.min(L, Math.max(b, b1));
+      if (runs.length && a1 <= runs[runs.length - 1][1]) runs[runs.length - 1][1] = Math.max(b1, runs[runs.length - 1][1]); else runs.push([a1, b1]);
+    }
+    var was = {}; runs.forEach(function (r) { old.forEach(function (k) { if (k.t === r[0] || k.t === r[1]) was[k.t] = k.e; }); }); /* the keys at both ends keep their easing, so the motion next to them stays the same */
+    function key(f) {
       var o = S.out[id][f], v = evalTrack(id, f, true), p = [o[4], o[5], o[6]];
       if (!x) p = [p[0] - P.pivot[0], p[1] - P.pivot[1] - (root ? BASE_Y : 0), p[2] - P.pivot[2]];
-      ks.push(mkKey(f, degFromQuat(new PQ(o[0], o[1], o[2], o[3])).map(r3), p.map(r3), 'linear', (x || sized) ? v.s : null, x ? v.a : null));
+      return mkKey(f, degFromQuat(new PQ(o[0], o[1], o[2], o[3])).map(r3), p.map(r3), (was[f] || 'linear'), (x || sized) ? v.s : null, x ? v.a : null);
     }
-    made[id] = ks;
+    var ks = old.filter(function (k) { return !runs.some(function (r) { return k.t >= r[0] && k.t <= r[1]; }); });
+    runs.forEach(function (r) { for (f = r[0]; f <= r[1]; f = (f < r[1] && f + step > r[1]) ? r[1] : f + step) ks.push(key(f)); });
+    ks.sort(function (p, q) { return p.t - q.t; }); made[id] = ks;
   });
   ids.forEach(function (id) { proj.tracks[id] = made[id]; delete proj.phys[id]; });
   return ids.length;
@@ -5877,9 +6090,9 @@ function physBake() {
   if (playing) pause(); pushHist();
   var n = physBakeInto();
   selKeys.clear(); clearScratch(); applyPose(); refreshInspector(); physMarks(); needTL = true; markDirty(); syncEase();
-  toast('Physics turned into keys on ' + n + (n === 1 ? ' part' : ' parts') + '. Undo brings the sliders back.');
+  toast('Physics turned into pose keys on ' + n + (n === 1 ? ' part' : ' parts') + '. Undo brings the ragdoll keys back.');
 }
-/* a Roblox animation only holds keys, so exports are made from a baked copy */
+/* a Roblox animation only holds pose keys, so exports are made from a baked copy */
 function physBaked(fn) {
   if (!physIds().length) return fn();
   var live = proj;
@@ -5893,63 +6106,91 @@ function physTargets() {
   if (symmetry) selIds().forEach(function (id) { var o = MIRROR_OF[id]; if (o && ids.indexOf(o) < 0) ids.push(o); });
   return ids;
 }
-function physSet(ids, ch) {
+/* Changes the physics at the playhead. With auto-key on that makes a key there, which counts until the next one. With auto-key
+   off it changes the key that is in force now. The first key of all may cover the whole animation (auto-key off, or frame 0). */
+function physSet(ids, ch, here) { /* here: always make the key at the playhead */
+  if (playing) pause(); roundCur();
   if (!proj.phys) proj.phys = {};
+  var f = Math.round(cur);
   ids.forEach(function (id) {
-    var o = physOf(id) || { rag: 0, jig: 0, at: 0 }, v = physNorm({ rag: ch.rag == null ? o.rag : ch.rag, jig: ch.jig == null ? o.jig : ch.jig, at: ch.at == null ? o.at : ch.at });
-    if (v) proj.phys[id] = v; else delete proj.phys[id];
+    var ks = (physOf(id) || []).map(function (k) { return { t: k.t, rag: k.rag, jig: k.jig }; }), now = physAt(ks, f), k = null;
+    ks.forEach(function (q) { if (q.t === f) k = q; });
+    if (!k && !autoKey && !here) k = now === PHYS_OFF ? null : now;
+    if (!k) { k = { t: autoKey || here ? f : 0, rag: now.rag, jig: now.jig }; ks.push(k); }
+    if (ch.rag != null) k.rag = ch.rag; if (ch.jig != null) k.jig = ch.jig;
+    var v = physNorm(ks); if (v) proj.phys[id] = v; else delete proj.phys[id];
   });
-  physChecked = 0; applyPose(); refreshPhysPanel(); physMarks(); needTL = true; markDirty();
+  physChanged();
 }
+function physChanged() { physChecked = 0; applyPose(); refreshPhysPanel(); physMarks(); if (typeof krowSync === 'function') krowSync(); needTL = true; markDirty(); }
+/* the whole rig a part belongs to, or just the part when it is a prop */
 function physRigIds(id) {
-  var x = exOf(id), rid = x ? ownerRig(x) : null;
-  if (rid) return rigParts(rid).map(function (p) { return p.id; });
-  return ORDER.slice();
+  var x = exOf(id); if (x && x.kind !== 'rig') return [id];
+  return x ? rigParts(x.rig).map(function (p) { return p.id; }) : ORDER.slice();
+}
+/* the two things you want most: fall down here, get up here */
+function physLimp(ids, on) {
+  pushHist(); physSet(ids, { rag: on ? 100 : 0 }, true);
+  var f = Math.round(cur), who = ids.length > 1 ? 'The rig' : attachLabel(ids[0]);
+  toast(on ? who + ' goes limp at frame ' + f + (ids.some(function (id) { var ks = physOf(id); return ks && ks[ks.length - 1].rag > 0; }) ? '. Move the playhead and press GET UP to end it.' : '.') : who + ' gets up at frame ' + f + '.');
+}
+function physClear(ids) {
+  if (!ids.some(physOf)) { toast('There is no physics here'); return; }
+  pushHist(); ids.forEach(function (id) { if (proj.phys) delete proj.phys[id]; }); physChanged(); toast('Ragdoll and jiggle removed');
 }
 function buildPhysPanel(body) {
   var box = mk('div', 'ppanel'); box.id = 'ppanel'; body.appendChild(box);
   box.appendChild(mk('div', 'sec', 'PHYSICS'));
+  function btn(host, id, label, tip, fn) { var b = mk('button', null, label); b.type = 'button'; b.id = id; b.title = tip; b.addEventListener('click', fn); host.appendChild(b); return b; }
+  var two = mk('div', 'pduo');
+  btn(two, 'phLimp', 'GO LIMP HERE', 'The whole rig goes limp at the playhead', function () { physLimp(physRigIds(sel), true); });
+  btn(two, 'phUp', 'GET UP HERE', 'The whole rig gets up at the playhead and follows your keys again', function () { physLimp(physRigIds(sel), false); });
+  box.appendChild(two);
   function slider(key, label, tip) {
     var row = mk('div', 'prow'), lab = mk('label', 'ilab', label), r = document.createElement('input'), n = document.createElement('input');
     row.title = tip; r.type = 'range'; n.type = 'number'; r.id = 'phr-' + key; n.id = 'phn-' + key; lab.htmlFor = n.id;
     [r, n].forEach(function (e) { e.min = 0; e.max = 100; e.step = 1; }); r.setAttribute('aria-label', label + ' amount');
     r.addEventListener('input', function () { var c = {}; c[key] = Number(r.value); beginEdit(); physSet(physTargets(), c); });
-    n.addEventListener('change', function () { var c = {}; c[key] = evNum(n.value, 0, 0, 100); beginEdit(); physSet(physTargets(), c); endEdit(); n.value = Math.round(c[key]); });
+    n.addEventListener('change', function () { var c = {}; c[key] = Math.round(evNum(n.value, 0, 0, 100)); beginEdit(); physSet(physTargets(), c); endEdit(); n.value = c[key]; });
     row.appendChild(lab); row.appendChild(r); row.appendChild(n); box.appendChild(row);
     return { row: row, r: r, n: n };
   }
-  var rag = slider('rag', 'RAGDOLL', 'How limp the part is. 0 follows your keys, 100 hangs and falls freely.');
-  var jig = slider('jig', 'JIGGLE', 'How bouncy the part is. 0 is stiff, 100 wobbles a lot after every move.');
-  var ar = mk('div', 'prow at'), al = mk('label', 'ilab', 'STARTS AT FRAME'), an = document.createElement('input'), ab = mk('button', null, 'PLAYHEAD');
-  an.type = 'number'; an.min = 0; an.max = 3000; an.step = 1; an.id = 'phn-at'; al.htmlFor = an.id; ab.type = 'button'; ab.id = 'phAt'; ab.title = 'Start the ragdoll at the playhead';
-  ar.title = 'The part follows your keys until this frame, then goes limp.';
-  an.addEventListener('change', function () { beginEdit(); physSet(physTargets(), { at: evNum(an.value, 0, 0, 3000) }); endEdit(); });
-  ab.addEventListener('click', function () { if (playing) pause(); pushHist(); physSet(physTargets(), { at: Math.round(cur) }); });
-  ar.appendChild(al); ar.appendChild(an); ar.appendChild(ab); box.appendChild(ar);
+  var rag = slider('rag', 'RAGDOLL', 'How limp this part is from the playhead on. 0 follows your keys, 100 hangs and falls freely.');
+  var jig = slider('jig', 'JIGGLE', 'How bouncy this part is from the playhead on. 0 is stiff, 100 wobbles a lot after every move.');
+  var note = mk('div', 'pnote', ''); note.id = 'phNote'; box.appendChild(note);
   var bt = mk('div', 'ibtns');
-  function btn(id, label, tip, fn) { var b = mk('button', null, label); b.type = 'button'; b.id = id; b.title = tip; b.addEventListener('click', fn); bt.appendChild(b); return b; }
-  var all = btn('phAll', 'USE ON WHOLE RIG', 'Give every part of this rig the same ragdoll and jiggle', function () {
-    var v = physOf(sel) || { rag: 0, jig: 0, at: 0 }, ids = physRigIds(sel); pushHist(); physSet(ids, { rag: v.rag, jig: v.jig, at: v.at });
-    toast((v.rag || v.jig) ? 'Same physics on all ' + ids.length + ' parts of this rig' : 'Physics removed from this rig');
+  var all = btn(bt, 'phAll', 'USE ON WHOLE RIG', 'Give every part of this rig the same ragdoll and jiggle keys as this one', function () {
+    var v = physOf(sel), ids = physRigIds(sel); pushHist(); if (!proj.phys) proj.phys = {};
+    ids.forEach(function (id) { if (id === sel) return; if (v) proj.phys[id] = JSON.parse(JSON.stringify(v)); else delete proj.phys[id]; });
+    physChanged(); toast(v ? 'Same physics on all ' + ids.length + ' parts of this rig' : 'Physics removed from this rig');
   });
-  var pv = btn('phOn', 'PREVIEW', 'Show or hide the physics in the viewport', function () { setPhysOn(!physOn); });
-  var bk = btn('phBake', 'TURN INTO KEYS', 'Write the physics into normal keyframes you can edit', physBake);
+  var pv = btn(bt, 'phOn', 'PREVIEW', 'Show or hide the physics in the viewport', function () { setPhysOn(!physOn); });
+  var bk = btn(bt, 'phBake', 'TURN INTO KEYS', 'Write the physics into normal pose keys you can edit', physBake);
+  var cl = btn(bt, 'phClear', 'CLEAR', 'Remove all ragdoll and jiggle keys from this rig', function () { physClear(physRigIds(sel)); });
   box.appendChild(bt);
-  PUI = { rag: rag, jig: jig, ar: ar, an: an, all: all, pv: pv, bk: bk };
+  PUI = { rag: rag, jig: jig, note: note, all: all, pv: pv, bk: bk, cl: cl };
+}
+/* 'Limp from frame 30 to 90' */
+function physWords(ks) {
+  if (!ks) return 'No physics. Move the playhead to where it should start.';
+  var out = [], from = null;
+  ks.forEach(function (k) { if (k.rag && from == null) from = k.t; if (!k.rag && from != null) { out.push(from + ' to ' + k.t); from = null; } });
+  if (from != null) { if (!from && !out.length) return 'Limp the whole time'; out.push(from + ' to the end'); }
+  return out.length ? 'Limp from frame ' + out.slice(0, 3).join(', ') + (out.length > 3 ? '…' : '') : 'Jiggles from frame ' + ks[0].t;
 }
 function refreshPhysPanel() {
   if (!PUI) return;
-  var v = physOf(sel) || { rag: 0, jig: 0, at: 0 }, ae = document.activeElement;
+  var ks = physOf(sel), v = physAt(ks, cur), ae = document.activeElement, w = physWords(ks), one = physRigIds(sel).length < 2;
   ['rag', 'jig'].forEach(function (k) { var u = PUI[k]; if (ae !== u.r || Number(u.r.value) !== v[k]) u.r.value = v[k]; if (ae !== u.n) u.n.value = v[k]; });
-  PUI.ar.hidden = !v.rag; if (ae !== PUI.an) PUI.an.value = v.at;
-  PUI.pv.classList.toggle('on', physOn); PUI.pv.setAttribute('aria-pressed', physOn ? 'true' : 'false');
-  PUI.bk.disabled = !physIds().length;
+  if (PUI.note.textContent !== w) PUI.note.textContent = w;
+  PUI.all.hidden = one; PUI.pv.classList.toggle('on', physOn); PUI.pv.setAttribute('aria-pressed', physOn ? 'true' : 'false');
+  PUI.bk.disabled = PUI.cl.disabled = !physIds().length;
 }
 /* a small mark next to the name of every track that has physics */
 function physMarks() {
   document.querySelectorAll('#tracks .row[data-id]').forEach(function (r) {
     var v = physOf(r.dataset.id), nm = r.querySelector('.nm'); if (!nm) return;
-    nm.classList.toggle('phys', !!v); nm.title = v ? 'Physics: ragdoll ' + v.rag + ', jiggle ' + v.jig : '';
+    nm.classList.toggle('phys', !!v); nm.title = v ? physWords(v) : '';
   });
 }
 
@@ -6894,6 +7135,7 @@ function hwDispose(I) {
   if (I.x3) { try { hwCtx(I, function () { Object.keys(X3).forEach(function (id) { disposeExtra(id); }); }); } catch (err) {} }
   if (I.group && I.group.parent) I.group.parent.remove(I.group);
   if (I.mat && I.mat.dispose) I.mat.dispose();
+  if (I.own) I.own.forEach(function (m) { m.dispose(); });
   if (I.el && I.el.parentNode) I.el.parentNode.removeChild(I.el);
 }
 function worldDrop(key) {
@@ -6969,6 +7211,10 @@ function worldReady(I, c) {
     var torso = null;
     HW_PARTS.forEach(function (T) {
       var head = T.id === 'Head', g = new THREE.Group(), mesh = new THREE.Mesh(head ? T.mesh.geometry : HW.geo.parts[T.id], head ? T.mesh.material : HW.geo.one[T.id]);
+      if (P.looks && P.looks.main) { /* a skin or face of its own needs materials of its own */
+        mesh.material = head ? T.mesh.material.map(function (m) { m = m.clone(); m.map = null; return m; }) : HW.geo.one[T.id].clone(); if (!head) mesh.material.map = null;
+        (I.own = I.own || []).push.apply(I.own, head ? mesh.material : [mesh.material]);
+      } else mesh.userData.look = 'classic|' + (head ? 'smile' : '') + '|' + (T.isRoot ? LOOK.slate : LOOK.pale);
       mesh.position.set(T.off[0], T.off[1], T.off[2]); g.add(mesh); g.position.set(T.pivot[0], T.pivot[1], T.pivot[2]);
       var q = { id: T.id, size: T.size, pivot: T.pivot, off: T.off, isRoot: !!T.isRoot, g: g, mesh: mesh, edges: HW.dead, joint: HW.dead };
       I.parts.push(q); I.pmap[T.id] = q;
@@ -7528,6 +7774,484 @@ function openProps() { togglePop('props', $('#propsbtn'), propsPop); }
 $('#propsbtn').addEventListener('click', function (e) { e.stopPropagation(); openProps(); });
 
 
+/* ---------- SKINS AND FACES ----------
+   proj.looks[rig] = { skin: [{ t: frame, v: name }], face: [{ t, v }] }, where rig is 'main' or the id of an added rig.
+   A key counts from its frame until the next one, like switching a picture; before the first key a rig looks classic.
+   Every skin is painted into one picture that all body parts share, so R6 and R15 rigs wear the same skins. A skin a person
+   wears can also carry a skin tone: 'hoodie:3'. The front of the head is its own picture: skin first, then the face on it. */
+function lkDark(hex, k) { var n = parseInt(hex.slice(1), 16), f = function (v) { v = k < 0 ? v * (1 + k) : v + (255 - v) * k; return Math.max(0, Math.min(255, Math.round(v))); }; return '#' + ((1 << 24) + (f(n >> 16) << 16) + (f(n >> 8 & 255) << 8) + f(n & 255)).toString(16).slice(1); }
+
+/* ---- faces: drawn on a 256 x 256 square, eyes at 94 and 162 ---- */
+var FACE_LIST = [], FACES = {};
+(function () {
+  var PI = Math.PI;
+  function F(id, label, draw) { var f = { id: id, label: label, draw: draw }; FACE_LIST.push(f); FACES[id] = f; }
+  function dot(c, x, y, rx, ry, col) { if (col) c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fill(); }
+  function arc(c, x, y, r, a, b, w) { c.lineWidth = w || 9; c.beginPath(); c.arc(x, y, r, a * PI, b * PI); c.stroke(); }
+  function line(c, p, w) { c.lineWidth = w || 9; c.beginPath(); c.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); }
+  function eyes(c, rx, ry, y) { dot(c, 94, y || 108, rx || 9, ry || 17); dot(c, 162, y || 108, rx || 9, ry || 17); }
+  function shut(c, up) { [94, 162].forEach(function (x) { if (up) arc(c, x, 118, 16, 1.12, 1.88, 8); else arc(c, x, 98, 16, 0.12, 0.88, 8); }); }
+  function smile(c) { arc(c, 128, 128, 52, 0.2, 0.8); }
+  function frown(c, y) { arc(c, 128, y || 192, 38, 1.2, 1.8); }
+  function brows(c, inY, outY) { line(c, [72, outY, 110, inY], 8); line(c, [184, outY, 146, inY], 8); }
+  function mouth(c, y, r, flat) { /* open and laughing */
+    c.save(); c.beginPath(); c.moveTo(128 - r, y); c.arc(128, y, r, PI, 0, true); c.closePath(); c.fill(); c.clip();
+    if (flat) { c.fillStyle = '#fff'; c.fillRect(128 - r, y - 2, r * 2, r * 0.3); }
+    dot(c, 128, y + r * 0.92, r * 0.55, r * 0.42, '#f0787f'); c.restore();
+  }
+  function teeth(c, x, y, w, h, n) {
+    c.save(); c.fillStyle = '#fff'; c.lineWidth = 7; c.lineJoin = 'round'; c.beginPath(); c.rect(x, y, w, h); c.fill(); c.stroke(); c.lineWidth = 4;
+    for (var i = 1; i < n; i++) { c.beginPath(); c.moveTo(x + w * i / n, y); c.lineTo(x + w * i / n, y + h); c.stroke(); } c.restore();
+  }
+  function wave(c, y, a) { c.lineWidth = 8; c.beginPath(); for (var i = 0; i <= 24; i++) { var x = 92 + i * 3, v = y + Math.sin(i / 24 * PI * 5) * a; if (i) c.lineTo(x, v); else c.moveTo(x, v); } c.stroke(); }
+  function wide(c, p) { [94, 162].forEach(function (x) { c.save(); c.lineWidth = 6; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, 104, 21, 0, 7); c.fill(); c.stroke(); c.restore(); dot(c, x, 104, p, p); }); }
+  function lids(c) { [94, 162].forEach(function (x) { c.beginPath(); c.arc(x, 106, 12, 0, PI); c.fill(); line(c, [x - 17, 105, x + 17, 105], 7); }); }
+  function heart(c, x, y, s) { c.beginPath(); c.moveTo(x, y + s); c.bezierCurveTo(x - s * 2, y - s * 0.4, x - s * 0.9, y - s * 1.5, x, y - s * 0.5); c.bezierCurveTo(x + s * 0.9, y - s * 1.5, x + s * 2, y - s * 0.4, x, y + s); c.fill(); }
+  function star(c, x, y, s) { c.beginPath(); for (var i = 0; i < 10; i++) { var a = -PI / 2 + i * PI / 5, r = i % 2 ? s * 0.45 : s; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); c.lineWidth = 4; c.stroke(); }
+  F('smile', 'Smile', function (c) { eyes(c); smile(c); });
+  F('happy', 'Happy', function (c) { shut(c, true); mouth(c, 138, 36, true); });
+  F('grin', 'Grin', function (c) { eyes(c); teeth(c, 84, 142, 88, 30, 6); });
+  F('laugh', 'Laughing', function (c) { line(c, [78, 92, 106, 107, 78, 122], 8); line(c, [178, 92, 150, 107, 178, 122], 8); mouth(c, 136, 46, true); });
+  F('neutral', 'Neutral', function (c) { eyes(c); line(c, [98, 162, 158, 162]); });
+  F('sad', 'Sad', function (c) { eyes(c, 9, 15, 112); brows(c, 74, 88); frown(c); });
+  F('cry', 'Crying', function (c) { eyes(c, 9, 15, 112); brows(c, 74, 88); frown(c, 196); ['94', '162'].forEach(function (x) { x = Number(x); c.fillStyle = '#58b4f5'; c.fillRect(x - 7, 128, 14, 46); dot(c, x, 176, 11, 13); }); });
+  F('angry', 'Angry', function (c) { eyes(c, 9, 14, 112); brows(c, 96, 76); frown(c, 190); });
+  F('rage', 'Furious', function (c) { eyes(c, 8, 11, 114); brows(c, 102, 72); teeth(c, 86, 148, 84, 34, 5); });
+  F('shock', 'Shocked', function (c) { wide(c, 7); dot(c, 128, 172, 17, 24); });
+  F('scared', 'Scared', function (c) { wide(c, 4); wave(c, 168, 8); });
+  F('sleepy', 'Sleepy', function (c) { lids(c); dot(c, 128, 164, 11, 9); });
+  F('asleep', 'Asleep', function (c) { shut(c); dot(c, 128, 164, 9, 8); c.font = '700 34px sans-serif'; c.fillText('z', 186, 74); c.font = '700 24px sans-serif'; c.fillText('z', 208, 52); });
+  F('blink', 'Blink', function (c) { shut(c); smile(c); });
+  F('wink', 'Wink', function (c) { dot(c, 94, 108, 9, 17); arc(c, 162, 98, 16, 0.12, 0.88, 8); smile(c); });
+  F('smug', 'Smug', function (c) { lids(c); c.lineWidth = 9; c.beginPath(); c.moveTo(100, 164); c.quadraticCurveTo(146, 172, 164, 144); c.stroke(); });
+  F('love', 'In love', function (c) { c.save(); c.fillStyle = '#e8364f'; heart(c, 94, 106, 19); heart(c, 162, 106, 19); c.restore(); mouth(c, 140, 32); });
+  F('amazed', 'Amazed', function (c) { c.save(); c.fillStyle = '#ffd84d'; star(c, 94, 106, 24); star(c, 162, 106, 24); c.restore(); mouth(c, 142, 32, true); });
+  F('dizzy', 'Dizzy', function (c) { [94, 162].forEach(function (x) { c.lineWidth = 5; c.beginPath(); for (var i = 0; i <= 44; i++) { var a = i * 0.36, r = 1 + i * 0.5; c.lineTo(x + Math.cos(a) * r, 106 + Math.sin(a) * r); } c.stroke(); }); wave(c, 166, 7); });
+  F('ko', 'Knocked out', function (c) { [94, 162].forEach(function (x) { line(c, [x - 14, 92, x + 14, 120]); line(c, [x + 14, 92, x - 14, 120]); }); line(c, [98, 160, 158, 160]); c.save(); c.fillStyle = '#f0787f'; c.lineWidth = 4; c.beginPath(); c.moveTo(130, 163); c.lineTo(130, 178); c.arc(141, 178, 11, PI, 0, true); c.lineTo(152, 163); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  F('tongue', 'Tongue out', function (c) { eyes(c); smile(c); c.save(); c.fillStyle = '#f0787f'; c.lineWidth = 4; c.beginPath(); c.moveTo(128, 180); c.lineTo(130, 196); c.arc(142, 194, 12, PI, 0, true); c.lineTo(154, 172); c.closePath(); c.fill(); c.stroke(); c.restore(); });
+  F('talk', 'Talking', function (c) { eyes(c); dot(c, 128, 164, 22, 13); dot(c, 128, 170, 12, 5, '#f0787f'); });
+  F('shout', 'Shouting', function (c) { eyes(c, 9, 14, 100); mouth(c, 132, 50, true); });
+  F('confused', 'Confused', function (c) { eyes(c); line(c, [74, 80, 110, 80], 8); line(c, [146, 74, 182, 60], 8); wave(c, 166, 5); });
+  F('evil', 'Evil', function (c) { eyes(c, 9, 12, 112); brows(c, 98, 70); c.save(); c.beginPath(); c.moveTo(76, 142); c.quadraticCurveTo(128, 162, 180, 142); c.quadraticCurveTo(128, 214, 76, 142); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(96, 150); c.lineTo(112, 153); c.lineTo(104, 170); c.closePath(); c.moveTo(144, 153); c.lineTo(160, 150); c.lineTo(152, 170); c.closePath(); c.fill(); c.restore(); });
+})();
+
+/* ---- where every side of the body sits in the picture: [x, y, width, height] and the units it is painted in ----
+   Heads and torsos are 200 wide, arms and legs 100; all are 200 tall. On sides, x runs from the front to the back. On the front
+   and back of arms and legs, x runs from the outside to the inside, so left and right are mirror images. */
+var SKIN_SIZE = 1024, SKIN_AT = {
+  hf: [12, 12, 192, 192, 200, 200], hs: [224, 12, 192, 192, 200, 200], hb: [436, 12, 192, 192, 200, 200], ht: [648, 12, 192, 192, 200, 200], hk: [860, 12, 64, 64, 200, 200],
+  tf: [12, 226, 256, 256, 200, 200], tb: [290, 226, 256, 256, 200, 200], ts: [568, 226, 128, 256, 100, 200], tt: [718, 226, 192, 96, 200, 100],
+  af: [12, 506, 116, 232, 100, 200], ab: [150, 506, 116, 232, 100, 200], ao: [288, 506, 116, 232, 100, 200], ai: [426, 506, 116, 232, 100, 200], at: [564, 506, 100, 100, 100, 100], ak: [564, 628, 100, 100, 100, 100],
+  lf: [12, 762, 116, 232, 100, 200], lb: [150, 762, 116, 232, 100, 200], lo: [288, 762, 116, 232, 100, 200], li: [426, 762, 116, 232, 100, 200], lt: [564, 762, 100, 100, 100, 100], lk: [564, 884, 100, 100, 100, 100]
+};
+var SKIN_TONES = ['#f8dcc0', '#eebf96', '#d39a6a', '#a56b41', '#74482b', '#4d2f1d'], ARM = 'af ab ao ai', LEG = 'lf lb lo li', TOR = 'tf tb ts', HEA = 'hf hs hb';
+/* a small paint box: on(cells, fn) paints in the units of each cell, b() is a rectangle, all() fills whole cells */
+function skinBox(cv) {
+  var c = cv.getContext('2d'), D = { c: c };
+  D.on = function (cells, fn) {
+    cells.split(' ').forEach(function (n) {
+      var a = SKIN_AT[n]; c.save(); c.beginPath(); c.rect(a[0] - 8, a[1] - 8, a[2] + 16, a[3] + 16); c.clip(); c.translate(a[0], a[1]); c.scale(a[2] / a[4], a[3] / a[5]); fn(c, a[4], a[5], n); c.restore();
+    });
+  };
+  D.all = function (cells, col) { D.on(cells, function (c, w, h) { c.fillStyle = col; c.fillRect(-20, -20, w + 40, h + 40); }); };
+  /* what touches an edge runs a little over it, so no seam shows */
+  D.b = function (cells, x, y, w, h, col) { D.on(cells, function (c, W, H) { var x0 = x <= 0 ? -20 : x, y0 = y <= 0 ? -20 : y, x1 = x + w >= W ? W + 20 : x + w, y1 = y + h >= H ? H + 20 : y + h; c.fillStyle = col; c.fillRect(x0, y0, x1 - x0, y1 - y0); }); };
+  D.p = function (cells, pts, col) { D.on(cells, function (c) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.closePath(); c.fill(); }); };
+  D.o = function (cells, x, y, r, col, ry) { D.on(cells, function (c) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, r, ry || r, 0, 0, 7); c.fill(); }); };
+  D.l = function (cells, pts, w, col) { D.on(cells, function (c) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); for (var i = 0; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]); c.stroke(); }); };
+  D.t = function (cells, s, x, y, px, col) { D.on(cells, function (c) { c.fillStyle = col; c.font = '800 ' + px + 'px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); }); };
+  /* the same scattered spots every time */
+  D.many = function (cells, n, seed, fn) { D.on(cells, function (c, w, h, name) { var s = seed + name.charCodeAt(0) * 31 + name.charCodeAt(1); function r() { s = (s * 16807 + 11) % 2147483647; return s / 2147483647; } for (var i = 0; i < n * w * h / 40000; i++) fn(c, r() * w, r() * h, r); }); };
+  return D;
+}
+var SKIN_LIST = [], SKINS = {};
+(function () {
+  function S(id, label, o) { o.id = id; o.label = label; SKIN_LIST.push(o); SKINS[id] = o; }
+  function hat(D, col, y) { D.all('ht', col); D.b(HEA, 0, 0, 200, y, col); }
+  function belt(D, col, gold, y) { D.b(TOR, 0, y || 166, 200, 20, col); if (gold) { D.b('tf', 84, (y || 166) - 2, 32, 24, gold); D.b('tf', 91, (y || 166) + 5, 18, 10, col); } }
+  function star(D, cells, x, y, r, col) { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; p.push(x + Math.cos(a) * q, y + Math.sin(a) * q); } D.p(cells, p, col); }
+  function beard(D, col) { D.p('hf', [-20, 100, 26, 112, 40, 130, 160, 130, 174, 112, 220, 100, 220, 220, -20, 220], col); D.b('hs', 0, 100, 60, 100, col); }
+
+  S('classic', 'Classic', { plain: true, tone: LOOK.pale, shirt: LOOK.slate });
+  S('starter', 'Starter', { tone: '#f5cd30', shirt: '#1f73bd', arm: null, pants: '#58a13f', shoe: null });
+  S('hoodie', 'Hoodie', { human: 1, tone: SKIN_TONES[1], hair: ['short', '#4a2f1d'], shirt: '#6a55d8', arm: ['#6a55d8', 168], pants: '#3d5d92', shoe: '#eef0f5', more: function (D) {
+    var d = '#5140b4'; D.p('tf', [48, 138, 152, 138, 168, 176, 32, 176], d); D.l('tf', [100, 40, 100, 134], 3, d); D.b(TOR, 0, 184, 200, 16, d); D.b(ARM, 0, 158, 100, 12, d);
+    D.p('tf', [58, -20, 142, -20, 100, 34], '#f1eefc'); D.p('tf', [30, -20, 64, -20, 104, 40, 90, 46], d); D.p('tf', [170, -20, 136, -20, 96, 40, 110, 46], d); D.l('tf', [84, 40, 82, 82], 4, '#fff'); D.l('tf', [116, 40, 118, 78], 4, '#fff'); D.p('tb', [36, -20, 164, -20, 148, 54, 100, 76, 52, 54], d);
+    D.b(LEG, 0, 178, 100, 5, '#c9cedb'); } });
+  S('overalls', 'Overalls', { human: 1, tone: SKIN_TONES[0], hair: ['long', '#c8622c'], shirt: '#ffd256', arm: ['#ffd256', 66], pants: '#4778b8', shoe: '#7a4a2b', more: function (D) {
+    var j = '#4778b8', d = '#36619b'; D.b('tf', 38, 66, 124, 134, j); D.b('ts', 0, 116, 100, 84, j); D.b('tb', 0, 100, 200, 100, j); D.b('tf', 0, 122, 200, 78, j); D.b('tf', 44, 0, 24, 72, j); D.b('tf', 132, 0, 24, 72, j); D.p('tb', [30, -20, 58, -20, 124, 104, 92, 104], j); D.p('tb', [170, -20, 142, -20, 76, 104, 108, 104], j);
+    D.b('tf', 68, 86, 64, 40, d); D.o('tf', 56, 74, 7, '#f2c14e'); D.o('tf', 144, 74, 7, '#f2c14e'); D.b(LEG, 0, 156, 100, 10, '#7ea5d6'); } });
+  S('suit', 'Suit', { human: 1, tone: SKIN_TONES[1], hair: ['short', '#231f20'], shirt: '#2a2e3a', arm: ['#2a2e3a', 162], pants: '#2a2e3a', shoe: '#121318', more: function (D) {
+    D.p('tf', [62, -20, 138, -20, 100, 120], '#fbfbfd'); D.p('tf', [90, -4, 110, -4, 106, 16, 114, 84, 100, 108, 86, 84, 94, 16], '#cf3340'); D.p('tf', [38, -20, 66, -20, 100, 122, 84, 116, 40, 44], '#1c1f28'); D.p('tf', [162, -20, 134, -20, 100, 122, 116, 116, 160, 44], '#1c1f28');
+    D.l('tf', [100, 124, 100, 220], 3, '#171a21'); D.o('tf', 108, 144, 5, '#0f1116'); D.o('tf', 108, 172, 5, '#0f1116'); D.p('tf', [140, 70, 168, 70, 168, 80, 140, 80], '#fbfbfd'); D.b(ARM, 0, 156, 100, 12, '#fbfbfd'); D.b('tb', 97, 120, 6, 80, '#1c1f28'); } });
+  S('ninja', 'Ninja', { human: 1, tone: SKIN_TONES[1], shirt: '#22242e', arm: ['#22242e', 170], glove: '#14151b', pants: '#22242e', shoe: '#14151b', more: function (D) {
+    D.all('hs hb ht hk', '#22242e'); D.b('hf', 0, 0, 200, 58, '#22242e'); D.b('hf', 0, 0, 16, 200, '#22242e'); D.b('hf', 184, 0, 16, 200, '#22242e'); D.b(HEA, 0, 34, 200, 20, '#d33a3f'); D.p('hb', [96, 50, 130, 120, 112, 126, 88, 56], '#d33a3f'); D.p('hb', [104, 50, 80, 130, 62, 122, 92, 48], '#b52c31');
+    D.p('tf', [70, -20, 130, -20, 100, 60], '#14151b'); D.l('tf', [150, -10, 60, 160], 5, '#14151b'); belt(D, '#d33a3f', null, 150); D.p('tf', [110, 168, 126, 168, 140, 214, 118, 214], '#b52c31'); [120, 134, 148].forEach(function (y) { D.b(ARM, 0, y, 100, 6, '#3b3e4d'); }); D.b(LEG, 0, 120, 100, 6, '#3b3e4d'); D.b(LEG, 0, 136, 100, 6, '#3b3e4d'); },
+    over: function (c) { c.fillStyle = '#22242e'; c.fillRect(-10, 108, 220, 110); c.fillStyle = '#2f3240'; c.fillRect(-10, 108, 220, 6); } });
+  S('knight', 'Knight', { human: 1, tone: SKIN_TONES[0], shirt: '#aeb9c8', arm: ['#aeb9c8', 162], glove: '#6f7b8d', pants: '#aeb9c8', shoe: '#6f7b8d', more: function (D) {
+    var l = '#8995a8', w = '#d5dde8'; D.all('hs hb ht hk', '#aeb9c8'); D.b('hf', 0, 0, 200, 50, '#aeb9c8'); D.b('hf', 0, 0, 30, 200, '#aeb9c8'); D.b('hf', 170, 0, 30, 200, '#aeb9c8'); D.b('hf', 0, 172, 200, 28, '#aeb9c8'); D.l('hf', [30, 50, 170, 50, 170, 172, 30, 172, 30, 50], 6, l); D.b('hb ht', 90, 0, 20, 200, l); D.b('hf', 90, 0, 20, 48, l); D.o('hs', 60, 96, 10, l);
+    D.p('tf', [58, 34, 142, 34, 142, 104, 100, 152, 58, 104], '#c43b41'); D.b('tf', 92, 44, 16, 92, '#fff'); D.b('tf', 68, 70, 64, 16, '#fff'); D.l('tf', [58, 34, 142, 34, 142, 104, 100, 152, 58, 104, 58, 34], 5, w); D.b(TOR, 0, 0, 200, 14, w); belt(D, '#5a4030', '#f2c14e', 170);
+    D.b(ARM, 0, 0, 100, 40, w); D.b(ARM, 0, 40, 100, 5, l); D.b(ARM, 0, 92, 100, 16, l); D.b(LEG, 0, 78, 100, 30, w); D.b(LEG, 0, 74, 100, 5, l); D.b(LEG, 0, 106, 100, 5, l); } });
+  S('robot', 'Robot', { tone: '#8fa3b8', ink: '#5ff0e0', shirt: '#8fa3b8', arm: null, glove: '#4c5a6b', pants: '#8fa3b8', shoe: '#4c5a6b', more: function (D) {
+    var k = '#4c5a6b', w = '#b9c8d8'; D.b('hf', 16, 34, 168, 140, k); D.b('hf', 24, 42, 152, 124, '#10202c'); D.o('hs', 100, 100, 40, k); D.o('hs', 100, 100, 24, '#f28a33'); D.b('hb', 40, 60, 120, 10, k); D.b('hb', 40, 84, 120, 10, k); D.b('hb', 40, 108, 120, 10, k); D.o('ht', 100, 100, 30, k); D.o('ht', 100, 100, 14, '#ff5d5d');
+    D.b('tf', 34, 34, 132, 96, k); D.b('tf', 42, 42, 116, 80, '#1c2b38'); D.l('tf', [52, 92, 74, 92, 84, 62, 98, 108, 110, 82, 148, 82], 5, '#5ff0e0'); D.o('tf', 52, 154, 9, '#ff5d5d'); D.o('tf', 80, 154, 9, '#ffd84d'); D.o('tf', 108, 154, 9, '#6fe36f'); D.b('tf', 128, 147, 40, 14, k); D.b('tb', 50, 40, 100, 110, w); [58, 78, 98, 118].forEach(function (y) { D.b('tb', 62, y, 76, 9, k); });
+    [70, 82, 94].forEach(function (y) { D.b(ARM, 0, y, 100, 7, k); D.b(LEG, 0, y, 100, 7, k); }); D.b(TOR, 0, 184, 200, 16, k); D.o('ao', 50, 28, 14, w); } });
+  S('zombie', 'Zombie', { tone: '#86b06c', hair: ['short', '#39422f'], shirt: '#7b5a45', arm: ['#7b5a45', 74], pants: '#46506a', shoe: null, more: function (D) {
+    var g = '#86b06c', d = '#5f8450'; D.p(ARM, [-20, 66, 14, 92, 30, 68, 50, 96, 68, 70, 84, 90, 120, 66, 120, 80, -20, 80], '#7b5a45'); D.p('tf', [120, 200, 132, 158, 148, 178, 164, 146, 184, 200], g); D.p('tf', [30, 60, 62, 52, 56, 84, 40, 90], g); D.p('tb', [60, 90, 104, 78, 96, 126, 70, 120], g); D.l('tf', [36, 66, 56, 82], 3, d);
+    D.p(LEG, [-20, 146, 12, 128, 28, 152, 46, 126, 66, 150, 84, 130, 120, 148, 120, 220, -20, 220], g); D.p('lf', [30, 60, 70, 54, 62, 92, 36, 96], g); D.l('hf', [142, 26, 168, 62], 5, d); [[146, 40, 158, 30], [152, 50, 166, 40], [158, 60, 172, 50]].forEach(function (p) { D.l('hf', p, 4, '#31402a'); }); D.o('hf', 34, 150, 12, d); D.o('hs', 60, 140, 14, d); D.many(ARM + ' ' + LEG, 9, 5, function (c, x, y, r) { if (y < 100) return; c.fillStyle = d; c.beginPath(); c.arc(x, y, 3 + r() * 5, 0, 7); c.fill(); }); } });
+  S('skeleton', 'Skeleton', { tone: '#17181f', shirt: '#17181f', arm: null, pants: '#17181f', shoe: null, more: function (D) {
+    var b = '#eee8d6', d = '#c9c1a8'; D.all('hf hs hb ht hk', b); D.p('hf', [100, 112, 110, 130, 90, 130], '#2a2720'); D.l('hf', [150, -10, 140, 24, 156, 40], 4, d); D.b('hs', 60, 150, 140, 60, '#17181f'); D.b('hb', 0, 150, 200, 60, '#17181f');
+    D.b('tf tb', 92, 0, 16, 172, b); [22, 52, 82, 112].forEach(function (y, i) { var w = 78 - i * 6; D.on('tf tb', function (c) { c.strokeStyle = b; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(100, y); c.quadraticCurveTo(100 - w, y - 2, 100 - w, y + 22); c.moveTo(100, y); c.quadraticCurveTo(100 + w, y - 2, 100 + w, y + 22); c.stroke(); }); D.b('ts', 0, y + 10, 100, 10, b); }); D.p('tf tb', [48, 164, 152, 164, 132, 196, 112, 184, 88, 184, 68, 196], b);
+    [ARM, LEG].forEach(function (q, i) { D.b(q, 41, 8, 18, 82, b); D.b(q, 41, 104, 18, 60, b); D.o(q, 50, 10, 15, b); D.o(q, 50, 97, 15, b); D.b(q, 18, 168, 64, 32, b); D.b(q, 34, 178, 4, 30, '#17181f'); D.b(q, 48, 178, 4, 30, '#17181f'); D.b(q, 62, 178, 4, 30, '#17181f'); D.all(i ? 'lk' : 'ak', b); }); } });
+  S('police', 'Police', { human: 1, tone: SKIN_TONES[2], hair: ['short', '#1d1a19'], shirt: '#2b4b86', arm: ['#2b4b86', 78], pants: '#1f2c49', shoe: '#101218', more: function (D) {
+    hat(D, '#1f2c49', 40); D.b('hf', 0, 34, 200, 13, '#0d0f15'); star(D, 'hf', 100, 17, 15, '#f2c14e'); D.p('tf', [70, -20, 130, -20, 100, 34], '#e9eef8'); D.p('tf', [92, 6, 108, 6, 112, 90, 100, 104, 88, 90], '#11131a'); D.b('tf', 28, 54, 44, 34, '#243f72'); D.b('tf', 128, 54, 44, 34, '#243f72'); star(D, 'tf', 150, 50, 17, '#f2c14e'); D.b('tf', 30, 44, 40, 9, '#f2c14e'); belt(D, '#101218', '#f2c14e'); D.b(ARM, 0, 72, 100, 7, '#1f2c49'); D.t('tb', 'POLICE', 100, 70, 36, '#f5f7fb'); D.p('ao', [30, 16, 70, 16, 70, 42, 50, 56, 30, 42], '#f2c14e'); } });
+  S('soldier', 'Soldier', { human: 1, tone: SKIN_TONES[2], shirt: '#6f7a4c', arm: ['#6f7a4c', 160], glove: '#2e3326', pants: '#6f7a4c', shoe: '#2b2620', more: function (D) {
+    hat(D, '#5e6841', 62); D.b('hs', 0, 0, 200, 92, '#5e6841'); D.b('hb', 0, 0, 200, 120, '#5e6841'); D.many('ht hs hb hf ' + TOR + ' ' + ARM + ' ' + LEG, 26, 9, function (c, x, y, r) { var p = r(); c.fillStyle = p < 0.4 ? '#4b5433' : p < 0.75 ? '#8d8a5c' : '#3a3a28'; c.beginPath(); c.ellipse(x, y, 9 + r() * 14, 6 + r() * 7, r() * 3, 0, 7); c.fill(); });
+    D.b('hf', 0, 60, 200, 150, SKIN_TONES[2]); D.toned = function (t) { D.b('hf', 0, 60, 200, 150, t); D.b('hs', 0, 92, 200, 120, t); D.b('hb', 0, 120, 200, 90, t); }; D.b(LEG, 0, 168, 100, 40, '#2b2620'); D.b(ARM, 0, 168, 100, 40, '#2e3326');
+    D.b('tf tb', 24, 22, 152, 134, '#4b5136'); D.b('ts', 0, 40, 100, 100, '#4b5136'); [34, 80, 126].forEach(function (x) { D.b('tf', x, 96, 40, 44, '#3b402b'); D.b('tf', x, 96, 40, 9, '#5d6444'); }); D.b('tf tb', 44, 0, 20, 30, '#4b5136'); D.b('tf tb', 136, 0, 20, 30, '#4b5136'); belt(D, '#2b2620', '#8d8a5c'); } });
+  S('astronaut', 'Astronaut', { human: 1, tone: SKIN_TONES[1], shirt: '#f3f5f9', arm: ['#f3f5f9', 162], glove: '#c4ccd9', pants: '#f3f5f9', shoe: '#c4ccd9', more: function (D) {
+    var g = '#c4ccd9', o = '#f28a33'; D.all('hs hb ht hk', '#f3f5f9'); D.b('hf', 0, 0, 200, 34, '#f3f5f9'); D.b('hf', 0, 176, 200, 30, '#f3f5f9'); D.b('hf', 0, 0, 22, 200, '#f3f5f9'); D.b('hf', 178, 0, 22, 200, '#f3f5f9'); D.l('hf', [24, 36, 176, 36, 176, 174, 24, 174, 24, 36], 8, '#6c7b90'); D.o('hs', 100, 104, 28, g); D.o('hs', 100, 104, 14, o);
+    D.b('tf', 42, 54, 116, 72, g); D.b('tf', 50, 62, 46, 26, '#27394e'); D.o('tf', 114, 74, 8, '#e14b4b'); D.o('tf', 138, 74, 8, '#4a86e8'); D.b('tf', 50, 98, 100, 8, '#8592a3'); D.b('tf', 50, 112, 60, 6, '#8592a3'); D.b('tb', 30, 20, 140, 130, g); D.b('tb', 46, 36, 48, 98, '#a9b4c4'); D.b('tb', 106, 36, 48, 98, '#a9b4c4'); belt(D, '#6c7b90', null, 172); D.b(ARM, 0, 44, 100, 12, o); D.b(LEG, 0, 60, 100, 12, o); D.b(ARM, 0, 156, 100, 8, '#6c7b90'); D.b(LEG, 0, 162, 100, 8, '#6c7b90'); } });
+  S('striker', 'Soccer player', { human: 1, tone: SKIN_TONES[3], hair: ['short', '#17120f'], shirt: '#d8323c', arm: ['#d8323c', 72], pants: null, shoe: '#16181f', more: function (D) {
+    D.b('tf tb', 0, 0, 34, 200, '#fff'); D.b('tf tb', 166, 0, 34, 200, '#fff'); D.b(ARM, 0, 62, 100, 10, '#fff'); D.p('tf', [74, -20, 126, -20, 100, 28], '#fff'); D.t('tf', '10', 100, 96, 70, '#fff'); D.t('tb', '10', 100, 98, 104, '#fff'); D.b(LEG, 0, 0, 100, 84, '#fff'); D.all('lt', '#fff'); D.b('lo', 40, 0, 14, 84, '#d8323c'); D.b(LEG, 0, 112, 100, 58, '#d8323c'); D.b(LEG, 0, 118, 100, 9, '#fff'); } });
+  S('hero', 'Superhero', { human: 1, tone: SKIN_TONES[1], hair: ['short', '#1a1a22'], shirt: '#2f63d6', arm: ['#2f63d6', 118], pants: '#2f63d6', shoe: '#d8323c', more: function (D) {
+    D.p('hf', [-20, 62, 82, 62, 100, 74, 118, 62, 220, 62, 220, 98, 128, 110, 100, 100, 72, 110, -20, 98], '#d8323c'); D.b('hs', 0, 62, 200, 26, '#d8323c'); D.b('hb', 0, 112, 200, 12, '#d8323c'); D.o('tf', 100, 74, 46, '#ffd84d'); D.p('tf', [112, 32, 74, 82, 98, 82, 86, 118, 128, 66, 102, 66], '#d8323c'); D.b(ARM, 0, 116, 100, 90, '#d8323c'); D.all('ak', '#d8323c'); D.b(ARM, 0, 112, 100, 8, '#ffd84d'); belt(D, '#ffd84d', null, 160); D.b(TOR, 0, 180, 200, 30, '#d8323c'); D.b(LEG, 0, 0, 100, 22, '#d8323c'); D.b(LEG, 0, 122, 100, 90, '#d8323c'); D.b(LEG, 0, 116, 100, 8, '#ffd84d'); } });
+  S('karate', 'Karate', { human: 1, tone: SKIN_TONES[1], hair: ['short', '#2b1d14'], shirt: '#f7f7f4', arm: ['#f7f7f4', 124], pants: '#f7f7f4', shoe: null, more: function (D, t) {
+    var d = '#d9d9d2'; D.b(HEA, 0, 34, 200, 18, '#d8323c'); D.p('tf', [66, -20, 134, -20, 100, 80], t); D.p('tf', [44, -20, 72, -20, 122, 116, 100, 124], d); D.p('tf', [156, -20, 128, -20, 60, 150, 84, 150], '#e9e9e3'); D.l('tf', [128, -20, 64, 150], 3, '#c6c6bd'); belt(D, '#1b1c22', null, 142); D.p('tf', [90, 160, 104, 160, 92, 208, 74, 206], '#1b1c22'); D.p('tf', [100, 160, 114, 160, 128, 204, 110, 208], '#1b1c22'); D.o('tf', 102, 152, 13, '#2e3038'); D.b(ARM, 0, 116, 100, 8, d); D.b(LEG, 0, 158, 100, 10, d); D.b(LEG, 0, 168, 100, 40, t); D.all('lk', t); } });
+  S('chef', 'Chef', { human: 1, tone: SKIN_TONES[0], hair: ['short', '#6b4226'], shirt: '#fafafa', arm: ['#fafafa', 150], pants: '#e8eaf0', shoe: '#16181f', more: function (D) {
+    hat(D, '#fafafa', 56); D.b(HEA, 0, 46, 200, 12, '#d7dbe4'); [30, 65, 100, 135, 170].forEach(function (x) { D.l(HEA, [x, -10, x, 42], 3, '#d7dbe4'); }); D.p('tf', [52, -20, 148, -20, 118, 34, 100, 44, 82, 34], '#d8323c'); D.l('tf', [128, 34, 128, 156], 3, '#cfd4de'); [58, 88, 118, 148].forEach(function (y) { D.o('tf', 78, y, 6, '#2a2e3a'); D.o('tf', 118, y, 6, '#2a2e3a'); }); D.b(ARM, 0, 140, 100, 10, '#d7dbe4');
+    D.on(LEG, function (c, w, h) { c.fillStyle = '#4a4f5e'; for (var y = -20; y < 168; y += 12) for (var x = -20; x < w + 20; x += 12) if (((x + y) / 12) % 2 === 0) c.fillRect(x, y, 12, Math.min(12, 168 - y)); }); } });
+  S('pirate', 'Pirate', { human: 1, tone: SKIN_TONES[2], shirt: '#f4efe2', arm: ['#f4efe2', 130], pants: '#3b3a4a', shoe: '#5a3a24', more: function (D) {
+    [10, 42, 74, 106, 138].forEach(function (y) { D.b(TOR, 0, y, 200, 15, '#c43b41'); if (y < 130) D.b(ARM, 0, y, 100, 15, '#c43b41'); }); D.b('tf', 0, 0, 46, 160, '#6d4427'); D.b('tf', 154, 0, 46, 160, '#6d4427'); D.b('tb ts', 0, 0, 200, 160, '#6d4427'); belt(D, '#2a1c12', '#f2c14e', 158); hat(D, '#c43b41', 44); D.b('hb', 0, 0, 200, 70, '#c43b41'); D.b('hs', 90, 0, 110, 60, '#c43b41'); D.many('hf ht hs hb', 12, 3, function (c, x, y, r) { if (y > 36) return; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 5, 0, 7); c.fill(); }); D.p('hb', [90, 64, 122, 64, 138, 120, 112, 112, 100, 126, 84, 112], '#a52f35'); D.o('hs', 74, 128, 9, '#f2c14e'); D.b(LEG, 0, 108, 100, 100, '#5a3a24'); D.b(LEG, 0, 104, 100, 14, '#7c5233'); D.all('lk', '#3b2415'); } });
+  S('wizard', 'Wizard', { human: 1, tone: SKIN_TONES[0], shirt: '#4b3aa6', arm: ['#4b3aa6', 164], pants: '#4b3aa6', shoe: '#2c2166', more: function (D) {
+    beard(D, '#eef0f6'); hat(D, '#4b3aa6', 46); D.b(HEA, 0, 38, 200, 12, '#f2c14e'); D.b('hb', 0, 50, 200, 110, '#eef0f6'); D.b('hs', 110, 50, 90, 110, '#eef0f6'); [[46, 46, 14], [150, 70, 18], [60, 120, 18], [130, 140, 12]].forEach(function (s) { star(D, 'tf tb', s[0], s[1], s[2], '#ffd84d'); }); star(D, 'ao', 50, 50, 16, '#ffd84d'); star(D, 'ht', 100, 100, 34, '#ffd84d'); belt(D, '#f2c14e', null, 160); D.b(ARM, 0, 154, 100, 12, '#f2c14e'); D.b(LEG, 0, 150, 100, 12, '#f2c14e'); star(D, 'lf lb', 50, 84, 16, '#ffd84d'); D.p('tf', [66, -20, 134, -20, 118, 40, 100, 62, 82, 40], '#eef0f6'); } });
+  S('santa', 'Santa', { human: 1, tone: SKIN_TONES[0], shirt: '#cf2f38', arm: ['#cf2f38', 150], glove: '#1c1d23', pants: '#cf2f38', shoe: '#1c1d23', more: function (D) {
+    var w = '#f7f7f7'; beard(D, w); hat(D, '#cf2f38', 30); D.b(HEA, 0, 24, 200, 28, w); D.b('tf', 86, 0, 28, 200, w); belt(D, '#1c1d23', '#f2c14e', 128); D.b(TOR, 0, 178, 200, 30, w); D.b(ARM, 0, 146, 100, 20, w); D.b(LEG, 0, 142, 100, 26, w); } });
+  S('prisoner', 'Prisoner', { human: 1, tone: SKIN_TONES[1], hair: ['short', '#51361f'], shirt: '#f0812e', arm: ['#f0812e', 160], pants: '#f0812e', shoe: '#e8eaf0', more: function (D) {
+    var d = '#cb6417'; D.p('tf', [70, -20, 130, -20, 100, 34], '#fff'); D.l('tf', [100, 34, 100, 220], 4, d); D.b('tf', 120, 52, 52, 24, '#fff'); D.t('tf', '0427', 146, 65, 19, '#1b1c22'); D.t('tb', 'JAIL', 100, 72, 52, '#1b1c22'); D.b(TOR, 0, 156, 200, 10, d); D.b(ARM, 0, 152, 100, 9, d); D.b(LEG, 0, 158, 100, 9, d); } });
+  S('clown', 'Clown', { tone: '#fbf3ea', shirt: '#ffd84d', arm: ['#4aa8e8', 160], glove: '#ffffff', pants: '#e14b4b', shoe: '#7a49d6', more: function (D) {
+    D.b('tf', 100, 0, 100, 200, '#4aa8e8'); D.b('tb', 0, 0, 100, 200, '#4aa8e8'); [44, 92, 140].forEach(function (y) { D.o('tf', 100, y, 15, '#e14b4b'); }); D.many('tf tb', 10, 4, function (c, x, y, r) { c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); }); D.b(TOR, 0, 0, 200, 18, '#fff'); D.o('hs', 128, 74, 62, '#ef5b2f'); D.o('hs', 164, 118, 46, '#ef5b2f'); D.b('hb', 0, 24, 200, 130, '#ef5b2f'); D.o('hf', 48, 132, 17, '#f7a3a8'); D.o('hf', 152, 132, 17, '#f7a3a8'); D.b(ARM, 0, 150, 100, 14, '#fff'); [20, 60, 100, 140].forEach(function (y) { D.b(LEG, 0, y, 100, 16, '#ffd84d'); }); },
+    over: function (c) { c.fillStyle = '#e8303a'; c.beginPath(); c.arc(100, 104, 16, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(94, 98, 4, 0, 7); c.fill(); } });
+  S('dino', 'Dino suit', { human: 1, tone: SKIN_TONES[0], shirt: '#58b368', arm: ['#58b368', 166], glove: '#3f8f50', pants: '#58b368', shoe: '#3f8f50', more: function (D) {
+    var g = '#58b368', d = '#3f8f50', y0 = '#ffe08a'; D.all('hs hb ht hk', g); D.b('hf', 0, 0, 200, 46, g); D.b('hf', 0, 0, 22, 200, g); D.b('hf', 178, 0, 22, 200, g); D.b('hf', 0, 180, 200, 24, g); [34, 62, 90, 118, 146].forEach(function (x) { D.p('hf', [x, 44, x + 22, 44, x + 11, 64], '#fff'); }); D.o('hf', 46, 18, 11, '#fff'); D.o('hf', 154, 18, 11, '#fff'); D.o('hf', 47, 19, 5, '#1b1c22'); D.o('hf', 153, 19, 5, '#1b1c22'); [10, 60, 110, 160].forEach(function (y) { D.p('hb tb ht', [100, y - 14, 128, y + 14, 72, y + 14], y0); });
+    D.o('tf', 100, 116, 62, y0, 86); [70, 100, 130, 160].forEach(function (y) { D.l('tf', [56, y, 144, y], 3, '#e8c46a'); }); D.many(ARM + ' ' + LEG + ' hs', 7, 6, function (c, x, y, r) { c.fillStyle = d; c.beginPath(); c.arc(x, y, 6 + r() * 6, 0, 7); c.fill(); }); } });
+  S('alien', 'Alien', { tone: '#8fe07a', shirt: '#5b6780', arm: ['#5b6780', 160], pants: '#5b6780', shoe: '#2f384a', more: function (D) {
+    D.o('hf', 40, 32, 13, '#74c661'); D.o('hf', 164, 44, 9, '#74c661'); D.o('hs', 120, 60, 16, '#74c661'); D.o('ht', 70, 60, 18, '#74c661'); D.o('ht', 140, 130, 24, '#74c661'); D.p('tf', [30, -20, 170, -20, 130, 60, 100, 78, 70, 60], '#7df0c0'); D.p('tf', [48, -20, 152, -20, 120, 46, 100, 58, 80, 46], '#5b6780'); D.o('tf', 100, 104, 17, '#7df0c0'); D.o('tf', 100, 104, 9, '#2f384a'); belt(D, '#2f384a', '#7df0c0'); D.b(ARM, 0, 150, 100, 12, '#7df0c0'); D.b(LEG, 0, 150, 100, 12, '#7df0c0'); D.l('ao', [50, 10, 50, 140], 7, '#7df0c0'); D.l('lo', [50, 10, 50, 140], 7, '#7df0c0'); } });
+  var EVERY = 'hf hs hb ht hk tf tb ts tt ' + ARM + ' at ak ' + LEG + ' lt lk';
+  S('lava', 'Lava', { tone: '#2b1b1a', ink: '#ffd84d', shirt: '#2b1b1a', arm: null, pants: '#2b1b1a', shoe: null, more: function (D) {
+    D.many(EVERY, 13, 7, function (c, x, y, r) { var a = r() * 6.3, i; c.lineJoin = 'round'; c.lineCap = 'round'; var p = [[x, y]]; for (i = 0; i < 4; i++) { a += (r() - 0.5) * 1.8; x += Math.cos(a) * 26; y += Math.sin(a) * 26; p.push([x, y]); } [['#c23a12', 9], ['#ff8a1f', 5], ['#ffe07a', 2]].forEach(function (q) { c.strokeStyle = q[0]; c.lineWidth = q[1]; c.beginPath(); p.forEach(function (v) { c.lineTo(v[0], v[1]); }); c.stroke(); }); }); D.b('hf', 40, 56, 120, 110, '#2b1b1a'); } });
+  S('galaxy', 'Galaxy', { tone: '#20184a', ink: '#ffffff', shirt: '#20184a', arm: null, pants: '#20184a', shoe: null, more: function (D) {
+    D.many(EVERY, 9, 12, function (c, x, y, r) { var R = 40 + r() * 50, g = c.createRadialGradient(x, y, 0, x, y, R), k = r() < 0.5 ? '180,70,220' : '50,120,240'; g.addColorStop(0, 'rgba(' + k + ',.55)'); g.addColorStop(1, 'rgba(' + k + ',0)'); c.fillStyle = g; c.fillRect(x - R, y - R, R * 2, R * 2); }); D.many(EVERY, 60, 21, function (c, x, y, r) { c.fillStyle = 'rgba(255,255,255,' + (0.4 + r() * 0.6).toFixed(2) + ')'; c.beginPath(); c.arc(x, y, 0.8 + r() * 1.9, 0, 7); c.fill(); }); } });
+})();
+function skinSplit(v) { var p = String(v || 'classic').split(':'), s = SKINS[p[0]] || SKINS.classic, n = s.human && p[1] ? Math.max(1, Math.min(SKIN_TONES.length, Number(p[1]) || 0)) : 0; return { s: s, tone: n ? SKIN_TONES[n - 1] : s.tone, n: n }; }
+function skinName(v) { return skinSplit(v).s.label; }
+/* paints a whole skin; pass a canvas to use it again */
+function skinCanvas(v, cv) {
+  var K = skinSplit(v), o = K.s, t = K.tone, D, h = o.hair;
+  cv = cv || document.createElement('canvas'); cv.width = cv.height = SKIN_SIZE; D = skinBox(cv);
+  D.all('hf hs hb ht hk', t);
+  D.all('tf tb ts tt', o.shirt); D.all(ARM + ' at ak', t);
+  if (o.arm) { D.b(ARM, 0, 0, 100, o.arm[1], o.arm[0]); D.all('at', o.arm[0]); }
+  if (o.glove) { D.b(ARM, 0, 168, 100, 40, o.glove); D.all('ak', o.glove); }
+  D.all(LEG + ' lt lk', o.pants || t);
+  if (o.shoe) { D.b(LEG, 0, 168, 100, 40, o.shoe); D.b(LEG, 0, 192, 100, 20, lkDark(o.shoe, -0.35)); D.all('lk', lkDark(o.shoe, -0.35)); } else if (o.pants && !o.plain) { D.all('lk', o.pants); }
+  if (o.plain) { D.all(LEG + ' lt lk', t); return cv; }
+  if (h) {
+    var c = h[1]; D.all('ht', c);
+    if (h[0] === 'long') { D.all('hb', c); D.b('hs', 0, 0, 200, 44, c); D.b('hs', 74, 0, 126, 200, c); D.b('hf', 0, 0, 200, 34, c); D.p('hf', [-20, 30, 120, 30, 40, 62, -20, 70], c); D.b('hf', 0, 0, 14, 150, c); D.b('hf', 186, 0, 14, 150, c); }
+    else { D.b('hb', 0, 0, 200, 112, c); D.b('hs', 0, 0, 200, 40, c); D.b('hs', 78, 0, 122, 96, c); D.b('hf', 0, 0, 200, 28, c); D.p('hf', [-20, 24, 34, 46, 60, 26, 96, 48, 128, 26, 168, 46, 220, 24, 220, 10, -20, 10], c); }
+  }
+  if (o.more) { o.more(D, t); if (D.toned) D.toned(t); }
+  return cv;
+}
+/* textures are made when a skin is first worn and kept; the oldest goes when there are too many */
+var SKIN_TEX = {}, FRONT_TEX = {}, SKIN_MAX = 26, FRONT_MAX = 90;
+function lookKeep(box, key, max, make) {
+  var r = box[key]; if (r) { r.used = ++lookKeep.n; return r; }
+  var ks = Object.keys(box); if (ks.length >= max) { ks.sort(function (a, b) { return box[a].used - box[b].used; }); box[ks[0]].tex.dispose(); delete box[ks[0]]; }
+  var cv = make(), t = new THREE.CanvasTexture(cv); t.shared = true; if (renderer && renderer.capabilities) t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  return box[key] = { cv: cv, tex: t, used: ++lookKeep.n };
+}
+lookKeep.n = 0;
+function skinTex(v) { return lookKeep(SKIN_TEX, v, SKIN_MAX, function () { return skinCanvas(v); }); }
+/* the front of a head: the skin, the face, and what covers the face (a mask, a red nose) */
+function frontPaint(cv, src, v, face) {
+  var c = cv.getContext('2d'), a = SKIN_AT.hf, K = skinSplit(v), n = cv.width; c.save(); c.scale(n / 256, n / 256);
+  if (K.s.plain) { c.fillStyle = LOOK.pale; c.fillRect(0, 0, 256, 256); } else c.drawImage(src, a[0], a[1], a[2], a[3], 0, 0, 256, 256);
+  c.save(); c.fillStyle = c.strokeStyle = K.s.ink || LOOK.ink; c.lineCap = 'round'; c.lineJoin = 'round'; (FACES[face] || FACES.smile).draw(c); c.restore();
+  if (K.s.over) { c.scale(1.28, 1.28); K.s.over(c); }
+  c.restore(); return cv;
+}
+function frontTex(v, face) { return lookKeep(FRONT_TEX, v + '|' + face, FRONT_MAX, function () { var cv = document.createElement('canvas'); cv.width = cv.height = 256; return frontPaint(cv, skinSplit(v).s.plain ? null : skinTex(v).cv, v, face); }); }
+
+/* ---- wrapping the picture round a body part: every side of the box gets its place in it ---- */
+function skinUV(geo, name) {
+  var uv = geo.attributes.uv, side = /^Left/.test(name) ? -1 : 1, kind = name === 'Head' ? 'h' : /Torso/.test(name) ? 't' : /Arm|Hand/.test(name) ? 'a' : 'l', r = [0, 1], N = uv.count / 6, f, i;
+  var R15 = { UpperTorso: [0.2, 1], LowerTorso: [0, 0.2], UpperArm: [0.538, 1], LowerArm: [0.115, 0.538], Hand: [0, 0.115], UpperLeg: [0.556, 1], LowerLeg: [0.111, 0.556], Foot: [0, 0.111] };
+  Object.keys(R15).forEach(function (k) { if (name === k || name === 'Right' + k || name === 'Left' + k) r = R15[k]; });
+  for (f = 0; f < 6; f++) {
+    if (kind === 'h' && f === 5) continue; /* the face has a picture of its own */
+    var cell, flip = false, strip = null;
+    if (f < 2) { flip = f === 0; cell = kind === 'h' ? 'hs' : kind === 't' ? 'ts' : kind + ((f === 0) === (side > 0) ? 'o' : 'i'); }
+    else if (f === 2) { if (r[1] < 1) { cell = kind + 'f'; strip = r[1]; } else cell = kind + 't'; }
+    else if (f === 3) { if (kind === 't' || r[0] > 0) { cell = kind + 'f'; strip = r[0]; } else cell = kind + 'k'; }
+    else if (f === 4) { cell = kind + 'b'; flip = (kind === 'a' || kind === 'l') && side > 0; }
+    else { cell = kind + 'f'; flip = (kind === 'a' || kind === 'l') && side < 0; }
+    var a = SKIN_AT[cell];
+    for (i = f * N; i < (f + 1) * N; i++) {
+      var u = uv.getX(i), v = uv.getY(i); if (flip) u = 1 - u;
+      if (strip != null) v = Math.max(0.012, Math.min(0.988, strip + (v - 0.5) * 0.02)); else if (f !== 2 && f !== 3) v = r[0] + (r[1] - r[0]) * v;
+      uv.setXY(i, (a[0] + u * a[2]) / SKIN_SIZE, 1 - (a[1] + a[3] - v * a[3]) / SKIN_SIZE);
+    }
+  }
+  uv.needsUpdate = true;
+}
+PARTS.forEach(function (P) { skinUV(P.mesh.geometry, P.id); });
+
+/* ---- the keys ---- */
+var LOOK_KINDS = ['face', 'skin'], LOOK_MAXKEYS = 90, LOOK_BASE = { face: 'smile', skin: 'classic' };
+function lookOk(kind, v) { if (typeof v !== 'string' || v.length > 24) return null; if (kind === 'face') return Object.prototype.hasOwnProperty.call(FACES, v) ? v : null; var p = v.split(':'); if (!Object.prototype.hasOwnProperty.call(SKINS, p[0])) return null; var K = skinSplit(v); return K.s.id + (K.n ? ':' + K.n : ''); }
+function lookNorm(kind, a) {
+  var out = []; if (!Array.isArray(a)) return null;
+  a.slice(0, LOOK_MAXKEYS * 2).map(function (k) { var v = k && typeof k === 'object' ? lookOk(kind, k.v) : null; return v ? { t: Math.round(evNum(k.t, 0, 0, 3000)), v: v } : null; }).filter(Boolean).sort(function (p, q) { return p.t - q.t; })
+    .forEach(function (k) { if (out.length && out[out.length - 1].t === k.t) out[out.length - 1] = k; else out.push(k); });
+  return out.length ? out.slice(0, LOOK_MAXKEYS) : null;
+}
+function lookNormAll(src, extras) {
+  var out = {}, rigs = ['main'].concat((extras || []).filter(function (x) { return x.kind === 'rig' && x.root; }).map(function (x) { return x.rig; }));
+  if (src && typeof src === 'object' && !Array.isArray(src)) rigs.forEach(function (r) {
+    var L = Object.prototype.hasOwnProperty.call(src, r) ? src[r] : null; if (!L || typeof L !== 'object') return;
+    LOOK_KINDS.forEach(function (k) { var a = lookNorm(k, L[k]); if (a) (out[r] = out[r] || {})[k] = a; });
+  });
+  return out;
+}
+function lookKeys(rig, kind) { var L = proj.looks && Object.prototype.hasOwnProperty.call(proj.looks, rig) ? proj.looks[rig] : null; return (L && L[kind]) || null; }
+function lookPut(rig, kind, a) { if (!proj.looks) proj.looks = {}; var L = proj.looks[rig] || (proj.looks[rig] = {}); if (a && a.length) L[kind] = a; else delete L[kind]; if (!L.face && !L.skin) delete proj.looks[rig]; }
+function lookKeyAt(rig, kind, f) { var a = lookKeys(rig, kind), b = null; if (a) for (var i = 0; i < a.length && a[i].t <= f + 1e-6; i++) b = a[i]; return b; }
+function lookAt(rig, kind, f) { var k = lookKeyAt(rig, kind, f); return k ? k.v : LOOK_BASE[kind]; }
+function lookAny() { return !!proj.looks && Object.keys(proj.looks).length > 0; }
+function lookPrune() { if (proj.looks) Object.keys(proj.looks).forEach(function (r) { if (r !== 'main' && !rigRoot(r)) delete proj.looks[r]; }); }
+function lookCopy(from, to) { if (proj.looks && proj.looks[from]) proj.looks[to] = JSON.parse(JSON.stringify(proj.looks[from])); }
+function lookLabel(kind, v) { return kind === 'face' ? (FACES[v] || FACES.smile).label : skinName(v); }
+function lookRigOf(id) { var x = exOf(id), r = x ? ownerRig(x) : null; return r || 'main'; }
+function lookRigName(r) { var o = r === 'main' ? null : rigRoot(r); return o ? o.rigName : 'First rig'; }
+
+/* ---- showing them ---- */
+function lookApply(mesh, name, skin, face, color) {
+  var key = skin + '|' + face + '|' + color; if (mesh.userData.look === key) return; mesh.userData.look = key;
+  var many = Array.isArray(mesh.material), plain = skinSplit(skin).s.plain, map = plain ? null : skinTex(skin).tex;
+  (many ? mesh.material : [mesh.material]).forEach(function (m, i) {
+    var front = many && name === 'Head' && i === 5, t = front ? frontTex(skin, face).tex : map;
+    if (!!m.map !== !!t) m.needsUpdate = true;
+    if (m.map && m.map !== t && !m.map.shared) m.map.dispose();
+    m.map = t; m.color.set(front || t ? '#ffffff' : color);
+  });
+  needsRender = true;
+}
+function applyLooks() {
+  var s = lookAt('main', 'skin', cur), f = lookAt('main', 'face', cur), by = {};
+  PARTS.forEach(function (P) { lookApply(P.mesh, P.id, s, P.id === 'Head' ? f : '', P.isRoot ? LOOK.slate : LOOK.pale); });
+  (proj.extras || []).forEach(function (x) {
+    if (x.kind !== 'rig') return; var rec = X3[x.id]; if (!rec) return;
+    var v = by[x.rig] || (by[x.rig] = [lookAt(x.rig, 'skin', cur), lookAt(x.rig, 'face', cur)]);
+    if (v[0] === 'classic' && v[1] === 'smile' && !rec.mesh.userData.look) return;
+    lookApply(rec.mesh, x.name, v[0], x.name === 'Head' ? v[1] : '', x.color);
+  });
+  if (popKey === 'look') lookPopSync();
+}
+
+/* ---- changing them ---- */
+function lookChanged() { applyPose(); if (typeof krowSync === 'function') krowSync(); needTL = true; needsRender = true; markDirty(); }
+function lookSet(rig, kind, v, whole) {
+  if (playing) pause(); roundCur(); v = lookOk(kind, v); if (!v) return;
+  var f = Math.round(cur), a = (lookKeys(rig, kind) || []).slice(), k = lookKeyAt(rig, kind, f), here = k && k.t === f;
+  if (whole) { if (a.length === 1 && a[0].t === 0 && a[0].v === v) return; pushHist(); a = [{ t: 0, v: v }]; }
+  else {
+    if (here && k.v === v) return;
+    pushHist();
+    if (here || (!autoKey && k)) a = a.map(function (q) { return q === k ? { t: q.t, v: v } : q; });
+    else { if (a.length >= LOOK_MAXKEYS) { toast('That is as many keys as this row holds.'); return; } a.push({ t: autoKey ? f : 0, v: v }); a.sort(function (p, q) { return p.t - q.t; }); }
+  }
+  lookPut(rig, kind, a); lookChanged();
+  var from = whole ? 0 : here || autoKey ? f : k ? k.t : 0;
+  toast((kind === 'face' ? 'Face: ' : 'Skin: ') + lookLabel(kind, v) + (whole ? ' for the whole animation' : from ? ' from frame ' + from + (a.length === 1 ? '. Before it, the old one stays.' : '') : ''));
+}
+
+/* ---- Roblox: skins and faces are not part of an animation there, so they go along as markers ---- */
+function lookTimes(rig, frames) { LOOK_KINDS.forEach(function (k) { (lookKeys(rig, k) || []).forEach(function (q) { frames[q.t] = true; }); }); }
+function lookLuauNotes(rig) {
+  if (!LOOK_KINDS.some(function (k) { return lookKeys(rig, k); })) return [];
+  return ['-- Skins and faces are drawn by Umbra Animator. A Roblox animation cannot hold them, so every change is exported as a marker called "Face" or "Skin".',
+    '-- In your game: track:GetMarkerReachedSignal("Face"):Connect(function(name) ... swap the face decal ... end)'];
+}
+function lookLuauFrame(rig, f, L) {
+  LOOK_KINDS.forEach(function (k) { (lookKeys(rig, k) || []).forEach(function (q) { if (q.t === f) L.push('  do local m = Instance.new("KeyframeMarker") m.Name = "' + (k === 'face' ? 'Face' : 'Skin') + '" m.Value = ' + luaStr(lookLabel(k, q.v)) + ' m.Parent = k end'); }); });
+}
+
+/* ---- the little pictures ---- */
+var LOOK_PIC = {}, lookQ = [], lookBusy = false, lookScrap = null;
+function lookFigure(v) { /* the whole character from the front */
+  if (LOOK_PIC[v]) return LOOK_PIC[v];
+  var src = lookScrap = skinCanvas(v, lookScrap), out = document.createElement('canvas'), c, head = document.createElement('canvas'), A = SKIN_AT; out.width = 120; out.height = 150; c = out.getContext('2d'); head.width = head.height = 128; frontPaint(head, src, v, 'smile');
+  function put(cell, x, y, w, h, flip) { c.save(); c.translate(x + (flip ? w : 0), y); c.scale(flip ? -1 : 1, 1); c.drawImage(src, A[cell][0], A[cell][1], A[cell][2], A[cell][3], 0, 0, w, h); c.restore(); }
+  put('lf', 34, 94, 25.5, 52); put('lf', 60.5, 94, 25.5, 52, true); put('af', 7, 41, 25.5, 52); put('af', 87.5, 41, 25.5, 52, true); put('tf', 34, 41, 52, 52); c.drawImage(head, 43, 5, 34, 34);
+  return LOOK_PIC[v] = out;
+}
+function lookPump() {
+  if (lookBusy) return; lookBusy = true;
+  (function step() {
+    var t = performance.now(), j; while (performance.now() - t < 14 && (j = lookQ.shift())) if (j.cv.isConnected) try { j.cv.getContext('2d').drawImage(lookFigure(j.v), 0, 0); } catch (err) { if (window.console) console.error('skin picture', j.v, err); }
+    if (lookQ.length) setTimeout(step, 16); else lookBusy = false;
+  })();
+}
+
+/* ---- the menu ---- */
+var lookTab = 'face', lookUI = null, lookTone = 0;
+function lookPop(box) {
+  var rig = lookRigOf(sel), wearing = skinSplit(lookAt(rig, 'skin', cur)); if (wearing.s.human) lookTone = wearing.n; box.classList.add('pprops', 'plook'); popTitle(box, 'FACE AND SKIN');
+  var tabs = mk('div', 'ptabs big'), who = mk('div', 'note'), list = mk('div', 'plist'), foot = mk('div', 'pfoot'); lookUI = { rig: rig, who: who, cards: {}, tone: null, seen: '' };
+  [['face', 'FACES'], ['skin', 'SKINS']].forEach(function (t) { var b = mk('button', t[0] === lookTab ? 'on' : '', t[1]); b.type = 'button'; b.id = 'looktab-' + t[0]; b.setAttribute('aria-pressed', t[0] === lookTab ? 'true' : 'false'); b.addEventListener('click', function () { lookTab = t[0]; refreshPop(); }); tabs.appendChild(b); });
+  box.appendChild(tabs); box.appendChild(who);
+  if (lookTab === 'skin') {
+    var tr = mk('div', 'ptones'); tr.appendChild(mk('span', 'note', 'SKIN TONE')); lookUI.tone = tr;
+    [0].concat(SKIN_TONES.map(function (t, i) { return i + 1; })).forEach(function (n) { var b = mk('button', '', n ? '' : 'AUTO'); b.type = 'button'; b.dataset.n = n; b.title = n ? 'Skin tone ' + n : 'The tone each skin comes with'; b.setAttribute('aria-label', b.title); if (n) b.style.background = SKIN_TONES[n - 1];
+      b.addEventListener('click', function () { lookTone = n; var K = skinSplit(lookAt(rig, 'skin', cur)); if (K.s.human) lookSet(rig, 'skin', K.s.id + (n ? ':' + n : '')); refreshPop(); }); tr.appendChild(b); });
+    box.appendChild(tr);
+  }
+  var g = mk('div', 'pgrid ' + lookTab), skin = lookAt(rig, 'skin', cur), src = skinSplit(skin).s.plain ? null : skinTex(skin).cv; lookQ.length = 0;
+  (lookTab === 'face' ? FACE_LIST : SKIN_LIST).forEach(function (o) {
+    var b = mk('button', 'pcard'), cv = document.createElement('canvas'), v = o.human && lookTone ? o.id + ':' + lookTone : o.id; b.type = 'button'; b.id = lookTab + '-' + o.id; b.title = (lookTab === 'face' ? 'Face: ' : 'Skin: ') + o.label;
+    if (lookTab === 'face') { cv.width = cv.height = 100; frontPaint(cv, src, skin, o.id); } else { cv.width = 120; cv.height = 150; if (LOOK_PIC[v]) cv.getContext('2d').drawImage(LOOK_PIC[v], 0, 0); else lookQ.push({ cv: cv, v: v }); }
+    b.appendChild(cv); b.appendChild(mk('span', null, o.label)); b.addEventListener('click', function () { lookSet(rig, lookTab, v); }); g.appendChild(b); lookUI.cards[o.id] = b;
+  });
+  list.appendChild(g); box.appendChild(list);
+  foot.appendChild(mk('span', 'note', 'Move the playhead and pick another to change it over time.'));
+  var w = mk('button', 'pb', 'WHOLE ANIMATION'); w.type = 'button'; w.id = 'lookWhole'; w.title = 'Use the one showing now from start to end, and remove the other keys in this row'; w.addEventListener('click', function () { lookSet(rig, lookTab, lookAt(rig, lookTab, cur), true); }); foot.appendChild(w); box.appendChild(foot);
+  if (lookTab === 'skin') lookPump(); lookPopSync();
+}
+/* which card is on, as the playhead moves */
+function lookPopSync() {
+  var U = lookUI; if (!U || !popEl) return; var v = lookAt(U.rig, lookTab, cur), f = Math.round(cur), s = v + '|' + f; if (U.seen === s) return; U.seen = s;
+  U.who.textContent = lookRigName(U.rig) + ' · frame ' + f + ' · ' + lookLabel(lookTab, v); var id = lookTab === 'skin' ? skinSplit(v).s.id : v, n = lookTab === 'skin' ? skinSplit(v).n : 0;
+  Object.keys(U.cards).forEach(function (k) { U.cards[k].classList.toggle('sel', k === id); });
+  if (U.tone) { var h = skinSplit(v).s.human; if (h) lookTone = n; U.tone.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.n) === lookTone); }); }
+}
+function openLook(tab) { if (tab && popKey === 'look') { if (lookTab === tab) return; lookTab = tab; refreshPop(); return; } if (tab) lookTab = tab; togglePop('look', $('#lookbtn'), lookPop); }
+IC.smile = ico('<circle cx="8" cy="8" r="6"' + S2 + '/><path d="M5.6 9.6c.6 1.2 1.4 1.7 2.4 1.7s1.8-.5 2.4-1.7"' + S2 + '/><circle cx="6" cy="6.6" r="1" fill="currentColor"/><circle cx="10" cy="6.6" r="1" fill="currentColor"/>');
+IC.shirt = ico('<path d="M5.6 2.6L2 4.6l1.3 2.9 1.5-.6v6.5h6.4V6.9l1.5.6L14 4.6l-3.6-2C10 3.9 9.200 4.600 8 4.600s-2-.7-2.400-2z"' + S2 + '/>');
+IC.limp = ico('<circle cx="3.400" cy="9.800" r="1.700" fill="currentColor"/><path d="M5.600 10.400l4-.2 1.600 2.400h2.800M8 10.400L6.800 13M9.600 10.200l1.800-3.400"' + S2 + '/>');
+$('#lookbtn').addEventListener('click', function (e) { e.stopPropagation(); openLook(); });
+
+
+/* ---------- THE FACE, SKIN AND RAGDOLL ROWS ----------
+   Every rig has three extra rows on the timeline. Their keys switch something on from their frame, so they have no easing.
+   Face and skin keys live in proj.looks. A ragdoll key stands for the keys that all parts of the rig have at that frame
+   (proj.phys), and dragging or deleting it does the same to each of them. */
+var selK = null, KROW = { face: ['FACE', 'smile'], skin: ['SKIN', 'shirt'], rag: ['RAGDOLL', 'limp'] };
+function krowPush(rs, rig) { ['face', 'skin', 'rag'].forEach(function (k) { rs.push({ t: 'k', kind: k, rig: rig, depth: rig === 'main' ? 1 : 2 }); }); }
+/* the parts a ragdoll row speaks for: a rig's own, or every loose prop with physics */
+function krowIds(rig) { return rig === 'main' ? ORDER.slice() : rig === 'props' ? (proj.extras || []).filter(function (x) { return x.kind !== 'rig' && physOf(x.id); }).map(function (x) { return x.id; }) : rigParts(rig).map(function (x) { return x.id; }); }
+function krowProps() { return (proj.extras || []).some(function (x) { return x.kind === 'part' && !!physOf(x.id); }); }
+function krowKeys(rw) {
+  if (rw.kind !== 'rag') return lookKeys(rw.rig, rw.kind) || [];
+  var by = {}, ids = krowIds(rw.rig).filter(physOf);
+  ids.forEach(function (id) { physOf(id).forEach(function (k) { by[k.t] = 1; }); });
+  return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (t) {
+    var rag = 0, jig = 0; ids.forEach(function (id) { var k = physAt(physOf(id), t); rag = Math.max(rag, k.rag); jig = Math.max(jig, k.jig); }); return { t: t, rag: rag, jig: jig };
+  });
+}
+function krowTimes(out) { if (proj.looks) Object.keys(proj.looks).forEach(function (r) { lookTimes(r, out); }); if (proj.phys) Object.keys(proj.phys).forEach(function (id) { (physOf(id) || []).forEach(function (k) { out[k.t] = true; }); }); }
+function krowLast() { var o = {}; krowTimes(o); return Object.keys(o).reduce(function (m, t) { return Math.max(m, Number(t)); }, 0); }
+function krowSame(a, b) { return !!a && !!b && a.kind === b.kind && a.rig === b.rig; }
+function krowHit(p) {
+  var rr = rowAt(p.y); if (!rr || rr.rw.t !== 'k') return null;
+  var best = null, bd = 11; krowKeys(rr.rw).forEach(function (k) { var d = Math.abs(X(k.t) - p.x); if (d <= bd) { bd = d; best = k; } });
+  return { rw: rr.rw, key: best };
+}
+/* ---- drawing ---- */
+var krowFaces = {};
+function krowFace(v) { if (krowFaces[v]) return krowFaces[v]; var cv = document.createElement('canvas'); cv.width = cv.height = 48; return krowFaces[v] = frontPaint(cv, null, 'classic', v); }
+function krowDraw(rw, cy) {
+  var ks = krowKeys(rw), i;
+  if (rw.kind === 'rag') {
+    for (i = 0; i < ks.length; i++) { /* a bar as long as it lasts */
+      if (!ks[i].rag && !ks[i].jig) continue; var a = Math.max(-4, X(ks[i].t)), b = i + 1 < ks.length ? X(ks[i + 1].t) : X(proj.length); if (b < 0 || a > tlW) continue;
+      tx.fillStyle = ks[i].rag ? 'rgba(240,120,84,' + (0.22 + 0.5 * ks[i].rag / 100).toFixed(2) + ')' : 'rgba(185,164,255,.35)'; tx.beginPath(); if (tx.roundRect) tx.roundRect(a, cy - 5, Math.max(2, b - a), 10, 3); else tx.rect(a, cy - 5, Math.max(2, b - a), 10); tx.fill();
+    }
+  }
+  ks.forEach(function (k, n) {
+    var x = X(k.t), on = !!selK && selK.t === k.t && krowSame(selK, rw); if (x < -12 || x > tlW + 40) return;
+    if (rw.kind === 'rag') {
+      tx.beginPath(); tx.arc(x, cy, 8, 0, 7); tx.fillStyle = k.rag ? '#f07854' : k.jig ? '#b9a4ff' : '#63d48e'; tx.fill(); tx.lineWidth = on ? 2.5 : 1; tx.strokeStyle = on ? '#fff' : 'rgba(18,10,34,.8)'; tx.stroke();
+      tx.strokeStyle = '#1d1230'; tx.lineWidth = 2; tx.lineCap = 'round'; tx.lineJoin = 'round'; tx.beginPath();
+      if (k.rag) { tx.moveTo(x - 3.5, cy - 1.5); tx.lineTo(x, cy + 2.5); tx.lineTo(x + 3.5, cy - 1.5); } else if (k.jig) { tx.moveTo(x - 4, cy); tx.quadraticCurveTo(x - 2, cy - 5, x, cy); tx.quadraticCurveTo(x + 2, cy + 5, x + 4, cy); } else { tx.moveTo(x - 3.5, cy + 1.5); tx.lineTo(x, cy - 2.5); tx.lineTo(x + 3.5, cy + 1.5); }
+      tx.stroke(); tx.lineCap = 'butt'; return;
+    }
+    tx.save(); tx.beginPath(); if (tx.roundRect) tx.roundRect(x - 9, cy - 9, 18, 18, 4); else tx.rect(x - 9, cy - 9, 18, 18); tx.save(); tx.clip();
+    if (rw.kind === 'face') tx.drawImage(krowFace(k.v), 6, 6, 36, 36, x - 9, cy - 9, 18, 18);
+    else { var K = skinSplit(k.v); tx.fillStyle = K.tone; tx.fillRect(x - 9, cy - 9, 18, 8); tx.fillStyle = K.s.shirt; tx.fillRect(x - 9, cy - 1, 18, 10); if (K.s.hair) { tx.fillStyle = K.s.hair[1]; tx.fillRect(x - 9, cy - 9, 18, 4); } }
+    tx.restore(); tx.lineWidth = on ? 2.5 : 1; tx.strokeStyle = on ? '#fff' : '#8f7fb5'; tx.stroke(); tx.restore();
+    var room = Math.min(110, (n + 1 < ks.length ? X(ks[n + 1].t) : tlW) - x - 24);
+    if (room > 20) { tx.save(); tx.beginPath(); tx.rect(x + 13, cy - 10, room, 20); tx.clip(); tx.textAlign = 'left'; tx.font = '10px JetBrains Mono, ui-monospace, monospace'; var lb = lookLabel(rw.kind, k.v); tx.fillStyle = TC.bg; tx.fillRect(x + 11, cy - 5, tx.measureText(lb).width + 5, 10); tx.fillStyle = '#cfc3ea'; tx.fillText(lb, x + 13, cy + 0.5); tx.restore(); }
+  });
+}
+/* the names on the left */
+function buildKRow(r, rw) {
+  var d = KROW[rw.kind], who = rw.rig === 'props' ? 'the props' : lookRigName(rw.rig); r.classList.add(rw.depth === 1 ? 'l1' : 'l2', 'krow'); r.dataset.k = rw.kind + ':' + rw.rig;
+  spacer(r); spacer(r, 's16'); if (rw.depth > 1) spacer(r, 's18'); r.appendChild(iconEl(d[1], 'k-' + rw.kind)); r.appendChild(mk('span', 'nm', d[0]));
+  var b = mk('button', 'plus'); b.type = 'button'; b.innerHTML = IC.plus; b.title = rw.kind === 'rag' ? 'Go limp at the playhead, or get up if it is limp there' : 'Pick a ' + d[0].toLowerCase() + ' for the playhead'; b.setAttribute('aria-label', b.title + ' (' + who + ')');
+  b.addEventListener('click', function (e) { e.stopPropagation(); krowAdd(rw); }); r.appendChild(b); spacer(r, 'ck');
+  r.addEventListener('click', function () { krowPick(rw.rig); });
+}
+function krowPick(rig) { if (rig === 'props' || lookRigOf(sel) === rig) return; selectPart(rig === 'main' ? 'Torso' : rigRoot(rig).id); }
+/* the rows on screen always match what there is */
+function krowSync() {
+  var want = rowsDef().filter(function (r) { return r.t === 'k'; }).map(function (r) { return r.kind + ':' + r.rig; }).join(), have = Array.from(document.querySelectorAll('#tracks .krow')).map(function (r) { return r.dataset.k; }).join();
+  if (want !== have) { var k = selK; buildTracks(); selK = k; }
+}
+/* ---- editing ---- */
+function krowLimpAt(rw, f) { return krowIds(rw.rig).some(function (id) { return physAt(physOf(id), f).rag > 0; }); }
+function krowAdd(rw) {
+  krowPick(rw.rig); if (rw.kind !== 'rag') { openLook(rw.kind); return; }
+  if (playing) pause(); roundCur(); var ids = krowIds(rw.rig); if (!ids.length) return; physLimp(ids, !krowLimpAt(rw, cur)); selK = { kind: 'rag', rig: rw.rig, t: Math.round(cur) }; needTL = true;
+}
+/* all keys of a row as they are now, to work out a drag from */
+function krowGrab(rw) { var o = {}; if (rw.kind !== 'rag') return JSON.parse(JSON.stringify(lookKeys(rw.rig, rw.kind) || [])); krowIds(rw.rig).forEach(function (id) { if (physOf(id)) o[id] = JSON.parse(JSON.stringify(physOf(id))); }); return o; }
+/* puts the key of frame from on frame to (null deletes it); whatever was on that frame makes room */
+function krowMove(rw, was, from, to) {
+  function shift(a) { return a.filter(function (k) { return k.t === from ? to != null : k.t !== to; }).map(function (k) { if (k.t !== from) return k; k = JSON.parse(JSON.stringify(k)); k.t = to; return k; }).sort(function (p, q) { return p.t - q.t; }); }
+  if (rw.kind !== 'rag') lookPut(rw.rig, rw.kind, shift(was));
+  else Object.keys(was).forEach(function (id) { var v = was[id].some(function (k) { return k.t === from; }) ? physNorm(shift(was[id])) : was[id]; if (v) proj.phys[id] = v; else delete proj.phys[id]; });
+  physChecked = 0;
+}
+function krowDone() { applyPose(); refreshPhysPanel(); physMarks(); krowSync(); needTL = true; needsRender = true; markDirty(); }
+function krowDelete() { var k = selK; selK = null; if (!k) return; pushHist(); krowMove(k, krowGrab(k), k.t, null); krowDone(); toast((k.kind === 'rag' ? 'Ragdoll' : k.kind === 'face' ? 'Face' : 'Skin') + ' key deleted'); }
+function krowDown(p) {
+  var h = krowHit(p); selK = null; if (!h || !h.key) return false;
+  selKeys.clear(); selEvs.clear(); selEvent = null; krowPick(h.rw.rig); selK = { kind: h.rw.kind, rig: h.rw.rig, t: h.key.t }; syncEase();
+  tdrag = { mode: 'kmove', rw: h.rw, was: krowGrab(h.rw), t0: h.key.t, now: h.key.t, x: p.x, moved: false }; setCur(h.key.t); needTL = true; return true;
+}
+function krowDrag(p) {
+  var d = Math.round((p.x - tdrag.x) / ppf), t = Math.max(0, Math.min(proj.length, tdrag.t0 + d)); if (t === tdrag.now) return;
+  beginEdit(); tdrag.moved = true; tdrag.now = t; krowMove(tdrag.rw, tdrag.was, tdrag.t0, t); if (selK) selK.t = t; setCur(t); needTL = true;
+}
+function krowTip(p) {
+  var h = krowHit(p); if (!h) return null; if (!h.key) return h.rw.kind === 'rag' ? 'Double-click to go limp or get up here' : 'Double-click to pick a ' + h.rw.kind + ' here';
+  return h.rw.kind === 'rag' ? (h.key.rag ? 'Goes limp (' + h.key.rag + ')' : h.key.jig ? 'Jiggles (' + h.key.jig + ')' : 'Gets up') + ' at frame ' + h.key.t + '. Drag to move it' : lookLabel(h.rw.kind, h.key.v) + ' from frame ' + h.key.t + '. Drag to move it, double-click to change it';
+}
+function krowDbl(p, f) { var h = krowHit(p); if (!h) return false; if (h.key) { if (h.rw.kind !== 'rag') openLook(h.rw.kind); return true; } setCur(f); krowAdd(h.rw); return true; }
+function krowMenu(p, f, e) {
+  var h = krowHit(p); if (!h) return false; var rw = h.rw, ar = $('#app').getBoundingClientRect(), a = [];
+  if (h.key) { selKeys.clear(); selEvent = null; krowPick(rw.rig); selK = { kind: rw.kind, rig: rw.rig, t: h.key.t }; }
+  if (rw.kind === 'rag') a.push({ l: 'Go limp here (frame ' + f + ')', f: function () { setCur(f); physLimp(krowIds(rw.rig), true); } }, { l: 'Get up here (frame ' + f + ')', f: function () { setCur(f); physLimp(krowIds(rw.rig), false); } });
+  else a.push({ l: 'Pick a ' + rw.kind + ' here (frame ' + (h.key ? h.key.t : f) + ')…', f: function () { setCur(h.key ? h.key.t : f); krowPick(rw.rig); openLook(rw.kind); } });
+  a.push('-', { l: 'Delete this key', k: 'delKeys', dis: !h.key, f: function () { selK = { kind: rw.kind, rig: rw.rig, t: h.key.t }; krowDelete(); } }, { l: 'Clear this row', dis: !krowKeys(rw).length, f: function () { if (rw.kind === 'rag') physClear(krowIds(rw.rig)); else { pushHist(); lookPut(rw.rig, rw.kind, null); lookChanged(); toast('Row cleared'); } } });
+  needTL = true; showMenu(a, e.clientX - ar.left, e.clientY - ar.top); return true;
+}
+/* X: limp, or up again */
+function limpToggle() { if (playing) pause(); roundCur(); var ids = physRigIds(sel); physLimp(ids, !ids.some(function (id) { return physAt(physOf(id), cur).rag > 0; })); }
+
+
 /* ---------- main loop ---------- */
 function frameLoop(now) {
   requestAnimationFrame(frameLoop); /* ask for the next frame first, so one bad frame never stops the loop */
@@ -7606,6 +8330,7 @@ function mpBuildCells() {
   ne.forEach(function (x) { c['x:' + x.id] = JSON.stringify(x); ids.push(x.id); });
   c.xo = JSON.stringify(ne.map(function (x) { return x.id; }));
   ids.forEach(function (id) { var v = physNorm(physOf(id)); if (v) c['q:' + id] = JSON.stringify(v); });
+  var lk = lookNormAll(proj.looks, ne); Object.keys(lk).forEach(function (r) { LOOK_KINDS.forEach(function (k) { if (lk[r][k]) c['l:' + r + ':' + k] = JSON.stringify(lk[r][k]); }); });
   ids.forEach(function (id) {
     var arr = proj.tracks && proj.tracks[id], i, k;
     if (!Array.isArray(arr)) return;
@@ -7657,6 +8382,10 @@ function mpCleanOp(op) {
     if (del) return { key: key, del: true };
     if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
     return { key: key, val: v };
+  }
+  if (p === 'l:') {
+    m = /^l:(main|r\d{1,5}):(face|skin)$/.exec(key); if (!m) return null;
+    o = del ? null : lookNorm(m[2], v); return o ? { key: key, val: o, rig: m[1], kind: m[2] } : { key: key, del: true, rig: m[1], kind: m[2] };
   }
   if (p === 'q:') {
     id = key.slice(2); if (ORDER.indexOf(id) < 0 && (!MP_ID.test(id) || id === 'World')) return null;
@@ -7751,6 +8480,11 @@ function mpApplyCells(P, ops, live) {
         arr.splice(j, 0, nk); sh[k] = JSON.stringify(o.val);
       }
       fl.keys = true;
+    } else if (p === 'l:') {
+      if (!P.looks) P.looks = {};
+      if (o.del) { if (P.looks[o.rig]) { delete P.looks[o.rig][o.kind]; if (!P.looks[o.rig].face && !P.looks[o.rig].skin) delete P.looks[o.rig]; } }
+      else if (o.rig === 'main' || (P.extras || []).some(function (x) { return x.kind === 'rig' && x.rig === o.rig; })) (P.looks[o.rig] = P.looks[o.rig] || {})[o.kind] = mpClone(o.val); else continue;
+      sh[k] = o.del ? null : JSON.stringify(o.val); fl.look = true;
     } else if (p === 'q:') {
       if (!P.phys) P.phys = {};
       if (o.del) delete P.phys[o.id]; else if (P.tracks[o.id]) P.phys[o.id] = mpClone(o.val); else continue;
@@ -7787,7 +8521,7 @@ function mpRefresh(fl) {
   if (fl.head) { if (cur > proj.length) cur = proj.length; syncHeader(); if (fl.len) fitTimeline(); }
   if (fl.ev && popKey === 'events') refreshPop();
   if (fl.env) envKeyApply();
-  if (fl.phys) physMarks();
+  if (fl.phys) { physMarks(); krowSync(); }
   physChecked = 0; applyPose(); updateReadouts(); needTL = true; needsRender = true; markDirty();
 }
 function mpApplyLive(ops, force) {
